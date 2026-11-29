@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>M_08_LineareFunktionen_V77</title>
+<title>M_08_LineareFunktionen_V79</title>
 <style>
 :root { --ui-easing:cubic-bezier(.2,.75,.25,1); --ui-motion:.24s; --ui-fade:.18s; }
 * {
@@ -1028,7 +1028,7 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
  .layout{gap:10px;grid-template-columns:minmax(0,1fr);}.layout>.card{padding:10px;min-width:0;}
  .layout>section.card{position:sticky;top:0;z-index:3;}
  .playfieldViewport{width:100%;margin:0 auto;max-width:min(100%,calc(var(--touch-vh,100vh)*.72));}
- #scene{width:100%;height:auto;aspect-ratio:16/11;max-height:none;}
+ #scene{width:100%;height:auto;aspect-ratio:16/13;max-height:none;}
  button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
  .mainControls{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;}.mainControls button{min-height:44px;font-size:clamp(11px,1.5vw,15px);padding:6px 2px;}
  .levels{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;}.levels button,.sandboxSlots button,#sandbox{min-height:44px;font-size:14px;}
@@ -1055,7 +1055,7 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
  .app{height:var(--touch-vh,100vh);display:flex;flex-direction:column;overflow:hidden;}.pageHeader{flex:0 0 auto;}
  .layout{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) minmax(340px,35%);align-items:stretch;overflow:hidden;}
  .layout>section.card{position:relative;top:auto;display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden;}
- .playfieldViewport,html.touch-keyboard .playfieldViewport{max-width:min(100%,calc(max(90px,var(--touch-vh,100vh) - 94px)*1.454545));}
+ .playfieldViewport,html.touch-keyboard .playfieldViewport{max-width:min(100%,calc(max(90px,var(--touch-vh,100vh) - 94px)*1.230769));}
  .layout>aside.card{overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;min-height:0;scrollbar-gutter:stable;}
  .mainControls button{font-size:13px;}
 }
@@ -1066,6 +1066,29 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
  #levelHintButton{min-height:34px;min-width:60px;font-size:11px;}.levelHintOverlay{top:43px;}
 }
 
+
+@media (hover:none) and (pointer:coarse){
+ .touchMathBar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:7px;}.touchMathBar[hidden]{display:none!important;}
+ .touchMathBar button{min-width:0;min-height:40px;padding:3px 0;margin:0;background:#e2e8f0;color:#334155;font-size:17px;line-height:1;}
+ .touchMathBar button[data-math-digit]{background:#f1f5f9;border:1px solid #d5deea;}
+ .touchMathBar button[data-math-delete]{background:#dbe2eb;}
+ .touchMathBar button[data-math-done]{font-size:11px;background:#475569;color:white;}
+ .touchMathBar button:active{background:#cbd5e1;transform:scale(.96);}
+ .functionInput:read-only,.parambox:read-only{cursor:text;caret-color:currentColor;}
+ #settingsDialog{padding:12px 15px;--selection-card-height:66px;}
+ #settingsDialog h3{font-size:17px;line-height:1.2;}
+ #settingsDialog .modeOptions{margin:4px 0 8px;gap:5px;}
+ #settingsDialog .modeOption{padding:6px 9px;gap:2px;min-height:44px;}
+ #settingsDialog .modeOption span:not(.modeDifficulty){line-height:1.25;font-size:12px;}
+ #settingsDialog .modeOption strong{font-size:14px;}
+ #settingsDialog .modeDifficulty{padding:2px 6px;font-size:11px;}
+ #settingsDialog .skinPicker{margin:4px 0 8px;gap:5px;}
+ #settingsDialog .skinChoice{padding:3px 1px;height:66px;gap:2px;}
+ #settingsDialog .skinChoice svg{height:44px;width:30px;}
+ #settingsDialog .unlockOption{height:auto;min-height:58px;margin:3px 0 8px;padding:6px 9px;gap:2px;font-size:12px;line-height:1.25;}
+ #settingsDialog .dialogActions{margin-top:0;gap:6px;}
+ #settingsDialog .dialogActions button{min-height:44px;padding:6px 12px;}
+}
 </style>
 </head>
 <body>
@@ -1081,7 +1104,7 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
     </div>
   </header>
   <div class="layout">
-    <section class="card playfieldCard"><div class="playfieldViewport"><button type="button" id="levelHintButton" aria-controls="levelHintOverlay" aria-expanded="false" hidden>Hinweise</button><svg id="scene" viewBox="0 0 1000 687.5" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Koordinatensystem mit Spielfigur, linearen Funktionen, Sternen, Fresspflanzen, Wasser und Blöcken"></svg><section id="levelHintOverlay" class="levelHintOverlay" aria-label="Hinweise zur Aufgabe" aria-hidden="true" inert hidden><div class="levelHintHead"><strong>Hinweis</strong><button type="button" id="closeLevelHint" aria-label="Hinweise schließen">×</button></div><p id="levelHintText"></p></section></div></section>
+    <section class="card playfieldCard"><div class="playfieldViewport"><button type="button" id="levelHintButton" aria-controls="levelHintOverlay" aria-expanded="false" hidden>Hinweise</button><svg id="scene" viewBox="0 0 1000 812.5" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Koordinatensystem mit Spielfigur, linearen Funktionen, Sternen, Fresspflanzen, Wasser und Blöcken"></svg><section id="levelHintOverlay" class="levelHintOverlay" aria-label="Hinweise zur Aufgabe" aria-hidden="true" inert hidden><div class="levelHintHead"><strong>Hinweis</strong><button type="button" id="closeLevelHint" aria-label="Hinweise schließen">×</button></div><p id="levelHintText"></p></section></div></section>
     <aside class="card">
       <div id="sandboxTabs" class="sandboxTabs" role="tablist" aria-label="Sandbox-Bereiche" hidden>
         <button type="button" id="tabModel" role="tab" aria-controls="sandboxTools" aria-selected="false" data-sandbox-tab="model" tabindex="-1">Modellieren</button>
@@ -1255,7 +1278,7 @@ let despawnAnimations = [];
 let objectAppearances = [];
 const DESPAWN_DURATION = 460;
 const despawnDuration=item=>item.type==='flooded-cactus'?1000:DESPAWN_DURATION;
-const GAME_VERSION = 77;
+const GAME_VERSION = 79;
 document.title = `M_08_LineareFunktionen_V${GAME_VERSION}`;
 const STORAGE_PREFIX = 'rampenLineareFunktionenKl8V';
 const CONTEXT_STORAGE_KEY = STORAGE_PREFIX + GAME_VERSION;
@@ -1295,12 +1318,31 @@ let savedContexts = loadSavedContexts();
 const soundEnabled=true;
 let audioContext=null,soundMaster=null,soundUnlocked=false;
 const soundLast=new Map();let liveVoices=0;
-function unlockSound(){
+let audioPrimed=false;
+const pendingSounds=new Map();
+function flushPendingSounds(){
+    if(!audioReady())return;
+    const now=performance.now(), items=[...pendingSounds];pendingSounds.clear();
+    for(const [name,item] of items)if(now-item.at<650)playSound(name,item.strength);
+}
+function unlockSound(event){
+    if(!soundEnabled||document.hidden||event?.isTrusted===false)return;
     soundUnlocked=true;
-    if(!soundEnabled)return;
     try{
-        if(!audioContext){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audioContext=new C();soundMaster=audioContext.createGain();soundMaster.gain.value=.95;const limiter=audioContext.createDynamicsCompressor();limiter.threshold.value=-15;limiter.knee.value=18;limiter.ratio.value=4;limiter.attack.value=.004;limiter.release.value=.12;soundMaster.connect(limiter);limiter.connect(audioContext.destination);}
-        if(audioContext.state==='suspended')audioContext.resume().catch(()=>{});
+        if(!audioContext||audioContext.state==='closed'){
+            const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+            audioContext=new C();audioNoiseBuffer=null;audioPrimed=false;liveVoices=0;soundLast.clear();
+            soundMaster=audioContext.createGain();soundMaster.gain.value=.95;
+            const limiter=audioContext.createDynamicsCompressor();limiter.threshold.value=-15;limiter.knee.value=18;limiter.ratio.value=4;limiter.attack.value=.004;limiter.release.value=.12;soundMaster.connect(limiter);limiter.connect(audioContext.destination);
+            audioContext.addEventListener('statechange',()=>{if(audioReady())flushPendingSounds();});
+        }
+        // Safari: resume und eine stille Quelle im echten Klick; auch interrupted.
+        const ctx=audioContext;
+        if(ctx.state!=='running')ctx.resume().then(()=>{if(audioContext===ctx)flushPendingSounds();}).catch(()=>{});
+        if(!audioPrimed||ctx.state!=='running'){
+            const silent=ctx.createBufferSource();silent.buffer=ctx.createBuffer(1,128,ctx.sampleRate);silent.connect(ctx.destination);silent.onended=()=>silent.disconnect();silent.start(0);audioPrimed=true;
+        }
+        flushPendingSounds();
     }catch(_){}
 }
 const soundNotes={click:[[400,.055,.055]],star:[[660,.09,.095],[880,.13,.065,.055]],start:[[330,.08,.06],[440,.11,.055,.06]],pause:[[330,.07,.055]],resume:[[440,.08,.055]],reset:[[440,.07,.055],[300,.09,.05,.06]],water:[[220,.13,.075,0,95]],break:[[125,.13,.08,0,65]],wilt:[[250,.18,.07,0,95]],place:[[390,.07,.05]],remove:[[300,.10,.05,0,160]],death:[[310,.13,.075],[235,.15,.065,.11],[175,.20,.045,.24]],flag:[[440,.10,.045],[550,.13,.045,.1]],success:[[440,.15,.085],[550,.15,.07,.12],[660,.24,.075,.24]],miss:[[330,.14,.055],[270,.17,.045,.13]],firework:[[100,.14,.04,0,48]],fall:[[300,.15,.033,0,175]],levelSelect:[[280,.07,.050],[415,.09,.040,.05]]};
@@ -1341,7 +1383,7 @@ function metalContact(t,force=1,pitch=1){
     soundTone(t,1733*pitch,.049,.019*force);
 }
 function playSound(name,strength=1){
-    if(!audioReady())return;
+    if(!audioReady()){if(soundUnlocked&&audioContext&&!document.hidden&&audioContext.state!=='closed'){pendingSounds.set(name,{strength,at:performance.now()});if(pendingSounds.size>8)pendingSounds.delete(pendingSounds.keys().next().value);}return;}
     const now=audioContext.currentTime;
     const wait=({firework:0,click:.055,land:.09,bridgeLand:.09,star:.09,bridgeStep:.06,blockStep:.06,grassStep:.06,sandStep:.06,levelPop:.07,waterEnter:.12})[name]??.12;
     if(now-(soundLast.get(name)??-100)<wait)return;soundLast.set(name,now);
@@ -1444,13 +1486,11 @@ function landingSound(onBridge,speed){
     // Die Routenberechnung verwendet dieselbe Physik, darf aber keinen Ton auslösen.
     if(running&&!bridgePredictionGeometry)playSound(onBridge?'bridgeLand':'land',Math.max(.6,Math.min(1.5,speed/.010)));
 }
-document.addEventListener('pointerdown',unlockSound,{capture:true});document.addEventListener('keydown',unlockSound,{capture:true});document.addEventListener('touchend',unlockSound,{capture:true,passive:true});
-function playUiClick(){
-    if(audioReady()){playSound('click');return;}
-    if(soundUnlocked&&audioContext?.state==='suspended')audioContext.resume().then(()=>playSound('click')).catch(()=>{});
-}
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')unlockSound(e);},{capture:true});
+for(const type of ['click','pointerup','touchend','keydown'])document.addEventListener(type,unlockSound,{capture:true,passive:true});
+function playUiClick(){playSound('click');}
 document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(b&&!b.disabled&&!['simulate','start','stop','reset','sandbox'].includes(b.id)&&!b.matches('.level,.sandboxSlots button'))playUiClick();},true);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFlagSound();else if(flagLowering&&!paused)startFlagSound();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopFlagSound();pendingSounds.clear();}else if(audioReady()&&flagLowering&&!paused)startFlagSound();});
 
 // Der bisherige Speicherplatz bleibt Sandbox 1; keine Migration mit Datenverlust.
 const sandboxKey=slot=>slot===1?'sandbox':`sandbox${slot}`;
@@ -1466,7 +1506,7 @@ let savedContextSchemaVersion = Number(savedContexts.__schemaVersion) || 0;
 let initialUiEdited = false;
 const xMin = -1, xMax = 13, yMin = -2, yMax = 7;
 const viewXMin = -2, viewXMax = 14, viewYMin = -8, viewYMax = 8;
-const defaultViewYMin=-3;
+const defaultViewYMin=-5;
 // Eine gemeinsame Skalierung: 1 Einheit horizontal = 1 Einheit vertikal.
 const UNIT = 62.5;
 const W = (viewXMax-viewXMin)*UNIT, H = (viewYMax-viewYMin)*UNIT;
@@ -1532,7 +1572,7 @@ function sandboxAvailable() { return sandboxUnlocked || allLevelsUnlocked; }
 // start: optionaler Startblock (seine Oberkante liegt genau bei b), x=0 am rechten Rand.
 // ── Leveldefinitionen und Zielgleichungen ──
 const LEVELS = {
-  1: {title:'Ursprungsgerade mit Steigung 1', task:'Finde die Ursprungsgerade durch die ersten drei Sterne. Die Spielfigur läuft die Rampe hinauf, über die Blöcke und fällt am Ende wieder auf den Boden.', tip:'Eine Ursprungsgerade hat b = 0. Vergleiche x- und y-Koordinate eines Sterns.', targets:[{m:1,b:0,xs:[1,2,3]}], extraStars:[[10.5,1]], pipes:[], blocks:[[3,2],[4,2],[5,2],[6,2]], terrain:{9:[0,1],10:[1,1],11:[1,0]}},
+  1: {title:'Ursprungsgerade mit Steigung 1', task:'Finde die Ursprungsgerade durch die ersten drei Sterne. Die Spielfigur läuft die Rampe hinauf, über die Blöcke und fällt am Ende wieder auf den Boden.', tip:'Eine Ursprungsgerade hat b = 0. Vergleiche x- und y-Koordinate eines Sterns.', targets:[{m:1,b:0,xs:[1,2,3]}], extraStars:[[10.5,1]], pipes:[], blocks:[[3,2],[4,2],[5,2],[6,2]], terrain:{2:[0,-1],3:[-1,-1],4:[-1,-1],5:[-1,-1],6:[-1,0],9:[0,1],10:[1,1],11:[1,0]}},
   2: {title:'Flache Rampe über die Schlucht', task:'Sammle die Sterne und überquere die Schlucht, ohne ins Wasser zu fallen.', tip:'Bei x = 2 liegt der Stern bei y = 1. Berechne m = y/x.', terrain:{'-2':[0,1],'-1':[1,1],0:[1,1],1:[1,1],2:[1,0]}, targets:[{m:.5,b:0,xs:[2,4,6,8,10]}], pipes:[{x:3.5,w:.8,height:1.1,kind:"cactus"},{x:9,w:.9,height:3.2}], blocks:[], basins:[{from:5,to:7,swimmable:false}]},
   3: {title:'Steigen mit Bruchsteigung', task:'Bestimme eine Gerade durch die Sterne. Überquere die Schlucht und erreiche die Blockplattform.', tip:'Nutze zwei gut ablesbare Sterne: Teile die Änderung der Höhe durch die Strecke nach rechts. Bestimme dann den y-Achsenabschnitt.', targets:[{m:1/3,b:1,xs:[6,7.5,9]}], extraStars:[[1.5,3]], pipes:[{x:8.6,w:.8,height:2.65,kind:'cactus'}], blocks:[[9,3],[10,3],[1,2],[2,2],[2,0],[2,1]], basins:[{from:5,to:8,swimmable:false}], terrain:{'-2':[2,2],'-1':[2,3],0:[3,3],1:[1,0],4:[0,-1]}},
   4: {title:'Abtauchen auf einer Geraden', task:'Die Spielfigur startet auf einer Anhöhe mit abfallenden Erdrampen. Finde die fallende Gerade bis zu den Sternen unter Wasser. Am Ende führt eine Erdrampe zur Flagge.', tip:'Die Brücke beginnt bei (2 | 2). Pro vier Einheiten nach rechts geht es eine Einheit nach unten.', targets:[{m:-.25,b:2.5,xs:[3,4,6,8,10,10.5]}], pipes:[{x:-1.5,w:.8,height:3.25,kind:"cactus"}], blocks:[], basins:[{from:7,to:10,swimmable:true,surface:0}], terrain:{'-2':[3,3],'-1':[3,3],0:[3,3],1:[3,2],2:[2,1],3:[1,0],9:[-2,-2],10:[-2,-1],11:[-1,0]}},
@@ -7805,19 +7845,14 @@ document.addEventListener('click',event=>{
     const animation=button.animate([{transform:'scale(.96)',filter:'brightness(.93)'},{transform:'scale(1.015)',filter:'brightness(1.04)',offset:.65},{transform:'scale(1)',filter:'brightness(1)'}],{duration:180,easing:'cubic-bezier(.2,.75,.3,1)'});
     pressFeedbackAnimations.set(button,animation);
 },true);
-// Native Bildschirmtastatur plus kleine mathematische Eingabehilfe.
+// Eigene mathematische Tastatur für Touchgeräte; Textfelder bleiben nativ.
 const touchLayoutQuery=matchMedia('(hover:none) and (pointer:coarse)');
-const touchHelpInput=document.querySelector('#helpDialog h3:nth-of-type(2) + p');
-const desktopHelpInputText=touchHelpInput?.textContent||'';
-const touchHelp=document.createElement('div');touchHelp.hidden=true;
-const touchHelpTitle=document.createElement('h3');touchHelpTitle.textContent='Bedienung auf dem Tablet';
-const touchHelpText=document.createElement('p');touchHelpText.textContent='Ziehe mit einem Finger im Spielfeld, um die Ansicht zu verschieben. Im Modellieren-Reiter kannst du Objekte oder die Wasseroberfläche direkt ziehen. Mit zwei Fingern verschiebst du die Ansicht auch bei aktivem Werkzeug. Die mathematische Eingabehilfe erscheint, sobald du ein Funktionsfeld antippst.';
-touchHelp.append(touchHelpTitle,touchHelpText);document.querySelector('#helpDialog .dialogActions').before(touchHelp);
+const mathFields=[...document.querySelectorAll('.functionInput,.parambox')];
+const originalInputModes=new Map(mathFields.map(input=>[input,input.getAttribute('inputmode')]));
 let touchMathInput=null,touchMathBar=null;
+const isAppleTouch=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function updateTouchViewport(){
     const root=document.documentElement;
-    touchHelp.hidden=!touchLayoutQuery.matches;
-    if(touchHelpInput)touchHelpInput.textContent=touchLayoutQuery.matches?'Gib die Funktionsgleichungen in der Eingabeleiste ein. In den Einstellungen kannst du verschiedene Schwierigkeitsstufen auswählen.':desktopHelpInputText;
     if(!touchLayoutQuery.matches){root.style.removeProperty('--touch-vh');root.classList.remove('touch-keyboard');return;}
     const h=window.visualViewport?.height||window.innerHeight;
     root.style.setProperty('--touch-vh',`${h}px`);
@@ -7826,30 +7861,55 @@ function updateTouchViewport(){
     if(keyboard&&document.activeElement){const r=document.activeElement.getBoundingClientRect();if(r.bottom>h-12||r.top<0)document.activeElement.scrollIntoView({block:'nearest',inline:'nearest'});}
     if(quizDialog.open)positionLevelQuiz();
 }
+function configureMathFields(){
+    for(const input of mathFields){
+        if(touchLayoutQuery.matches){input.inputMode='none';input.setAttribute('autocapitalize','off');input.setAttribute('autocorrect','off');input.spellcheck=false;
+            // readonly verhindert unter iOS die native Eingabesitzung.
+            input.readOnly=isAppleTouch();
+        }else{const mode=originalInputModes.get(input);if(mode===null)input.removeAttribute('inputmode');else input.setAttribute('inputmode',mode);input.readOnly=false;}
+    }
+    if(!touchLayoutQuery.matches&&touchMathBar)touchMathBar.hidden=true;
+}
+function editMathField(field,value){
+    let from=field.selectionStart??field.value.length,to=field.selectionEnd??from;
+    if(value==='Backspace'){if(from===to)from=Math.max(0,from-1);value='';}
+    else if(value==='Delete'){if(from===to)to=Math.min(field.value.length,to+1);value='';}
+    field.setRangeText(value,from,to,'end');field.dispatchEvent(new Event('input',{bubbles:true}));
+}
 function showTouchMathBar(input){
     if(!touchLayoutQuery.matches)return;
     if(!touchMathBar){
         touchMathBar=document.createElement('div');touchMathBar.className='touchMathBar';touchMathBar.setAttribute('aria-label','Mathematische Eingabehilfe');
-        for(const [label,value] of [['x','x'],['−','-'],['+','+'],['/','/'],['(', '('],[')',')'],[',',',']]){
-            const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.math=value;b.setAttribute('aria-label',`${label} einfügen`);touchMathBar.append(b);
+        const keys=[['7','7'],['8','8'],['9','9'],['÷','/'],['(','('],[')',')'],['⌫','Backspace'],['4','4'],['5','5'],['6','6'],['×','*'],['x','x'],['−','-'],['+','+'],['1','1'],['2','2'],['3','3'],['0','0'],[',',','],['.','.'],['Fertig','Done']];
+        for(const [label,value] of keys){
+            const b=document.createElement('button');b.type='button';b.textContent=label;
+            if(value==='Done'){b.dataset.mathDone='';b.setAttribute('aria-label','Eingabe beenden');}
+            else{b.dataset.math=value;b.setAttribute('aria-label',value==='Backspace'?'Zeichen löschen':`${label} einfügen`);if(/^\d$/.test(value))b.dataset.mathDigit='';if(value==='Backspace')b.dataset.mathDelete='';}
+            touchMathBar.append(b);
         }
-        const done=document.createElement('button');done.type='button';done.textContent='Fertig';done.dataset.mathDone='';touchMathBar.append(done);
         touchMathBar.addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault();});
-        touchMathBar.addEventListener('click',e=>{const b=e.target.closest('button');const field=touchMathInput;if(!b||!field)return;if(b.hasAttribute('data-math-done')){field.blur();touchMathBar.hidden=true;return;}
-            const from=field.selectionStart??field.value.length,to=field.selectionEnd??from;
-            field.setRangeText(b.dataset.math,from,to,'end');field.dispatchEvent(new Event('input',{bubbles:true}));field.focus({preventScroll:true});
+        touchMathBar.addEventListener('click',e=>{const b=e.target.closest('button'),field=touchMathInput;if(!b||!field)return;
+            if(b.hasAttribute('data-math-done')){field.blur();touchMathBar.hidden=true;return;}
+            editMathField(field,b.dataset.math);field.focus({preventScroll:true});
         });
     }
-    touchMathInput=input;touchMathBar.querySelector('[data-math="x"]').hidden=!input.matches('.functionInput');
+    touchMathInput=input;
+    touchMathBar.querySelector('[data-math="x"]').disabled=!input.matches('.functionInput');
     input.closest('.formulaPanel').append(touchMathBar);touchMathBar.hidden=false;
+    requestAnimationFrame(()=>{if(!touchMathBar.hidden&&touchMathInput===input)touchMathBar.scrollIntoView({block:'nearest',inline:'nearest'});});
 }
-for(const input of document.querySelectorAll('.functionInput,.parambox')){
+for(const input of mathFields){
     input.addEventListener('focus',()=>showTouchMathBar(input));
-    if(touchLayoutQuery.matches){input.setAttribute('autocapitalize','off');input.setAttribute('autocorrect','off');input.spellcheck=false;}
+    input.addEventListener('click',()=>{if(touchLayoutQuery.matches){input.focus({preventScroll:true});showTouchMathBar(input);}});
+    input.addEventListener('keydown',e=>{if(!input.readOnly||!touchLayoutQuery.matches||e.ctrlKey||e.metaKey||e.altKey)return;
+        if(/^[0-9xX+*\/(),.−-]$/.test(e.key)||['Backspace','Delete'].includes(e.key)){if(!input.matches('.functionInput')&&/^[xX]$/.test(e.key))return;e.preventDefault();e.stopPropagation();editMathField(input,e.key.toLowerCase()==='x'?'x':e.key);}
+    });
+    input.addEventListener('paste',e=>{if(!input.readOnly||!touchLayoutQuery.matches)return;const value=e.clipboardData?.getData('text/plain');if(value!=null){e.preventDefault();editMathField(input,value);}});
 }
+configureMathFields();
 document.addEventListener('focusin',e=>{if(touchMathBar&&!e.target.matches('.functionInput,.parambox')&&!touchMathBar.contains(e.target))touchMathBar.hidden=true;updateTouchViewport();});
 document.addEventListener('focusout',()=>requestAnimationFrame(()=>{if(touchMathBar&&!document.activeElement?.matches('.functionInput,.parambox')&&!touchMathBar.contains(document.activeElement))touchMathBar.hidden=true;updateTouchViewport();}));
-window.addEventListener('resize',updateTouchViewport);window.visualViewport?.addEventListener('resize',updateTouchViewport);touchLayoutQuery.addEventListener?.('change',updateTouchViewport);updateTouchViewport();
+window.addEventListener('resize',updateTouchViewport);window.visualViewport?.addEventListener('resize',updateTouchViewport);touchLayoutQuery.addEventListener?.('change',()=>{configureMathFields();updateTouchViewport();});updateTouchViewport();
 initSkinPicker();
 updateLevelLocks();
 updateFunctionPanels();
