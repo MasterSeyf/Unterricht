@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>M_08_LineareFunktionen_V79</title>
+<title>M_08_LineareFunktionen_V83</title>
 <style>
 :root { --ui-easing:cubic-bezier(.2,.75,.25,1); --ui-motion:.24s; --ui-fade:.18s; }
 * {
@@ -899,9 +899,7 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 #levelHintButton[hidden],.levelHintOverlay[hidden] {display:none!important;}
 .levelHintOverlay {position:absolute;z-index:5;right:8px;top:39px;width:min(308px,calc(100% - 16px));max-height:calc(100% - 47px);overflow:auto;box-sizing:border-box;touch-action:pan-y;background:#fff9e9f7;color:#4a3519;border:1px solid #d6b773;border-radius:11px;padding:12px;box-shadow:0 8px 24px #17203330;opacity:0;transform:scale(.84);transform-origin:center;pointer-events:none;transition:opacity .22s ease,transform .22s cubic-bezier(.2,.75,.25,1);}
 .levelHintOverlay.is-visible {opacity:1;transform:scale(1);pointer-events:auto;}
-.levelHintHead {display:flex;justify-content:space-between;align-items:center;gap:8px;}
-.levelHintHead button {margin:0;background:transparent;color:#795217;padding:0 6px;font-size:20px;line-height:1.2;}
-.levelHintOverlay p {font-size:14px;line-height:1.5;margin:8px 0 0;}
+.levelHintOverlay p {font-size:14px;line-height:1.5;margin:0;}
 @media(prefers-reduced-motion:reduce){.levelHintOverlay{transition:none;}}
 
 /* Sandbox: drei kompakte, getrennte Arbeitsbereiche. */
@@ -1034,7 +1032,7 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
  .levels{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;}.levels button,.sandboxSlots button,#sandbox{min-height:44px;font-size:14px;}
  #sidebarIntroPanel #introToggle{height:44px;font-size:14px;}
  #sandboxTabs{height:auto;min-height:52px;}#sandboxTabs button,.shareSwitch button{min-height:44px;font-size:14px;padding:6px 2px;}
- #levelHintButton{min-height:40px;min-width:76px;font-size:13px;top:5px;right:5px;}.levelHintOverlay{top:49px;max-height:calc(100% - 55px);}.levelHintHead button{min-width:44px;min-height:44px;}
+ #levelHintButton{min-height:40px;min-width:76px;font-size:13px;top:5px;right:5px;}.levelHintOverlay{top:49px;max-height:calc(100% - 55px);}
  .functionInput,.parambox,.parambox.aBox{font-size:17px;height:48px;}.functionInput{padding-right:49px;}.clearFunctionInput{width:40px;height:40px;top:4px;right:4px;}
  .paramInputGroup,.stepBtns{height:48px;}.stepBtn{height:23px;flex-basis:23px;min-width:30px;font-size:12px;line-height:18px;}
  .formula-boxes{gap:4px;}.formula-boxes .parambox,.formula-boxes .paramLabel{width:clamp(48px,6.5vw,76px);}.formulaPanel{padding:9px 10px;}
@@ -1104,7 +1102,7 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
     </div>
   </header>
   <div class="layout">
-    <section class="card playfieldCard"><div class="playfieldViewport"><button type="button" id="levelHintButton" aria-controls="levelHintOverlay" aria-expanded="false" hidden>Hinweise</button><svg id="scene" viewBox="0 0 1000 812.5" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Koordinatensystem mit Spielfigur, linearen Funktionen, Sternen, Fresspflanzen, Wasser und Blöcken"></svg><section id="levelHintOverlay" class="levelHintOverlay" aria-label="Hinweise zur Aufgabe" aria-hidden="true" inert hidden><div class="levelHintHead"><strong>Hinweis</strong><button type="button" id="closeLevelHint" aria-label="Hinweise schließen">×</button></div><p id="levelHintText"></p></section></div></section>
+    <section class="card playfieldCard"><div class="playfieldViewport"><button type="button" id="levelHintButton" aria-controls="levelHintOverlay" aria-expanded="false" hidden>Hinweise</button><svg id="scene" viewBox="0 0 1000 812.5" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Koordinatensystem mit Spielfigur, linearen Funktionen, Sternen, Fresspflanzen, Wasser und Blöcken"></svg><section id="levelHintOverlay" class="levelHintOverlay" aria-label="Hinweise zur Aufgabe" aria-hidden="true" inert hidden><p id="levelHintText"></p></section></div></section>
     <aside class="card">
       <div id="sandboxTabs" class="sandboxTabs" role="tablist" aria-label="Sandbox-Bereiche" hidden>
         <button type="button" id="tabModel" role="tab" aria-controls="sandboxTools" aria-selected="false" data-sandbox-tab="model" tabindex="-1">Modellieren</button>
@@ -1278,7 +1276,7 @@ let despawnAnimations = [];
 let objectAppearances = [];
 const DESPAWN_DURATION = 460;
 const despawnDuration=item=>item.type==='flooded-cactus'?1000:DESPAWN_DURATION;
-const GAME_VERSION = 79;
+const GAME_VERSION = 83;
 document.title = `M_08_LineareFunktionen_V${GAME_VERSION}`;
 const STORAGE_PREFIX = 'rampenLineareFunktionenKl8V';
 const CONTEXT_STORAGE_KEY = STORAGE_PREFIX + GAME_VERSION;
@@ -1580,7 +1578,7 @@ const LEVELS = {
   6: {title:'Zwei Geraden und ein Hügel', task:'Überquere die Schlucht, laufe die Erdrampe hinauf und falle anschließend auf den tieferen Boden. Finde eine zweite Gerade für den restlichen Weg.', tip:'Bestimme die beiden Geraden getrennt aus ihren Sternen. Nach dem Sturz beginnt die zweite Brücke bei (10 | 1).', targets:[{m:.5,b:-1.5,xs:[4,5,6,7]},{m:.5,b:-4,xs:[10,11,11.5]}], pipes:[{x:10.8,w:.6,height:1.1,kind:'cactus'}], blocks:[], basins:[{from:5,to:7,swimmable:false}], terrain:{'-2':[1,1],'-1':[1,1],0:[1,1],1:[1,0],4:[0,-1],7:[2,3],8:[1,1],9:[1,1],10:[1,0]}},
   7: {title:'Zwei steigende Geraden', task:'Die Spielfigur startet in einer trockenen Senke. Bestimme zwei steigende Geraden: Die erste führt zur Schlucht, die zweite übernimmt am Schnittpunkt und führt auf die Blockplattform.', tip:'Bestimme beide Steigungen aus je zwei Sternen. Die Geraden treffen sich bei (6 | 1,5). Die zweite Gerade trifft die Plattform bei (8 | 4).', targets:[{m:.75,b:-3,xs:[4,4.5,5,6]},{m:1.25,b:-6,xs:[6,7,8]}], pipes:[{x:8.5,w:.9,height:1.5,kind:'cactus'}], blocks:[[8,3]], basins:[{from:6,to:8,swimmable:false,surface:0}], terrain:{'-2':[-1,-1],'-1':[-1,-1],0:[-1,-1],1:[-1,-1],2:[-1,0]}},
   8: {title:'Zwei Geraden kombinieren', task:'Die Spielfigur startet auf einer Anhöhe. Finde eine steigende und eine fallende Gerade. Am Schnittpunkt wechselt die Spielfigur und taucht ins Wasser. Erdrampen führen zurück zur Flagge.', tip:'Bestimme beide Gleichungen getrennt. Die Geraden treffen sich bei (5 | 3).', targets:[{m:.4,b:1,xs:[2.5,3,4,5]},{m:-.75,b:6.75,xs:[6,7,8,9,10,10.5]}], pipes:[{x:3.5,w:.9,height:1.45}], blocks:[[7,3],[8,3]], basins:[{from:9,to:10,swimmable:true,surface:0}], terrain:{'-2':[1,1],'-1':[1,1],0:[1,1],1:[1,0],10:[-2,-1],11:[-1,0]}},
-  9: {title:'Zwei Brücken mit Geländewechsel',task:'Überquere die erste Schlucht, laufe über den Hügel und falle am Ende der Rampe auf den tieferen Boden. Überbrücke danach die zweite Schlucht und sammle die restlichen Sterne.',tip:'Die erste Gerade erreicht die ansteigende Erdrampe bei (4 | 3). Die zweite beginnt erst auf dem tieferen Boden bei (9 | 2).',targets:[{m:.25,b:2,xs:[1,2,3,4]},{m:.5,b:-2.5,xs:[9.5,10,11]}],pipes:[],blocks:[],basins:[{from:2,to:4,swimmable:false},{from:9,to:11,swimmable:false}],terrain:{'-2':[2,2],'-1':[2,2],0:[2,2],1:[2,1],4:[3,4],5:[4,5],6:[5,4],7:[2,2],8:[2,2]}},
+  9: {title:'Zwei Brücken mit Geländewechsel',task:'Überquere die erste Schlucht, laufe über den Hügel und falle am Ende der Rampe auf den tieferen Boden. Überbrücke danach die zweite Schlucht und sammle die restlichen Sterne.',tip:'Die erste Gerade erreicht die ansteigende Erdrampe bei (4 | 3). Die zweite beginnt erst auf dem tieferen Boden bei (9 | 2).',targets:[{m:.25,b:2,xs:[1,2,3,4]},{m:.5,b:-2.5,xs:[9.5,10,11]}],pipes:[{x:-1.15,w:.65,height:3.15,kind:"cactus"}],blocks:[],basins:[{from:2,to:4,swimmable:false},{from:9,to:11,swimmable:false}],terrain:{'-2':[2,2],'-1':[2,2],0:[2,2],1:[2,1],4:[3,4],5:[4,5],6:[5,4],7:[2,2],8:[2,2]}},
   10: {title:'Absteigen und wieder aufsteigen',task:'Starte auf der Anhöhe, falle auf den tieferen Absatz und überquere die erste Schlucht auf einer fallenden Gerade und erreiche das Tal. Laufe ein Stück auf dem Boden, bevor du die zweite, steigende Brücke betrittst. Sammle alle Sterne.',tip:'Bestimme beide Geraden getrennt. Die erste erreicht den Talboden bei (6 | 0). Nutze für die zweite Gerade die gut ablesbaren Sterne bei x = 8 und x = 10.',targets:[{m:-.75,b:4.5,xs:[3.5,4,4.5,5,6]},{m:1.5,b:-11.5,xs:[8,26/3,28/3,10,32/3,34/3]}],pipes:[],blocks:[[5,4],[6,4],[7,4],[6,3]],basins:[{from:3,to:6,swimmable:false},{from:8,to:11,swimmable:true,surface:0}],terrain:{'-2':[4,4],'-1':[4,4],0:[4,4],1:[4,4],2:[2,1]}}
 };
 // Gelände als Rasterprofil: jede Spalte besitzt eine linke und rechte Oberkante.
@@ -2999,8 +2997,219 @@ function drawBasinFish(parent,basin){
     }
     if(waterFish.length&&!waterFishRaf){waterFishLast=0;waterFishRaf=requestAnimationFrame(animateWaterFish);}
 }
+// Unabhängige Dekoration; keine Auswirkungen auf Spielphysik oder Sterne.
+const BIRD_LEVELS=new Set([1,2,4,6,8,9,10]), BIRD_OFFSETS=[-.4,0,.4];
+let birdFlock=null,birdLayer=null,birdRaf=0,birdLast=0;
+const birdRand=(a,b)=>a+Math.random()*(b-a),birdEase=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
+function disposeBirdFlock(){if(birdRaf)cancelAnimationFrame(birdRaf);birdRaf=0;birdLast=0;birdFlock=null;birdLayer?.remove();birdLayer=null;}
+function birdGeometry(){return {blocks:activeBlocks(),water:basinsForLevel(),pipes:pipes.filter(p=>p.height>terrainFloor(p.x)+.1)};}
+// Oberflächen und Luftvolumen getrennt prüfen: unter Überhängen bleibt Platz.
+function birdSurfaces(x,g){return [terrainFloor(x),...g.blocks.filter(b=>Math.abs(x-b.x)<.5-1e-6).map(b=>b.y+.5)];}
+function birdRoof(x,y,g,margin=.23){return g.blocks.some(b=>Math.abs(b.x-x)<.5+margin&&b.y-.5>=y-.015);}
+function birdSpotValid(x,y,g,margin=.24){
+ if(x-margin<viewXMin+.08||x+margin>viewXMax-.08||y<viewYMin+.5||y>6.1)return false;
+ if(Math.abs(x-goalX)<margin+.07)return false;
+ for(const dx of [-margin,0,margin])if(!birdSurfaces(x+dx,g).some(h=>Math.abs(h-y)<.015))return false;
+ return birdVolumeClear(x-margin,x+margin,y,y+.44,g)&&!coins.some(c=>Math.abs(c.x-x)<.42&&Math.abs(c.y-y-.16)<.5);
+}
+function birdPerchValid(s,g){return !!s&&BIRD_OFFSETS.every(off=>birdSpotValid(s.x+off,s.y,g));}
+function birdPerches(g=birdGeometry()){
+ if(g.sites)return g.sites;
+ const sites=[];
+ for(let x=-1.15;x<=viewXMax-.72;x+=.15)for(const y of new Set(birdSurfaces(x,g))){
+  const s={x,y};if(!birdPerchValid(s,g))continue;
+  if(BIRD_OFFSETS.every(off=>birdSkyAccess({x:x+off,y},g)))sites.push(s);
+ }
+ return g.sites=sites;
+}
+function birdPlayerPosition(){const b=supportedBlockAt(playerX);return {x:playerX,y:!running&&!flagLowering&&!celebrationMode&&!attemptEnded&&!deathLocked&&playerFallAltitude===null&&playerArrivalAltitude===null?(b?b.y+.5:terrainFloor(playerX)):trajectoryY(playerX)};}
+function birdDistance(s){const p=birdPlayerPosition();return Math.min(...BIRD_OFFSETS.map(dx=>Math.hypot(s.x+dx-p.x,s.y+.13-p.y-.32)));}
+function chooseBirdPerch(sites,origin=null){let list=sites.filter(s=>birdDistance(s)>1.65&&(!origin||Math.abs(s.x-origin.x)>2));if(!list.length)list=sites.filter(s=>birdDistance(s)>1.3&&(!origin||Math.abs(s.x-origin.x)>.7));return list.length?list[Math.floor(Math.random()*list.length)]:null;}
+function makeBird(parent,i){
+ const palettes=[['#d3a06a','#94643f','#fff0d4'],['#a8b5c6','#66798f','#eaf0f8'],['#d6b6a4','#9a7564','#fff1e3'],['#b4b5a0','#74785c','#f5f0db']];
+ const [body,wing,belly]=palettes[(birdFlock.color+i)%palettes.length],node=el('g',{'data-bird':i,'pointer-events':'none'},parent),shape=el('g',{},node);
+ const feet=el('g',{stroke:'#8b583d','stroke-width':1.35,'stroke-linecap':'round',fill:'none'},shape);
+ el('path',{d:'M-2 -5 L-3 0 h3 M2 -5 L3 0 h3'},feet);
+ el('path',{d:'M-6 -7 L-13 -11 L-10 -4 L-5 -4 Z',fill:wing,stroke:'#655249','stroke-width':.8},shape);
+ el('ellipse',{cx:-1,cy:-7,rx:7.5,ry:5.6,fill:body,stroke:'#655249','stroke-width':.95},shape);
+ el('ellipse',{cx:1.4,cy:-5.7,rx:5,ry:3.4,fill:belly},shape);
+ const flap=el('path',{fill:wing,stroke:'#655249','stroke-width':.8,'stroke-linejoin':'round'},shape);
+ el('circle',{cx:5,cy:-11.5,r:4.5,fill:body,stroke:'#655249','stroke-width':.9},shape);
+ el('path',{d:'M9 -12 L13 -10 L9 -9 Z',fill:'#e5a346',stroke:'#a26e35','stroke-width':.65},shape);
+ el('circle',{cx:6.3,cy:-12.5,r:1.05,fill:'#27323a'},shape);
+ return {node,shape,feet,flap,scale:birdRand(.79,.90),dir:Math.random()<.5?-1:1,phase:birdRand(0,6.28),nextHop:birdRand(.55,2.2),hop:null,dx:0,x:0,y:0};
+}
+function paintBird(b,x,y,air=false,time=0,walking=false){
+ b.x=x;b.y=y;b.node.setAttribute('transform',`translate(${sx(x)} ${sy(y)})`);b.shape.setAttribute('transform',`scale(${b.dir*b.scale} ${b.scale})`);b.feet.setAttribute('opacity',air?.12:1);
+ const stride=walking?Math.sin(time*28+b.phase)*2.8:0;
+ b.feet.firstElementChild.setAttribute('d',`M-2 -5 L${-3+stride} ${-Math.max(0,stride)*.45} h3 M2 -5 L${3-stride} ${-Math.max(0,-stride)*.45} h3`);
+ const w=Math.sin(time*19+b.phase);b.flap.setAttribute('d',air?`M-4 -8 Q-9 ${-9+w*10} -14 ${-12+w*12} Q-9 -4 0 -7 Z`:'M-5 -9 Q-11 -8 -7 -4 Q-1 -4 1 -9 Z');b.node.setAttribute('data-bird-airborne',air?'1':'0');b.node.setAttribute('data-bird-walking',walking?'1':'0');
+}
+// Eine zusammenhängende kubische Flugkurve, ohne getrennte Aufstiegs-/Quer-/Abstiegsphase.
+// Die zeitliche Ease-in-out-Abbildung lässt Start und Landung sanft auslaufen.
+function birdCurvePoint(c,t){
+ if(c.points){const d=t*c.length;let i=1;while(i<c.points.length-1&&c.distances[i]<d)i++;const a=c.points[i-1],b=c.points[i],f=(d-c.distances[i-1])/Math.max(1e-9,c.distances[i]-c.distances[i-1]);return {x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f};}
+ const v=1-t,a=v*v*v,b=3*v*v*t,d=3*v*t*t,e=t*t*t;return {x:a*c[0].x+b*c[1].x+d*c[2].x+e*c[3].x,y:a*c[0].y+b*c[1].y+d*c[2].y+e*c[3].y};
+}
+// Bodenkontakt ist zulässig. Nur das tatsächliche Hindernisvolumen sperrt den Flug.
+function birdVolumeClear(lo,hi,bottom,top,g){
+ if(lo<viewXMin+.015||hi>viewXMax-.015||bottom<viewYMin+.2||top>viewYMax-.015)return false;
+ if(Math.max(terrainFloor(lo),terrainFloor(hi))>bottom+.015)return false;
+ for(let k=Math.ceil(lo);k<=hi;k++)if(Math.max(terrainColumn(k-1)[1],terrainColumn(k)[0])>bottom+.015)return false;
+ if(g.blocks.some(o=>lo<o.x+.5-1e-6&&hi>o.x-.5+1e-6&&o.y+.5>bottom+.015&&o.y-.5<top-.005))return false;
+ if(g.pipes.some(p=>lo<p.x+p.w/2+.055&&hi>p.x-p.w/2-.055&&p.height+(p.kind==='cactus'?.04:.65)>bottom+.015&&terrainFloor(p.x)<top))return false;
+ for(const x of [lo,(lo+hi)/2,hi])if(waterAtPoint(g.water,x,bottom+.025))return false;
+ return true;
+}
+function birdAirClear(q,g){return birdVolumeClear(q.x-.18,q.x+.18,q.y,q.y+.30,g);}
+function birdSweepClear(a,b,g){return birdVolumeClear(Math.min(a.x,b.x)-.18,Math.max(a.x,b.x)+.18,Math.min(a.y,b.y),Math.max(a.y,b.y)+.30,g);}
+// Zusammenhängendes Wegenetz der freien Luft. Geschlossene Hohlräume bleiben ausgeschlossen.
+function birdAirGrid(g){
+ if(g.airGrid)return g.airGrid;
+ const step=.25,x0=viewXMin+.25,y0=viewYMin+.5,nx=Math.floor((viewXMax-.25-x0)/step)+1,ny=Math.floor((viewYMax-.5-y0)/step)+1;
+ const nodes=Array.from({length:nx*ny},(_,i)=>({x:x0+(i%nx)*step,y:y0+Math.floor(i/nx)*step,links:[],sky:false}));
+ for(const n of nodes)n.valid=birdAirClear(n,g);
+ for(let i=0;i<nodes.length;i++)if(nodes[i].valid){for(const [dx,dy] of [[1,0],[0,1],[1,1],[-1,1]]){
+  const x=i%nx+dx,y=Math.floor(i/nx)+dy;if(x<0||x>=nx||y>=ny)continue;const j=y*nx+x;
+  if(nodes[j].valid&&birdSweepClear(nodes[i],nodes[j],g)){nodes[i].links.push(j);nodes[j].links.push(i);}
+ }}
+ const queue=[];for(let i=(ny-1)*nx;i<nodes.length;i++)if(nodes[i].valid){nodes[i].sky=true;queue.push(i);}
+ for(let k=0;k<queue.length;k++)for(const j of nodes[queue[k]].links)if(!nodes[j].sky){nodes[j].sky=true;queue.push(j);}
+ return g.airGrid={nodes,step,x0,y0,nx,ny};
+}
+function birdGridNeighbors(q,g){const grid=birdAirGrid(g),{nodes,step,x0,y0,nx,ny}=grid,ix=Math.round((q.x-x0)/step),iy=Math.round((q.y-y0)/step),out=[];
+ for(let y=Math.max(0,iy-3);y<=Math.min(ny-1,iy+3);y++)for(let x=Math.max(0,ix-3);x<=Math.min(nx-1,ix+3);x++){const i=y*nx+x,n=nodes[i];if(n.sky&&Math.hypot(n.x-q.x,n.y-q.y)<=.76&&birdSweepClear(q,n,g))out.push(i);}
+ return out.sort((a,b)=>Math.hypot(nodes[a].x-q.x,nodes[a].y-q.y)-Math.hypot(nodes[b].x-q.x,nodes[b].y-q.y));
+}
+function birdSkyAccess(q,g){return birdSweepClear(q,{x:q.x,y:viewYMax-.5},g)||birdGridNeighbors(q,g).length>0;}
+function birdGridCorners(a,z,g){
+ const grid=birdAirGrid(g),nodes=grid.nodes,starts=birdGridNeighbors(a,g),ends=new Set(birdGridNeighbors(z,g));if(!starts.length||!ends.size)return null;
+ const prev=new Int32Array(nodes.length).fill(-2),queue=[];for(const i of starts){prev[i]=-1;queue.push(i);}let end=-1;
+ for(let k=0;k<queue.length;k++){const i=queue[k];if(ends.has(i)){end=i;break;}for(const j of nodes[i].links)if(nodes[j].sky&&prev[j]===-2){prev[j]=i;queue.push(j);}}
+ if(end<0)return null;
+ const raw=[z];for(let i=end;i!==-1;i=prev[i])raw.push(nodes[i]);raw.push(a);raw.reverse();
+ const corners=[a];for(let i=0;i<raw.length-1;){let j=raw.length-1;while(j>i+1&&!birdSweepClear(raw[i],raw[j],g))j--;corners.push(raw[j]);i=j;}
+ return corners;
+}
+function birdRoundedRoute(corners,g){
+ const a=corners[0],z=corners[corners.length-1];
+ const points=[a];const lerp=(p,q,t)=>({x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t});
+ for(let i=1;i<corners.length-1;i++){
+  const p=corners[i-1],q=corners[i],r=corners[i+1];let rounded=false;
+  for(const k of [.24,.12,.05]){const u=lerp(q,p,k),v=lerp(q,r,k),arc=[u];for(let j=1;j<=12;j++){const t=j/12;arc.push(lerp(lerp(u,q,t),lerp(q,v,t),t));}
+   if(birdSweepClear(points[points.length-1],u,g)&&arc.every((n,j)=>j===0||birdSweepClear(arc[j-1],n,g))){points.push(...arc);rounded=true;break;}}
+  if(!rounded)points.push(q);
+ }
+ points.push(z);if(points.some((p,i)=>i&&!birdSweepClear(points[i-1],p,g)))return null;
+ const distances=[0];for(let i=1;i<points.length;i++)distances.push(distances[i-1]+Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y));return {points,distances,length:distances[distances.length-1]};
+}
+function birdGridRoute(a,z,g){
+ const corners=birdGridCorners(a,z,g);return corners?birdRoundedRoute(corners,g):null;
+}
+// Bei Überhängen nach Möglichkeit erst in den freien Himmel steigen.
+function birdScenicGridRoute(a,z,g,lift){
+ const high=Math.min(viewYMax-.7,Math.max(a.y,z.y)+lift);
+ const mid=(a.x+z.x)/2,dx=z.x-a.x;
+ for(const y of [high,high-.65,high-1.25]){
+  if(y<Math.max(a.y,z.y)+.85)continue;
+  for(const x of [mid,mid+dx*.22,mid-dx*.22,a.x,z.x]){
+   const q={x,y};if(!birdAirClear(q,g)||!birdSkyAccess(q,g))continue;
+   const first=birdGridCorners(a,q,g);if(!first)continue;
+   const second=birdGridCorners(q,z,g);if(!second)continue;
+   const path=birdRoundedRoute([...first,...second.slice(1)],g);if(path)return path;
+  }
+ }
+ return birdGridRoute(a,z,g);
+}
+function birdFlightCurve(a,z,g,variation=1){
+ const dx=z.x-a.x,dist=Math.abs(dx),base=Math.min(4.6,(2.65+.20*dist)*variation);
+ if(birdRoof(a.x,a.y,g)||birdRoof(z.x,z.y,g))return birdScenicGridRoute(a,z,g,base*.86);
+ // Großzügige, unterschiedlich hohe Bögen; bei Hindernissen die Schulter oder Höhe anpassen.
+ for(const lift of [base,base+.65,base+1.4,base+2.3,base+3.5,base+4.8,base+6.2,base+7.8,base-.65,base-1.3,base-1.95].filter(h=>h>.45)){
+  for(const [startShoulder,endShoulder] of [[.22,.22],[.12,.12],[.055,.055],[.015,.015],[0,0],[-.06,.08],[.08,-.06],[-.06,-.06],[-.14,.02],[.02,-.14],[-.14,-.14]]){
+   const c=[a,{x:a.x+dx*startShoulder,y:a.y+lift},{x:z.x-dx*endShoulder,y:z.y+lift},z];
+   let valid=true,prev=a;const samples=Math.max(180,Math.ceil(dist*65));
+   for(let i=1;i<=samples;i++){const q=birdCurvePoint(c,i/samples);if(!birdAirClear(q,g)||!birdSweepClear(prev,q,g)){valid=false;break;}prev=q;}
+   if(valid)return c;
+  }
+ }
+ return birdScenicGridRoute(a,z,g,base*.86);
+}
+function makeBirdRoute(f,target,reason){
+ const variation=birdRand(.9,1.18),origins=f.birds.map(b=>({x:b.x,y:b.y})),paths=origins.map((a,i)=>birdFlightCurve(a,{x:target.x+BIRD_OFFSETS[i],y:target.y},f.geometry,variation));
+ if(paths.some(c=>!c))return null;
+ const dist=Math.max(...paths.map(c=>{if(c.points)return c.length;let length=0,prev=birdCurvePoint(c,0);for(let i=1;i<=32;i++){const q=birdCurvePoint(c,i/32);length+=Math.hypot(q.x-prev.x,q.y-prev.y);prev=q;}return length;}));
+ return {to:target,origins,paths,start:f.time,duration:Math.min(6.8,2.15+.24*dist)*birdRand(.93,1.08),reason,checked:false};
+}
+function findBirdRoute(f,origin,reason,allowNearOrigin=false){
+ const sites=birdPerches(f.geometry),preferred=chooseBirdPerch(sites,origin);
+ const candidates=sites.filter(s=>birdDistance(s)>1.3&&(!origin||Math.abs(s.x-origin.x)>.7));
+ // Zufällige Reihenfolge, aber bevorzugt einen deutlich anderen Platz.
+ const shuffled=candidates.map(s=>({s,k:Math.random()})).sort((a,b)=>a.k-b.k).map(v=>v.s);
+ const alternatives=allowNearOrigin?sites.filter(s=>birdDistance(s)>1.3):[];
+ for(const target of [preferred,...shuffled,...alternatives])if(target){const route=makeBirdRoute(f,target,reason);if(route)return route;}
+ return null;
+}
+function startBirdFlight(f,reason){
+ const route=findBirdRoute(f,f.site,reason,!birdPerchValid(f.site,f.geometry));
+ if(!route){f.retryAt=f.time+2;return false;}
+ f.flight=route;for(const b of f.birds)b.hop=null;
+ f.layer.setAttribute('data-bird-state','flying');f.layer.setAttribute('data-bird-flight-reason',reason);return true;
+}
+function birdCurrentDistance(f){const p=birdPlayerPosition();return Math.min(...f.birds.map(b=>Math.hypot(b.x-p.x,b.y+.13-p.y-.32)));}
+function birdGroundTarget(f,b,i){
+ const anchor=f.site.x+BIRD_OFFSETS[i],y=f.site.y,current=anchor+b.dx;
+ // Jeder Vogel darf seinen Platz verlassen, aber nicht durch einen Nachbarn,
+ // über eine Kante oder in Wasser, Sterne und Hindernisse laufen.
+ const others=f.birds.filter(q=>q!==b).map(q=>{const j=f.birds.indexOf(q),a=f.site.x+BIRD_OFFSETS[j];return [Math.min(q.x,a+(q.hop?.to??q.dx)),Math.max(q.x,a+(q.hop?.to??q.dx))];});
+ const canReach=x=>{const lo=Math.min(current,x),hi=Math.max(current,x);if(others.some(([l,r])=>hi>l-.30&&lo<r+.30))return false;const n=Math.max(1,Math.ceil((hi-lo)/.035));for(let j=0;j<=n;j++)if(!birdSpotValid(lo+(hi-lo)*j/n,y,f.geometry,.19))return false;return true;};
+ const sign=Math.random()<.5?-1:1,candidates=[];
+ for(const d of [sign,-sign])for(const distance of [birdRand(.34,.59),birdRand(.19,.32),.13,.085]){const target=Math.max(-.62,Math.min(.62,b.dx+d*distance));if(Math.abs(target-b.dx)>.055&&canReach(anchor+target))candidates.push(target);}
+ return candidates.length?candidates[0]:null;
+}
+function tickBirdFlock(dt){
+ const f=birdFlock;if(!f)return;f.time+=dt;
+ const key=activeBlocks().map(b=>b.id).join(',');if(key!==f.key){f.geometry=birdGeometry();f.key=key;}
+ const g=f.geometry;
+ if(!f.flight){const invalid=!birdPerchValid(f.site,g)||f.birds.some((b,i)=>!birdSpotValid(f.site.x+BIRD_OFFSETS[i]+b.dx,f.site.y,g,.19)),near=!appearanceAnimating&&!deathLocked&&birdCurrentDistance(f)<1.22;
+  if(f.time>=f.retryAt&&(invalid||near||f.time>=f.nextFlight))startBirdFlight(f,invalid?'support':near?'player':'random');
+  if(invalid&&!f.flight){f.layer.setAttribute('visibility','hidden');return;}
+  f.layer.removeAttribute('visibility');}
+ if(f.flight){
+  const r=f.flight;
+  const elapsed=f.time-r.start,invalidTarget=!birdPerchValid(r.to,g);
+  // Bei zerstörter Plattform oder blockiertem Ziel sanft von der aktuellen Position umplanen.
+  if((elapsed>=r.duration*.70&&!r.checked)||invalidTarget||!r.paths){
+   r.checked=true;
+   if(invalidTarget||birdDistance(r.to)<1.22||!r.paths){
+    const alt=findBirdRoute(f,r.to,r.reason,invalidTarget)||(!invalidTarget?makeBirdRoute(f,r.to,r.reason):null);
+    if(alt){f.flight=alt;return;}
+    if(invalidTarget||!r.paths){f.site=r.to;f.flight=null;f.retryAt=f.time+.5;f.layer.setAttribute('visibility','hidden');f.layer.setAttribute('data-bird-state','waiting');return;}
+   }
+  }
+  let finished=true;
+  f.birds.forEach((b,i)=>{const t=Math.max(0,Math.min(1,(f.time-r.start-i*.10)/r.duration));if(t<1)finished=false;const c=r.paths[i],q=birdCurvePoint(c,birdEase(t));if(Math.abs(q.x-b.x)>.001)b.dir=Math.sign(q.x-b.x);paintBird(b,q.x,q.y,t>0&&t<1,f.time);});
+  if(finished){f.site=r.to;f.flight=null;f.nextFlight=f.time+birdRand(60,90);f.retryAt=f.time+.7;for(const b of f.birds){b.dx=0;b.hop=null;b.nextHop=f.time+birdRand(.55,2.2);}f.layer.setAttribute('data-bird-state','resting');if(!birdPerchValid(f.site,g)){f.retryAt=f.time;startBirdFlight(f,'support');}}
+  return;
+ }
+ f.birds.forEach((b,i)=>{
+  if(!b.hop&&f.time>=b.nextHop){const target=birdGroundTarget(f,b,i);if(target!==null){const distance=Math.abs(target-b.dx);b.hop={start:f.time,from:b.dx,to:target,duration:Math.max(.32,.14+distance/birdRand(.52,.80)),jump:Math.random()<.28};b.dir=Math.sign(target-b.dx)||b.dir;}else{if(Math.random()<.3)b.dir*=-1;b.nextHop=f.time+birdRand(.55,1.6);}}
+  let height=0,walking=false;if(b.hop){const h=b.hop,t=Math.min(1,(f.time-h.start)/h.duration);b.dx=h.from+(h.to-h.from)*birdEase(t);height=h.jump?.13*Math.sin(Math.PI*t):.012*Math.abs(Math.sin(t*Math.PI*3));walking=!h.jump&&t<1;if(t>=1){b.hop=null;b.nextHop=f.time+birdRand(.65,2.7);}}
+  paintBird(b,f.site.x+BIRD_OFFSETS[i]+b.dx,f.site.y+height,false,f.time,walking);
+ });
+}
+function animateBirdFlock(now){birdRaf=0;if(!birdFlock||!birdLayer?.isConnected)return;const dt=birdLast?Math.min(.10,Math.max(0,(now-birdLast)/1000)):0;if(!birdLast||now-birdLast>=28){birdLast=now;if(!document.hidden&&!paused)tickBirdFlock(dt);}birdRaf=requestAnimationFrame(animateBirdFlock);}
+function initializeBirdFlock(){
+ disposeBirdFlock();if(!BIRD_LEVELS.has(level))return;
+ const geometry=birdGeometry(),sites=birdPerches(geometry),ground=sites.filter(s=>Math.abs(terrainFloor(s.x)-s.y)<.015),site=chooseBirdPerch(ground)||chooseBirdPerch(sites);if(!site)return;
+ birdLayer=el('g',{'data-scene-layer':'birds','data-bird-state':'resting','pointer-events':'none','aria-hidden':'true'},svg);svg.insertBefore(birdLayer,graphSceneLayer);
+ birdFlock={layer:birdLayer,site,geometry,key:geometry.blocks.map(b=>b.id).join(','),birds:[],color:Math.floor(Math.random()*4),time:0,nextFlight:birdRand(60,90),retryAt:0,flight:null};
+ birdFlock.birds=BIRD_OFFSETS.map((_,i)=>makeBird(birdLayer,i));birdFlock.birds.forEach((b,i)=>paintBird(b,site.x+BIRD_OFFSETS[i],site.y));tickBirdFlock(0);birdRaf=requestAnimationFrame(animateBirdFlock);
+}
+
 // ── Statischer Szenenaufbau: Hintergrund, Wasser, Material, Achsen ──
 function initializeSceneLayers(){
+    disposeBirdFlock();
     if(waterFishRaf)cancelAnimationFrame(waterFishRaf);
     waterFishRaf=0;waterFishLast=0;waterFish=[];
     renderedWaterBasins.clear();
@@ -3091,10 +3300,13 @@ function drawDepthEmbers(parent,left,right,wet=false){
 // Unabhängiger, fortlaufender Feuerwerkstakt. Nur ein Timer und begrenzte
 // Lebensdauer pro Rakete; kein Wiederholen einer vorgefertigten Sequenz.
 let fireworksLayer=null,fireworksTimer=0,fireworksLevel=null,fireworksSerial=0;
-let easterEggActivated=false;
+let easterEggActivated=false,easterEggAt=0;
+const eggRocketTimers=new Set();
+function clearEggRockets(){for(const timer of eggRocketTimers){clearTimeout(timer);fireworkAudioTimers.delete(timer);}eggRocketTimers.clear();fireworksLayer?.querySelectorAll('[data-egg-rocket]').forEach(n=>n.remove());}
 let lastFireworkX=null,lastFireworkColor=null;
 const fireworkAudioTimers=new Set();
 function clearFinalFireworks(){
+    clearEggRockets();
     if(fireworksTimer)clearTimeout(fireworksTimer);
     for(const timer of fireworkAudioTimers)clearTimeout(timer);fireworkAudioTimers.clear();
     fireworksTimer=0;fireworksLevel=null;lastFireworkX=null;lastFireworkColor=null;
@@ -3106,11 +3318,11 @@ function launchFinalFireworks(){
     clearFinalFireworks();fireworksLevel=level;
     emitFinalRocket();
 }
-function emitFinalRocket(single=false){
+function emitFinalRocket(single=false,delay=0){
     if(!single)fireworksTimer=0;
     if(!fireworksLayer?.isConnected||(!single&&fireworksLevel!==level)){if(!single)clearFinalFireworks();return;}
     const rocketLayer=fireworksLayer;
-    const now=svg.getCurrentTime(),rand=Math.random;
+    const now=svg.getCurrentTime()+delay,rand=Math.random;
     const colors=['#efab32','#ee6497','#39b9c6','#ae7ce9','#f2c659','#52c98b'];
     let x=110+rand()*780;
     for(let j=0;j<12&&lastFireworkX!==null&&Math.abs(x-lastFireworkX)<105;j++)x=110+rand()*780;
@@ -3118,7 +3330,7 @@ function emitFinalRocket(single=false){
     const colorOptions=colors.filter(c=>c!==lastFireworkColor),color=colorOptions[Math.floor(rand()*colorOptions.length)];lastFireworkColor=color;
     const y=70+rand()*175,flight=.8+rand()*.35,burst=now+flight,i=fireworksSerial++;
     const currentLevel=level;
-    const group=el('g',{'data-firework-batch':i,'data-firework-expires':burst+1.65},fireworksLayer);
+    const group=el('g',{'data-firework-batch':i,'data-firework-expires':burst+1.65,...(single?{'data-egg-rocket':'1'}:{})},fireworksLayer);
     // SMIL-Burst und Zeitgeber teilen eine einmalige Audioauslösung.
     let burstPlayed=false;
     const playBurst=()=>{
@@ -3127,7 +3339,7 @@ function emitFinalRocket(single=false){
         if(audioReady())playSound('firework');
         else if(soundUnlocked&&audioContext?.state==='suspended'&&!document.hidden){audioContext.resume().then(()=>{if(level===currentLevel&&group.isConnected)playSound('firework');}).catch(()=>{});}
     };
-    const audioTimer=setTimeout(()=>{fireworkAudioTimers.delete(audioTimer);playBurst();},flight*1000);fireworkAudioTimers.add(audioTimer);
+    const audioTimer=setTimeout(()=>{fireworkAudioTimers.delete(audioTimer);eggRocketTimers.delete(audioTimer);playBurst();},(flight+delay)*1000);fireworkAudioTimers.add(audioTimer);if(single)eggRocketTimers.add(audioTimer);
     const rocket=el('g',{opacity:0,'data-firework-rocket':i},group);
     el('path',{d:'M0 0 L0 18',stroke:'#fff0b0','stroke-width':2.8,'stroke-linecap':'round',opacity:.8},rocket);
     el('circle',{r:3,fill:'#fff8d3'},rocket);
@@ -3142,7 +3354,7 @@ function emitFinalRocket(single=false){
         const burstAnimation=el('animate',{attributeName:'opacity',values:'0;1;.85;0',keyTimes:'0;.08;.4;1',begin:`${burst}s`,dur:'1.5s'},spark);
         if(j===0)burstAnimation.addEventListener('beginEvent',playBurst,{once:true});
     }
-    for(const node of [...fireworksLayer.children])if(+node.dataset.fireworkExpires<now)node.remove();
+    for(const node of [...fireworksLayer.children])if(+node.dataset.fireworkExpires<svg.getCurrentTime())node.remove();
     if(!single)fireworksTimer=setTimeout(emitFinalRocket,460+rand()*490);
     else setTimeout(()=>group.remove(),(flight+1.7)*1000);
 }
@@ -3629,6 +3841,7 @@ function scene() {
     if (defs)
         defs.querySelectorAll('[id^="plant-mouth-mask-"], [id^="selected-"], [id^="obstacle-ground-"]').forEach(node => node.remove());
     renderParent = dynamicSceneLayer;
+    if(BIRD_LEVELS.has(level)&&!birdFlock)initializeBirdFlock();
     drawGraphLayer();
     renderParent=dynamicSceneLayer;
     pipes.forEach((pipe, index) => drawPipe(pipe, objectPopScale('pipe', pipe, index)));
@@ -3921,9 +4134,12 @@ function drawBlock(block, scale = 1) {
     }
     if(level===5&&block.id==='L5-block-2'){
         const marker=el('g',{'data-easter-egg-marker':block.id,'pointer-events':'none'},g);
-        el('rect',{x:right-17,y:top+2,width:13,height:8,rx:2,fill:'#73502f',stroke:'#55361d','stroke-width':1},marker);
-        el('rect',{x:right-15.5,y:top+3.1,width:10,height:4.7,rx:1.6,fill:easterEggActivated?'#f9db77':'#b8c87e',stroke:'#746c40','stroke-width':.5},marker);
-        el('circle',{cx:right-10.5,cy:top+5.4,r:1.7,fill:easterEggActivated?'#fff6b6':'#e7efaf'},marker);
+        const lx=cx,ly=top-3,progress=easterEggActivated?birdEase((performance.now()-easterEggAt)/260):0,angle=-32+92*progress;
+        el('rect',{x:lx-9,y:top-5,width:18,height:5,rx:1.5,fill:'#74664e',stroke:'#493d2d','stroke-width':1},marker);
+        el('circle',{cx:lx,cy:ly,r:3.3,fill:'#9ca3af',stroke:'#4b5563','stroke-width':1},marker);
+        const arm=el('g',{transform:`rotate(${angle} ${lx} ${ly})`,'data-egg-lever':progress},marker);
+        el('path',{d:`M${lx} ${ly} v-16`,stroke:'#58616b','stroke-width':3.6,'stroke-linecap':'round'},arm);
+        el('circle',{cx:lx,cy:ly-16,r:4,fill:easterEggActivated?'#d9ad56':'#d66b51',stroke:'#754635','stroke-width':1.1},arm);
     }
     if (invalid) {
         el('rect', { x: left + border / 2, y: top + border / 2, width: Math.max(1, width - border), height: Math.max(1, height - border), fill: '#ef4444', opacity: .20, 'pointer-events': 'none' }, g);
@@ -4834,7 +5050,8 @@ function animate(t) {
         if(level===5&&!easterEggActivated){
             const eggBlock=activeBlocks().find(b=>b.id==='L5-block-2');
             if(eggBlock&&playerFallAltitude===null&&playerX>=eggBlock.x-.5&&playerX<=eggBlock.x+.5&&Math.abs(rawY-(eggBlock.y+.5))<1e-6&&supportedBlockAt(playerX)?.id===eggBlock.id){
-                easterEggActivated=true;emitFinalRocket(true);
+                easterEggActivated=true;easterEggAt=performance.now();
+                emitFinalRocket(true);emitFinalRocket(true,.38);emitFinalRocket(true,.76);playSound('click');
             }
         }
         const shownY = rawY;
@@ -5091,7 +5308,6 @@ function setLevelHint(open){
     }
 }
 document.getElementById('levelHintButton').onclick=()=>setLevelHint(!hintOpen);
-document.getElementById('closeLevelHint').onclick=()=>setLevelHint(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hintOpen){setLevelHint(false);e.preventDefault();}});
 function updateLevelInfo() {
     setLevelHint(false);
@@ -5112,7 +5328,7 @@ function resetFlagState() {
     closeLevelQuiz();
     if(fireworksLevel!==null&&fireworksLevel!==level)clearFinalFireworks();
     attemptStarted=false;
-    easterEggActivated=false;
+    easterEggActivated=false;easterEggAt=0;clearEggRockets();
     setBridgesPrepared(false);
     playerSlideBlockId = null;
     playerFreeY=terrainFloor(0);
@@ -5366,6 +5582,7 @@ function load(n) {
     blockDebris = [];
     destroyedBlockIds.clear();
     level = n;
+    disposeBirdFlock();
     playerSupportedBlockId = null;
     playerFallAltitude = null;
     playerFallVelocity = 0;
