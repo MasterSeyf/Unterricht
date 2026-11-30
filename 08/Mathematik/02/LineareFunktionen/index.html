@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>M_08_LineareFunktionen_V83</title>
+<title>M_08_LineareFunktionen_V90</title>
 <style>
 :root { --ui-easing:cubic-bezier(.2,.75,.25,1); --ui-motion:.24s; --ui-fade:.18s; }
 * {
@@ -944,8 +944,8 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 .importSlotChoices small{display:block;margin-top:3px;font-weight:normal;color:#475569;}
 #importSlotWarning{min-height:2.8em;color:#92400e;font-size:13px;}
 /* Einheitliche, dezente Druckanimation ohne Layoutverschiebung. */
-:where(.mainControls button,.levels button,#sandbox,.sandboxSlots button,#showSettings,#showHelp,#copyShareLink):not(:disabled):active{transform:scale(.96);filter:brightness(.93);}
-@media(prefers-reduced-motion:reduce){:where(.mainControls button,.levels button,#sandbox,.sandboxSlots button,#showSettings,#showHelp,#copyShareLink):active{transform:none;}}
+:where(.mainControls button,.levels button,#sandbox,.sandboxSlots button,#showSettings,#showHelp,#copyShareLink,.dialogActions button):not(:disabled):active{transform:scale(.96);filter:brightness(.93);}
+@media(prefers-reduced-motion:reduce){:where(.mainControls button,.levels button,#sandbox,.sandboxSlots button,#showSettings,#showHelp,#copyShareLink,.dialogActions button):active{transform:none;}}
 
 /* V62: ruhige Fehlerübergänge, einheitliche Überschriften und Lernfortschritt. */
 #sandboxDescriptionWrap,#sandboxSharePanel #shareImport{transition:background-color .24s ease,border-color .24s ease,box-shadow .24s ease,color .24s ease;}
@@ -1087,6 +1087,34 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
  #settingsDialog .dialogActions{margin-top:0;gap:6px;}
  #settingsDialog .dialogActions button{min-height:44px;padding:6px 12px;}
 }
+
+.skinHeading{display:flex;align-items:center;justify-content:space-between;gap:8px}.skinHeading #skinBalance{font-size:14px;font-weight:800;color:#895b00;background:#fff3c4;border:1px solid #e8c35a;border-radius:8px;padding:3px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}.skinChoice .skinPrice{font-size:11px;font-weight:700;color:#946000;line-height:1.15;white-space:nowrap}.skinChoice[data-locked="true"] svg{opacity:.55}.skinChoice[data-affordable="false"] .skinPrice{color:#64748b}.skinChoice[data-locked="true"][data-affordable="true"]{border-color:#d6ad47}.factoryReset{display:block;width:100%;margin:4px 0 6px;padding:6px 8px;font-size:12px;color:#b91c1c;background:#fff;border:1px solid #e9b5b5;border-radius:8px}.factoryReset:hover{background:#fff1f2}#factoryResetDialog{max-width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid #cbd5e1;border-radius:14px;padding:20px;box-shadow:0 12px 50px #0f172a44}#factoryResetDialog::backdrop{background:#0f172a66}#factoryResetDialog h2{margin-top:0;font-size:20px}#factoryResetDialog p{line-height:1.5}#factoryResetDialog .deleteConfirmButton{background:#b91c1c;color:white}#settingsDialog .skinChoice{height:auto;min-height:84px}#settingsDialog .skinChoice svg{flex-shrink:0}@media(pointer:coarse){#settingsDialog .skinChoice{min-height:72px;gap:1px}#settingsDialog .skinChoice svg{height:36px;width:28px}#settingsDialog .factoryReset{min-height:36px;margin:2px 0 4px}#settingsDialog .skinPrice{font-size:10px}}
+
+#settingsDialog .functionModeError{color:#b91c1c;font-size:12px;font-weight:700;margin:4px 0 8px}#settingsDialog .functionModeError:empty{display:none}
+/* Rahmen und Leuchtrand verwenden dieselbe Ausblendkurve. */
+#settingsDialog .skinChoice{--skin-rest-bg:#fff;--skin-rest-border:#cbd5e1;--skin-rest-shadow:transparent}
+#settingsDialog .skinChoice:hover{--skin-rest-bg:#f1f5f9}
+#settingsDialog .skinChoice.selected{--skin-rest-bg:#eff6ff;--skin-rest-border:#2563eb;--skin-rest-shadow:#bfdbfe}
+#settingsDialog .skinChoice.selected:hover{--skin-rest-bg:#f1f5f9}
+#settingsDialog .skinChoice.skinRejected{animation:skinRejected .85s ease-out both}
+@keyframes skinRejected{0%,20%{background:#fee2e2;border-color:#ef4444;box-shadow:0 0 0 2px #fca5a5}100%{background:var(--skin-rest-bg);border-color:var(--skin-rest-border);box-shadow:0 0 0 2px var(--skin-rest-shadow)}}
+#settingsDialog .skinChoice.purchaseSelected,#settingsDialog .skinChoice.purchaseSelected:hover{background:#dcfce7;border-color:#16a34a;box-shadow:0 0 0 2px #86efac}
+#settingsDialog .skinChoice.purchaseSelected .skinPrice{color:#166534}
+#settingsDialog .skinChoice.purchaseSelected svg{opacity:1}
+#settingsDialog .skinChoice.purchaseSelected{animation:skinAccepted .55s ease-out}
+@keyframes skinAccepted{0%{background:#bbf7d0;border-color:#15803d;box-shadow:0 0 0 4px #86efac}100%{background:#dcfce7;border-color:#16a34a;box-shadow:0 0 0 2px #86efac}}
+#factoryResetDialog{width:min(510px,calc(100vw - 24px));max-width:calc(100vw - 24px)}
+#factoryResetDialog p{text-align:justify;text-wrap:balance}
+/* Zwei Kartenbreiten pro Knopf; der Resettext wird bei Bedarf einzeilig eingepasst. */
+#settingsDialog{--skin-column-gap:6px;}
+#settingsDialog .skinPicker,#settingsDialog .settingsActions{gap:var(--skin-column-gap);}
+#settingsDialog .settingsActions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;}
+#settingsDialog .settingsActions #factoryReset,#settingsDialog .settingsActions #closeSettings{width:auto;margin:0 4px 0 0;min-width:0;box-sizing:border-box;}
+#settingsDialog .settingsActions #factoryReset{grid-column:1 / 3;padding:8px 3px;background:#b91c1c;color:white;border:1px solid #b91c1c;font-weight:700;font-size:12px;line-height:1.2;white-space:nowrap;}
+#settingsDialog .settingsActions #factoryReset:hover{background:#991b1b;border-color:#991b1b;}
+#settingsDialog .settingsActions #closeSettings{grid-column:4 / 6;}
+@media(max-width:470px){#settingsDialog .settingsActions button{min-width:0;padding:7px 6px;font-size:12px}#settingsDialog .settingsActions #factoryReset{padding:7px 2px;}}
+@media (hover:none) and (pointer:coarse){#settingsDialog{--skin-column-gap:5px;}}
 </style>
 </head>
 <body>
@@ -1237,12 +1265,13 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
       <span>Diese Stufe entspricht der vereinfachten Eingabe mit zusätzlichem Steigungsdreieck, markiertem y-Achsenabschnitt und Erklärungen zu m und b.</span>
     </button>
   </div>
-  <h3>Spielfigur</h3>
+  <p id="modeError" role="alert" class="functionModeError"></p>
+  <div class="skinHeading"><h3>Spielfigur</h3><span id="skinBalance" aria-live="polite" title="Verfügbare Sterne">★ 0</span></div>
   <div id="skinPicker" class="skinPicker" role="radiogroup" aria-label="Spielfigur auswählen"></div>
   <button type="button" class="unlockOption" id="unlockAllLevels" aria-pressed="false"><strong>Alle Level freischalten</strong><span>Diese Option ist gedacht für die Lehrkraft und zum gezielten Demonstrieren. Hier werden alle Level sofort wählbar. Es müssen trotzdem alle Level gelöst werden!</span></button>
-  <p id="modeError" role="alert" style="color:#b91c1c;font-weight:bold"></p>
-  <div class="dialogActions"><button type="button" id="cancelSettings" class="secondary">Abbrechen</button><button type="button" id="applySettings">Übernehmen</button></div>
+  <div class="dialogActions settingsActions"><button type="button" id="factoryReset" class="factoryReset">Spielfortschritt zurücksetzen</button><button type="button" id="closeSettings">Fenster schließen</button></div>
 </dialog>
+<dialog id="factoryResetDialog" aria-labelledby="factoryResetTitle"><h2 id="factoryResetTitle">Spielfortschritt zurücksetzen?</h2><p>Alle Levelfortschritte und Einstellungen werden zurückgesetzt. Falls vorhanden bleiben Sandboxlevel erhalten.</p><div class="dialogActions"><button type="button" id="cancelFactoryReset" class="secondary" autofocus>Abbrechen</button><button type="button" id="confirmFactoryReset" class="deleteConfirmButton">Zurücksetzen</button></div></dialog>
 <dialog id="deleteAllDialog" aria-labelledby="deleteAllTitle" aria-describedby="deleteAllDescription">
   <h2 id="deleteAllTitle">Alles löschen?</h2>
   <p id="deleteAllDescription">Möchtest du alle Objekte löschen und das Gelände auf ebenen Boden zurücksetzen?</p>
@@ -1276,7 +1305,7 @@ let despawnAnimations = [];
 let objectAppearances = [];
 const DESPAWN_DURATION = 460;
 const despawnDuration=item=>item.type==='flooded-cactus'?1000:DESPAWN_DURATION;
-const GAME_VERSION = 83;
+const GAME_VERSION = 90;
 document.title = `M_08_LineareFunktionen_V${GAME_VERSION}`;
 const STORAGE_PREFIX = 'rampenLineareFunktionenKl8V';
 const CONTEXT_STORAGE_KEY = STORAGE_PREFIX + GAME_VERSION;
@@ -1343,9 +1372,9 @@ function unlockSound(event){
         flushPendingSounds();
     }catch(_){}
 }
-const soundNotes={click:[[400,.055,.055]],star:[[660,.09,.095],[880,.13,.065,.055]],start:[[330,.08,.06],[440,.11,.055,.06]],pause:[[330,.07,.055]],resume:[[440,.08,.055]],reset:[[440,.07,.055],[300,.09,.05,.06]],water:[[220,.13,.075,0,95]],break:[[125,.13,.08,0,65]],wilt:[[250,.18,.07,0,95]],place:[[390,.07,.05]],remove:[[300,.10,.05,0,160]],death:[[310,.13,.075],[235,.15,.065,.11],[175,.20,.045,.24]],flag:[[440,.10,.045],[550,.13,.045,.1]],success:[[440,.15,.085],[550,.15,.07,.12],[660,.24,.075,.24]],miss:[[330,.14,.055],[270,.17,.045,.13]],firework:[[100,.14,.04,0,48]],fall:[[300,.15,.033,0,175]],levelSelect:[[280,.07,.050],[415,.09,.040,.05]]};
+const soundNotes={skinAccept:[[523.25,.12,.075],[659.25,.14,.065,.075],[783.99,.19,.075,.15]],skinReject:[[280,.10,.075,0,205],[180,.14,.065,.09,145]],click:[[400,.055,.055]],star:[[660,.09,.095],[880,.13,.065,.055]],start:[[330,.08,.06],[440,.11,.055,.06]],pause:[[330,.07,.055]],resume:[[440,.08,.055]],reset:[[440,.07,.055],[300,.09,.05,.06]],water:[[220,.13,.075,0,95]],break:[[125,.13,.08,0,65]],wilt:[[250,.18,.07,0,95]],place:[[390,.07,.05]],remove:[[300,.10,.05,0,160]],death:[[310,.13,.075],[235,.15,.065,.11],[175,.20,.045,.24]],flag:[[440,.10,.045],[550,.13,.045,.1]],success:[[440,.15,.085],[550,.15,.07,.12],[660,.24,.075,.24]],miss:[[330,.14,.055],[270,.17,.045,.13]],firework:[[100,.14,.04,0,48]],fall:[[300,.15,.033,0,175]],levelSelect:[[280,.07,.050],[415,.09,.040,.05]]};
 let audioNoiseBuffer=null,flagSoundVoice=null;
-let levelSoundCursor=0,levelSoundActive=false;
+let levelSoundCursor=0,levelSoundActive=false,initialBuildWaiting=false;
 function audioReady(){return soundEnabled&&soundUnlocked&&audioContext&&audioContext.state==='running'&&!document.hidden;}
 function noiseBuffer(){
     if(!audioNoiseBuffer){
@@ -1461,7 +1490,7 @@ function updateFlagSound(progress){
     flagSoundVoice.g.gain.setTargetAtTime(.065*Math.min(1,Math.max(.03,(1-progress)*9)),now,.085);
 }
 function tickLevelAppearanceSound(t){
-    if(!levelSoundActive||!appearanceAnimating)return;
+    if(!levelSoundActive||!appearanceAnimating||initialBuildWaiting)return;
     const total=pipes.length+activeBlocks().length+1+coins.length;
     const index=Math.min(total-1,Math.floor((t-appearanceStartedAt)/APPEAR_STAGGER));
     if(index>=levelSoundCursor){levelSoundCursor=index+1;playSound('levelPop');}
@@ -1487,7 +1516,7 @@ function landingSound(onBridge,speed){
 document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')unlockSound(e);},{capture:true});
 for(const type of ['click','pointerup','touchend','keydown'])document.addEventListener(type,unlockSound,{capture:true,passive:true});
 function playUiClick(){playSound('click');}
-document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(b&&!b.disabled&&!['simulate','start','stop','reset','sandbox'].includes(b.id)&&!b.matches('.level,.sandboxSlots button'))playUiClick();},true);
+document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(b&&!b.disabled&&!['simulate','start','stop','reset','sandbox'].includes(b.id)&&!b.matches('.level,.sandboxSlots button,.skinChoice'))playUiClick();},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopFlagSound();pendingSounds.clear();}else if(audioReady()&&flagLowering&&!paused)startFlagSound();});
 
 // Der bisherige Speicherplatz bleibt Sandbox 1; keine Migration mit Datenverlust.
@@ -1496,8 +1525,13 @@ const isSandboxKey=key=>['sandbox','sandbox2','sandbox3'].includes(key);
 let sandboxSlot=[1,2,3].includes(savedContexts.__sandboxSlot)?savedContexts.__sandboxSlot:1;
 functionMode = VALID_FUNCTION_MODES.includes(savedContexts.__functionMode) ? savedContexts.__functionMode : 'free';
 const SKINS=[['mario','Mario'],['flo','Flo'],['princess','Prinzessin'],['robot','Roboter'],['fox','Fuchs']];
-let playerSkin=SKINS.some(([id])=>id===savedContexts.__skin)?savedContexts.__skin:'mario';
+const SKIN_PRICES={mario:0,flo:11,princess:11,robot:11,fox:11};
+const ownedSkins=new Set(['mario',...(Array.isArray(savedContexts.__ownedSkins)?savedContexts.__ownedSkins.filter(id=>SKINS.some(([key])=>key===id)):[])]);
+const oldSkinPrices={mario:0,flo:6,princess:9,robot:13,fox:17};
+let skinSpent=Number.isInteger(savedContexts.__skinSpent)&&savedContexts.__skinSpent>=0?savedContexts.__skinSpent:[...ownedSkins].reduce((sum,id)=>sum+oldSkinPrices[id],0);
+let playerSkin=ownedSkins.has(savedContexts.__skin)?savedContexts.__skin:'mario';
 let pendingSkin=playerSkin;
+let recentlyPurchasedSkin=null;
 
 let activeContextKey = null;
 let savedContextSchemaVersion = Number(savedContexts.__schemaVersion) || 0;
@@ -1565,6 +1599,13 @@ const oldProgress=savedContexts.__progress||{};
 const solvedLevels=new Set(Array.isArray(oldProgress.solvedLevels)
     ? oldProgress.solvedLevels.filter(n=>Number.isInteger(n)&&n>=1&&n<=MAX_LEVEL)
     : Array.from({length:unlockedLevel-1},(_,i)=>i+1));
+// Jeder abgeschlossene reguläre Level vergütet seine eindeutigen Sterne genau einmal.
+function levelStarTotal(n){const d=LEVELS[n],stars=[];if(!d)return 0;const add=(x,y)=>{if(!stars.some(c=>Math.hypot(c.x-x,c.y-y)<1e-7))stars.push({x,y});};d.targets.forEach(t=>t.xs.forEach(x=>add(x,t.m*x+t.b)));(d.extraStars||[]).forEach(([x,y])=>add(x,y));return stars.length;}
+let earnedStars=0;
+const EGG_BONUS_TOTAL=3;
+// Bonus ist unabhängig vom normalen Levelabschluss: auch nachträglich einmalig verdienbar.
+let eggBonusClaimed=savedContexts.__eggBonusClaimed===true;
+function starBalance(){return Math.max(0,earnedStars-skinSpent);}
 function sandboxAvailable() { return sandboxUnlocked || allLevelsUnlocked; }
 // Leveldaten: Sterne werden aus der Zielfunktion erzeugt; keine Musterlösung wird in die UI übernommen.
 // start: optionaler Startblock (seine Oberkante liegt genau bei b), x=0 am rechten Rand.
@@ -1581,6 +1622,7 @@ const LEVELS = {
   9: {title:'Zwei Brücken mit Geländewechsel',task:'Überquere die erste Schlucht, laufe über den Hügel und falle am Ende der Rampe auf den tieferen Boden. Überbrücke danach die zweite Schlucht und sammle die restlichen Sterne.',tip:'Die erste Gerade erreicht die ansteigende Erdrampe bei (4 | 3). Die zweite beginnt erst auf dem tieferen Boden bei (9 | 2).',targets:[{m:.25,b:2,xs:[1,2,3,4]},{m:.5,b:-2.5,xs:[9.5,10,11]}],pipes:[{x:-1.15,w:.65,height:3.15,kind:"cactus"}],blocks:[],basins:[{from:2,to:4,swimmable:false},{from:9,to:11,swimmable:false}],terrain:{'-2':[2,2],'-1':[2,2],0:[2,2],1:[2,1],4:[3,4],5:[4,5],6:[5,4],7:[2,2],8:[2,2]}},
   10: {title:'Absteigen und wieder aufsteigen',task:'Starte auf der Anhöhe, falle auf den tieferen Absatz und überquere die erste Schlucht auf einer fallenden Gerade und erreiche das Tal. Laufe ein Stück auf dem Boden, bevor du die zweite, steigende Brücke betrittst. Sammle alle Sterne.',tip:'Bestimme beide Geraden getrennt. Die erste erreicht den Talboden bei (6 | 0). Nutze für die zweite Gerade die gut ablesbaren Sterne bei x = 8 und x = 10.',targets:[{m:-.75,b:4.5,xs:[3.5,4,4.5,5,6]},{m:1.5,b:-11.5,xs:[8,26/3,28/3,10,32/3,34/3]}],pipes:[],blocks:[[5,4],[6,4],[7,4],[6,3]],basins:[{from:3,to:6,swimmable:false},{from:8,to:11,swimmable:true,surface:0}],terrain:{'-2':[4,4],'-1':[4,4],0:[4,4],1:[4,4],2:[2,1]}}
 };
+earnedStars=Number.isInteger(savedContexts.__earnedStars)&&savedContexts.__earnedStars>=0?Math.min(savedContexts.__earnedStars,10000):[...solvedLevels].reduce((sum,n)=>sum+levelStarTotal(n),0);
 // Gelände als Rasterprofil: jede Spalte besitzt eine linke und rechte Oberkante.
 // Gleiche Höhen ergeben ganze Erdkacheln, ±1 eine schräge Kachel. -8 ist offen.
 const BASIN_DEATH_Y = viewYMin;
@@ -1612,7 +1654,12 @@ function terrainOnlySpans(h){
     }
     return spans;
 }
-function waterSeeds(){return level===0?sandboxWater:(LEVELS[level]?.basins||[]).map(b=>({x:(b.from+b.to)/2,surface:b.surface??DEFAULT_WATER_SURFACE}));}
+const regularWaterSeeds=new Map();
+function waterSeeds(){
+    if(level===0)return sandboxWater;
+    if(!regularWaterSeeds.has(level))regularWaterSeeds.set(level,(LEVELS[level]?.basins||[]).map(b=>({x:(b.from+b.to)/2,surface:b.surface??DEFAULT_WATER_SURFACE})));
+    return regularWaterSeeds.get(level);
+}
 // Wasser ist eine zusammenhängende zweidimensionale Freifläche unterhalb
 // des gewählten Pegels. Zerlegung in Trapeze an allen Gelände- und Objektkanten.
 const WATER_EPS=1e-8;
@@ -1660,30 +1707,7 @@ function getWaterGeometry(terrainKey=terrainGeometryKey()){
 }
 function waterObstacleRects(){return getWaterGeometry().rects;}
 let waterGeometryCacheKey=null, waterGeometryCache=new Map(), basinCacheKey=null, basinCache=[];
-let basinObstacleSnapshot=new Map(), basinObstacleKey=null, basinRevision=0;
-// Geschlossene Berührung mit einem Wassertrapez, nicht nur mit seiner Bounding Box.
-function waterCellTouchesRect(c,rect){
-    const l=Math.max(rect.l,c.l),r=Math.min(rect.r,c.r);
-    return r>=l-WATER_EPS && rect.lo<=c.hi+WATER_EPS &&
-        rect.hi>=Math.min(cellBottom(c,l),cellBottom(c,r))-WATER_EPS;
-}
-function obstacleTouchesWater(rect,regions){
-    return regions.some(q=>q.cells.some(c=>waterCellTouchesRect(c,rect)));
-}
-// Sonderfall: Eine Wasserquelle wurde vollständig von festen Objekten verdeckt.
-function obstacleTouchesUnfilledSeed(rect,seed){
-    if(rect.lo>seed.surface+WATER_EPS)return false;
-    const span=terrainOnlySpans(seed.surface).find(q=>seed.x>=q.from-WATER_EPS&&seed.x<q.to+WATER_EPS);
-    if(!span)return false;
-    const l=Math.max(span.from,rect.l),r=Math.min(span.to,rect.r);
-    if(r<l-WATER_EPS)return false;
-    for(let i=Math.max(viewXMin,Math.floor(l));i<viewXMax&&i<=r;i++){
-        const a=Math.max(l,i),b=Math.min(r,i+1);if(b<a-WATER_EPS)continue;
-        const [h0,h1]=terrainColumn(i),floor=x=>h0+(h1-h0)*(x-i);
-        if(rect.hi>=Math.min(floor(a),floor(b))-WATER_EPS)return true;
-    }
-    return false;
-}
+let basinObstacleKey=null, basinRevision=0;
 function waterRegionsAtHeight(h){
     const geometry=getWaterGeometry(), key=geometry.key;
     if(key!==waterGeometryCacheKey){waterGeometryCacheKey=key;waterGeometryCache.clear();}
@@ -1749,23 +1773,19 @@ function waterRegionForSeed(x,h,allowDisplacement=false){
     candidates.sort((a,b)=>Math.max(a.from-x,x-a.to,0)-Math.max(b.from-x,x-b.to,0)||b.area-a.area);
     return candidates[0]||null;
 }
+const regularBasinKeys=new Map();
 function basinsForLevel(){
     const seeds=waterSeeds();
     const terrainKey=terrainGeometryKey();
-    const key=JSON.stringify([level,terrainKey,seeds]);
+    // Nur die Sandbox verändert ihre Quellen. Für reguläre Level bleibt der
+    // Schlüssel gleich, auch wenn ein Blockbruch eine neue Geometrie erzeugt.
+    let key;
+    if(level===0)key=JSON.stringify([level,terrainKey,seeds]);
+    else{if(!regularBasinKeys.has(level))regularBasinKeys.set(level,JSON.stringify([level,terrainKey,seeds]));key=regularBasinKeys.get(level);}
     const geometry=seeds.length?getWaterGeometry(terrainKey):null;
     const rects=geometry?geometry.rects:[];
     const obstacleKey=geometry?geometry.obstacleKey:'[]';
     if(key===basinCacheKey&&obstacleKey===basinObstacleKey)return basinCache;
-    const next=new Map(rects.map(r=>[JSON.stringify(r),r]));
-    if(key===basinCacheKey){
-        const removed=[...basinObstacleSnapshot].filter(([k])=>!next.has(k)).map(([,r])=>r);
-        const added=[...next].filter(([k])=>!basinObstacleSnapshot.has(k)).map(([,r])=>r);
-        const missing=seeds.filter(seed=>!basinCache.some(b=>seedInBasin(seed,b)));
-        const affected=[...removed,...added].some(r=>obstacleTouchesWater(r,basinCache))||
-            removed.some(r=>missing.some(seed=>obstacleTouchesUnfilledSeed(r,seed)));
-        if(!affected){basinObstacleSnapshot=next;basinObstacleKey=obstacleKey;return basinCache;}
-    }
     const regions=new Map();
     for(const seed of seeds){
         const r=waterRegionForSeed(seed.x,seed.surface,true);if(!r)continue;
@@ -1779,7 +1799,14 @@ function basinsForLevel(){
         const larger=result.find(q=>q.surface>r.surface+WATER_EPS&&waterContains(q,x,y));
         if(larger)larger.seeds.push(...r.seeds);else result.push(r);
     }
-    basinCache=result.reverse();basinCacheKey=key;basinObstacleSnapshot=next;basinObstacleKey=obstacleKey;basinRevision++;return basinCache;
+    result.reverse();
+    // Bei geänderter Hindernisgeometrie den Zusammenhang vollständig neu prüfen.
+    // Bleibt die Wasserform identisch, den bisherigen Hintergrund/Fische erhalten.
+    const unchanged=key===basinCacheKey&&result.length===basinCache.length&&result.every((r,i)=>
+        waterRenderKey(r)===waterRenderKey(basinCache[i])&&JSON.stringify(r.seeds)===JSON.stringify(basinCache[i].seeds));
+    basinCacheKey=key;basinObstacleKey=obstacleKey;
+    if(!unchanged){basinCache=result;basinRevision++;}
+    return basinCache;
 }
 // Oberflächenmaterial unter einem aufliegenden Hindernis: Das Rohr verdrängt
 // Wasser, aber macht den Boden nicht automatisch trocken. Die Färbung nutzt
@@ -1878,7 +1905,7 @@ function groundSurfaceWet(x,height,regions,rects){
     }
     return false;
 }
-function basinAt(x,y){return basinsForLevel().filter(b=>y===undefined?waterIntervalsAt(b,x).some(([lo,hi])=>hi>lo+WATER_EPS):waterContains(b,x,y)).at(-1)||null;}
+function basinAt(x,y){const regions=basinsForLevel();for(let i=regions.length-1;i>=0;i--){const b=regions[i];if(y===undefined?waterIntervalsAt(b,x).some(([lo,hi])=>hi>lo+WATER_EPS):waterContains(b,x,y))return b;}return null;}
 function basinBySeed(x){return basinsForLevel().find(b=>b.seeds.some(s=>s.x===x))||null;}
 function seedInBasin(seed,b){return !!b&&b.seeds.some(s=>s.x===seed.x&&s.surface===seed.surface);}
 let playerFreeY=0;
@@ -1926,7 +1953,7 @@ const sandboxSelection = document.getElementById('sandboxSelection');
 // -----------------------------------------------------------------------------
 function el(tag, attrs = {}, parent = renderParent) {
     const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
-    Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+    for(const key of Object.keys(attrs))node.setAttribute(key,attrs[key]);
     parent.appendChild(node);
     return node;
 }
@@ -1934,7 +1961,7 @@ function evaluateFunction(params, x) {
     return params ? params.m * x + params.b : NaN;
 }
 // ── Objektgeometrie und Kollisionen ──
-function activeBlocks() { return blocks.filter(block => !destroyedBlockIds.has(String(block.id))); }
+function activeBlocks() { return destroyedBlockIds.size?blocks.filter(block => !destroyedBlockIds.has(String(block.id))):blocks.slice(); }
 function blockOverlapsPlayerX(block, x) {
     return x + PLAYER_HALF_WIDTH > block.x - .5 && x - PLAYER_HALF_WIDTH < block.x + .5;
 }
@@ -1960,11 +1987,69 @@ function blockOverlapsGreenPipe(candidate){return pipes.some(pipe=>pipeBlockOver
 function blockOverlapsTerrain(candidate){
     return terrainRangeExtrema(candidate.x-.5,candidate.x+.5).max>candidate.y-.5+WATER_EPS;
 }
+function starInsideBlock(star,block){return Math.abs(star.x-block.x)<.5-1e-7&&Math.abs(star.y-block.y)<.5-1e-7;}
+function starInsidePipe(star,pipe){return Math.abs(star.x-pipe.x)<pipe.w/2-1e-7&&star.y>terrainFloor(star.x)+1e-7&&star.y<pipe.height-1e-7;}
+function starOverlapsObjects(star){return star.y<terrainFloor(star.x)-1e-7||activeBlocks().some(b=>starInsideBlock(star,b))||pipes.some(q=>starInsidePipe(star,q));}
+// Exact vertical decomposition of the free space for the centre of a star.
+// A drag may use only the component containing the initial star. A boundary
+// contact is legal, but a zero-width passage never joins two components.
+function starAirSpace(){
+    const xmin=viewXMin+.25,xmax=viewXMax-.25,ymin=viewYMin+.25,ymax=viewYMax-.25,eps=1e-8;
+    const solids=[...activeBlocks().map(b=>({l:b.x-.5,r:b.x+.5,lo:b.y-.5,hi:b.y+.5})),...pipes.map(p=>({l:p.x-p.w/2,r:p.x+p.w/2,lo:ymin,hi:p.height}))];
+    const cuts=[xmin,xmax,...Array.from({length:viewXMax-viewXMin-1},(_,i)=>viewXMin+i+1)];
+    for(const o of solids)for(const x of [o.l,o.r])if(x>xmin&&x<xmax)cuts.push(x);
+    const xs=cuts.sort((a,b)=>a-b).filter((x,i,a)=>!i||x-a[i-1]>eps),cells=[],slabs=[];
+    for(let k=0;k<xs.length-1;k++){
+        const l=xs[k],r=xs[k+1],mid=(l+r)/2,col=Math.floor(mid),[a,b]=terrainColumn(col),slope=b-a;
+        const floor=x=>a+slope*(x-col);
+        const ranges=solids.filter(o=>o.l<mid&&o.r>mid).map(o=>[Math.max(ymin,o.lo),Math.min(ymax,o.hi)]).filter(([a,b])=>b>a+eps).sort((a,b)=>a[0]-b[0]);
+        const gaps=[];let y=ymin;for(const [lo,hi] of ranges){if(lo>y+eps)gaps.push([y,lo]);y=Math.max(y,hi);}if(y<ymax-eps)gaps.push([y,ymax]);
+        const slab=[];slabs.push(slab);
+        for(const [lo,hi] of gaps){
+            let left=l,right=r;const fl=floor(l),fr=floor(r);
+            if(fl>=hi-eps&&fr>=hi-eps)continue;
+            if(fl>hi&&slope<0)left=l+(hi-fl)/slope;
+            if(fr>hi&&slope>0)right=l+(hi-fl)/slope;
+            if(right-left<=eps)continue;
+            const bottom=x=>Math.max(lo,floor(x)),corners=[{x:left,y:hi},{x:right,y:hi},{x:right,y:bottom(right)}];
+            if(Math.abs(slope)>eps){const cross=col+(lo-a)/slope;if(cross>left+eps&&cross<right-eps)corners.push({x:cross,y:lo});}
+            corners.push({x:left,y:bottom(left)});
+            const c={id:cells.length,left,right,bottom,hi,corners,links:[],component:-1,center:{x:(left+right)/2,y:(bottom((left+right)/2)+hi)/2}};
+            cells.push(c);slab.push(c);
+        }
+        if(k>0)for(const c of slab)for(const prev of slabs[k-1])if(Math.abs(prev.right-l)<eps&&Math.abs(c.left-l)<eps&&Math.min(prev.hi,c.hi)-Math.max(prev.bottom(l),c.bottom(l))>eps){c.links.push(prev);prev.links.push(c);}
+    }
+    const components=[];for(const c of cells)if(c.component<0){const id=components.length,group=[c];c.component=id;for(let i=0;i<group.length;i++)for(const n of group[i].links)if(n.component<0){n.component=id;group.push(n);}components.push(group);}
+    return {cells,components,xmin,xmax,ymin,ymax};
+}
+function starCellContains(c,q){return q.x>=c.left-1e-9&&q.x<=c.right+1e-9&&q.y>=c.bottom(q.x)-1e-9&&q.y<=c.hi+1e-9;}
+function nearestStarAir(q,cells){
+    let best=null,dist=Infinity;
+    const consider=(c,p)=>{
+        // At a vertical terrain edge the closed polygon may belong to the
+        // lower side, while terrainFloor uses the higher side. Nudge inward.
+        if(starOverlapsObjects(p)){p={x:p.x+(c.center.x-p.x)*1e-6,y:p.y+(c.center.y-p.y)*1e-6};if(starOverlapsObjects(p))return;}
+        const d=(p.x-q.x)**2+(p.y-q.y)**2;if(d<dist){dist=d;best={x:p.x,y:p.y,component:c.component};}
+    };
+    for(const c of cells){if(starCellContains(c,q)){consider(c,{x:q.x,y:q.y});if(dist===0)break;}
+        for(let i=0;i<c.corners.length;i++){const a=c.corners[i],b=c.corners[(i+1)%c.corners.length],dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy,t=len?clamp(((q.x-a.x)*dx+(q.y-a.y)*dy)/len,0,1):0;consider(c,{x:a.x+t*dx,y:a.y+t*dy});}
+    }return best;
+}
+function startStarAirDrag(d,star,space=starAirSpace()){
+    const initial=nearestStarAir(star,space.cells);d.starAir=space;d.starComponent=initial?.component??-1;
+    if(initial){star.x=initial.x;star.y=initial.y;star.dragInvalid=false;d.lastValidX=star.x;d.lastValidY=star.y;}
+}
+function moveStarInAir(d,star,point){
+    if(!d.starAir)startStarAirDrag(d,star);
+    const cells=d.starAir.components[d.starComponent];if(!cells?.length)return;
+    const q={x:clamp(point.x,d.starAir.xmin,d.starAir.xmax),y:clamp(point.y,d.starAir.ymin,d.starAir.ymax)};
+    const next=nearestStarAir(q,cells);if(next){star.x=next.x;star.y=next.y;star.dragInvalid=false;d.lastValidX=star.x;d.lastValidY=star.y;}
+}
 function blockOverlapsAnotherBlock(candidate, ignoreId = candidate.id) {
     const overlapsBlock = blocks.some(other => String(other.id) !== String(ignoreId) &&
         Math.abs(other.x - candidate.x) < 1 - 1e-8 &&
         Math.abs(other.y - candidate.y) < 1 - 1e-8);
-    return overlapsBlock || blockOverlapsGreenPipe(candidate) || blockOverlapsTerrain(candidate);
+    return overlapsBlock || blockOverlapsGreenPipe(candidate) || blockOverlapsTerrain(candidate) || coins.some(c=>starInsideBlock(c,candidate));
 }
 function pipeOverlapsOtherPipe(candidate, ignoreId = candidate.id) {
     const candidateLeft = candidate.x - candidate.w / 2;
@@ -1982,14 +2067,14 @@ function pipeOverlapsOtherPipe(candidate, ignoreId = candidate.id) {
 function pipeOverlapsBlock(candidate){return activeBlocks().some(block=>pipeBlockOverlap(candidate,block));}
 function cactusFlooded(candidate,regions=basinsForLevel()){
     if(candidate.kind!=='cactus')return false;
-    const left=candidate.x-candidate.w/2,right=candidate.x+candidate.w/2,lo=terrainFloor(candidate.x),hi=candidate.height;
+    const left=candidate.x-candidate.w/2,right=candidate.x+candidate.w/2,lo=obstacleFootHeight(candidate),hi=candidate.height;
     return regions.some(q=>q.cells.some(c=>{
         const l=Math.max(left,c.l),r=Math.min(right,c.r);
         return r-l>WATER_EPS && Math.min(hi,c.hi)-Math.max(lo,Math.min(cellBottom(c,l),cellBottom(c,r)))>WATER_EPS;
     }));
 }
 function pipeOverlapsOtherObjects(candidate, ignoreId = candidate.id) {
-    return terrainAt(candidate.x)==='pit' || cactusFlooded(candidate) || pipeOverlapsOtherPipe(candidate, ignoreId) || pipeOverlapsBlock(candidate);
+    return terrainAt(candidate.x)==='pit' || cactusFlooded(candidate) || pipeOverlapsOtherPipe(candidate, ignoreId) || pipeOverlapsBlock(candidate) || coins.some(c=>starInsidePipe(c,candidate));
 }
 function deterministicShuffle(values, seed) {
     const out = values.slice();
@@ -2315,7 +2400,7 @@ function popScaleFromElapsed(elapsed) {
 }
 function popScale(index) {
     return appearanceAnimating
-        ? popScaleFromElapsed((paused?pausedAt:performance.now()) - appearanceStartedAt - index * APPEAR_STAGGER)
+        ? popScaleFromElapsed((initialBuildWaiting?appearanceStartedAt:paused?pausedAt:performance.now()) - appearanceStartedAt - index * APPEAR_STAGGER)
         : 1;
 }
 function objectPopScale(type, object, fallbackIndex) {
@@ -2327,7 +2412,11 @@ function objectPopScale(type, object, fallbackIndex) {
 function beginObjectAppearance() {
     appearanceStartedAt = performance.now();
     appearanceAnimating = true;
-    levelSoundCursor=0;levelSoundActive=soundUnlocked;
+    levelSoundCursor=0;levelSoundActive=true;
+    // Der erste Aufbau beginnt nach dem Begrüßungsdialog: Safari und andere
+    // Browser erlauben Web Audio erst nach einer echten Benutzerinteraktion.
+    initialBuildWaiting=!soundUnlocked&&helpDialog.open;
+    if(initialBuildWaiting){scene();return;}
     playSound('levelSelect');
     last = 0;
     scene();
@@ -2405,7 +2494,7 @@ function updateMainControlState(){
     setDisabled(stopBtn,!!(!paused && !running && !flagLowering && !celebrationMode));
     const label=paused?'Fortsetzen':'Pausieren';
     if(stopBtn.textContent!==label)stopBtn.textContent=label;
-    stopBtn.title=label+' (P)';
+    const title=label+' (P)';if(stopBtn.title!==title)stopBtn.title=title;
     setDisabled(resetBtn,!attemptStarted&&!bridgesPrepared);
 }
 function setBridgesPrepared(prepared){
@@ -2416,8 +2505,16 @@ function setBridgesPrepared(prepared){
 // Laufvorhersage und tatsächliche Bewegung verwenden denselben Wasserfaktor.
 const PLAYER_WALK_SPEED=.0025, PLAYER_WATER_SPEED_FACTOR=.75;
 function playerWalkingSpeed(x,y){return PLAYER_WALK_SPEED*(basinAt(x,y+1e-6)?PLAYER_WATER_SPEED_FACTOR:1);}
+let regularBridgeKeyCache=null;
 function bridgeGeometryKey(){
-    return JSON.stringify([level,level===0?sandboxTerrain:null,p?.m,p?.b,p2?.m,p2?.b,activeBlocks().map(b=>[b.id,b.x,b.y]),level===0?sandboxWater:null,level===0?pipes.filter(isWaterPipe).map(p=>[p.x,p.w,p.height]):null]);
+    if(level!==0){
+        const c=regularBridgeKeyCache;
+        if(c&&c.level===level&&c.m===p?.m&&c.b===p?.b&&c.m2===p2?.m&&c.b2===p2?.b&&c.blocks.length===blocks.length&&blocks.every((v,i)=>{const q=c.blocks[i];return q.id===v.id&&q.x===v.x&&q.y===v.y&&q.dead===destroyedBlockIds.has(String(v.id));}))return c.key;
+        const key=JSON.stringify([level,null,p?.m,p?.b,p2?.m,p2?.b,activeBlocks().map(b=>[b.id,b.x,b.y]),null,null]);
+        regularBridgeKeyCache={level,m:p?.m,b:p?.b,m2:p2?.m,b2:p2?.b,blocks:blocks.map(v=>({id:v.id,x:v.x,y:v.y,dead:destroyedBlockIds.has(String(v.id))})),key};
+        return key;
+    }
+    return JSON.stringify([level,sandboxTerrain,p?.m,p?.b,p2?.m,p2?.b,activeBlocks().map(b=>[b.id,b.x,b.y]),sandboxWater,pipes.filter(isWaterPipe).map(p=>[p.x,p.w,p.height])]);
 }
 function predictedBridgeRuns(){
     const key=bridgeGeometryKey();
@@ -2637,8 +2734,8 @@ function drawCoin(c, scale = 1) {
     const isSelected = isSandboxStar && selectedSandboxObject && selectedSandboxObject.type === 'star' && String(selectedSandboxObject.id) === String(c.id);
     const starTransform = scaleAround(scale, sx(c.x), sy(c.y));
     const g = el('g', { transform: starTransform, ...(isSandboxStar ? { 'data-object-type': 'star', 'data-object-id': c.id, 'style': 'cursor:grab' } : {}) });
-    if (isSelected)
-        el('circle', { cx: sx(c.x), cy: sy(c.y), r: 19, fill: 'none', stroke: '#facc15', 'stroke-width': 5 }, g);
+    if (isSelected || c.dragInvalid)
+        el('circle', { cx: sx(c.x), cy: sy(c.y), r: 19, fill: 'none', stroke: c.dragInvalid?'#dc2626':'#facc15', 'stroke-width': 5 }, g);
     el('circle', { cx: sx(c.x), cy: sy(c.y), r: 14, fill: '#ffd84d', stroke: isSelected ? '#facc15' : '#b98200', 'stroke-width': isSelected ? 4 : 3 }, g);
     addText({ x: sx(c.x), y: sy(c.y) + 6, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 'bold', fill: '#8a5a00' }, '★', g);
 }
@@ -3040,7 +3137,7 @@ function makeBird(parent,i){
  return {node,shape,feet,flap,scale:birdRand(.79,.90),dir:Math.random()<.5?-1:1,phase:birdRand(0,6.28),nextHop:birdRand(.55,2.2),hop:null,dx:0,x:0,y:0};
 }
 function paintBird(b,x,y,air=false,time=0,walking=false){
- b.x=x;b.y=y;b.node.setAttribute('transform',`translate(${sx(x)} ${sy(y)})`);b.shape.setAttribute('transform',`scale(${b.dir*b.scale} ${b.scale})`);b.feet.setAttribute('opacity',air?.12:1);
+ if(b.x!==x||b.y!==y||!b.node.hasAttribute('transform'))b.node.setAttribute('transform',`translate(${sx(x)} ${sy(y)})`);b.x=x;b.y=y;const shapeTransform=`scale(${b.dir*b.scale} ${b.scale})`;if(b.shape.getAttribute('transform')!==shapeTransform)b.shape.setAttribute('transform',shapeTransform);const opacity=air?'0.12':'1';if(b.feet.getAttribute('opacity')!==opacity)b.feet.setAttribute('opacity',opacity);
  const stride=walking?Math.sin(time*28+b.phase)*2.8:0;
  b.feet.firstElementChild.setAttribute('d',`M-2 -5 L${-3+stride} ${-Math.max(0,stride)*.45} h3 M2 -5 L${3-stride} ${-Math.max(0,-stride)*.45} h3`);
  const w=Math.sin(time*19+b.phase);b.flap.setAttribute('d',air?`M-4 -8 Q-9 ${-9+w*10} -14 ${-12+w*12} Q-9 -4 0 -7 Z`:'M-5 -9 Q-11 -8 -7 -4 Q-1 -4 1 -9 Z');b.node.setAttribute('data-bird-airborne',air?'1':'0');b.node.setAttribute('data-bird-walking',walking?'1':'0');
@@ -3048,7 +3145,7 @@ function paintBird(b,x,y,air=false,time=0,walking=false){
 // Eine zusammenhängende kubische Flugkurve, ohne getrennte Aufstiegs-/Quer-/Abstiegsphase.
 // Die zeitliche Ease-in-out-Abbildung lässt Start und Landung sanft auslaufen.
 function birdCurvePoint(c,t){
- if(c.points){const d=t*c.length;let i=1;while(i<c.points.length-1&&c.distances[i]<d)i++;const a=c.points[i-1],b=c.points[i],f=(d-c.distances[i-1])/Math.max(1e-9,c.distances[i]-c.distances[i-1]);return {x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f};}
+ if(c.points){const d=t*c.length;let lo=1,hi=c.points.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(c.distances[mid]<d)lo=mid+1;else hi=mid;}const i=lo,a=c.points[i-1],b=c.points[i],f=(d-c.distances[i-1])/Math.max(1e-9,c.distances[i]-c.distances[i-1]);return {x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f};}
  const v=1-t,a=v*v*v,b=3*v*v*t,d=3*v*t*t,e=t*t*t;return {x:a*c[0].x+b*c[1].x+d*c[2].x+e*c[3].x,y:a*c[0].y+b*c[1].y+d*c[2].y+e*c[3].y};
 }
 // Bodenkontakt ist zulässig. Nur das tatsächliche Hindernisvolumen sperrt den Flug.
@@ -3061,6 +3158,8 @@ function birdVolumeClear(lo,hi,bottom,top,g){
  for(const x of [lo,(lo+hi)/2,hi])if(waterAtPoint(g.water,x,bottom+.025))return false;
  return true;
 }
+function birdBufferedClear(q,g,pad=.22){return birdVolumeClear(q.x-.18-pad,q.x+.18+pad,q.y-pad,q.y+.30+pad,g);}
+function birdSafeSweep(a,b,g,margin=.22){const length=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(2,Math.ceil(length/.10));for(let i=0;i<=n;i++){const t=i/n,q={x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};if(!birdBufferedClear(q,g,margin))return false;}return birdSweepClear(a,b,g);}
 function birdAirClear(q,g){return birdVolumeClear(q.x-.18,q.x+.18,q.y,q.y+.30,g);}
 function birdSweepClear(a,b,g){return birdVolumeClear(Math.min(a.x,b.x)-.18,Math.max(a.x,b.x)+.18,Math.min(a.y,b.y),Math.max(a.y,b.y)+.30,g);}
 // Zusammenhängendes Wegenetz der freien Luft. Geschlossene Hohlräume bleiben ausgeschlossen.
@@ -3068,7 +3167,7 @@ function birdAirGrid(g){
  if(g.airGrid)return g.airGrid;
  const step=.25,x0=viewXMin+.25,y0=viewYMin+.5,nx=Math.floor((viewXMax-.25-x0)/step)+1,ny=Math.floor((viewYMax-.5-y0)/step)+1;
  const nodes=Array.from({length:nx*ny},(_,i)=>({x:x0+(i%nx)*step,y:y0+Math.floor(i/nx)*step,links:[],sky:false}));
- for(const n of nodes)n.valid=birdAirClear(n,g);
+ for(const n of nodes){n.valid=birdAirClear(n,g);n.clearance=n.valid?(birdBufferedClear(n,g,.30)?0:birdBufferedClear(n,g,.16)?1:3):9;}
  for(let i=0;i<nodes.length;i++)if(nodes[i].valid){for(const [dx,dy] of [[1,0],[0,1],[1,1],[-1,1]]){
   const x=i%nx+dx,y=Math.floor(i/nx)+dy;if(x<0||x>=nx||y>=ny)continue;const j=y*nx+x;
   if(nodes[j].valid&&birdSweepClear(nodes[i],nodes[j],g)){nodes[i].links.push(j);nodes[j].links.push(i);}
@@ -3084,19 +3183,23 @@ function birdGridNeighbors(q,g){const grid=birdAirGrid(g),{nodes,step,x0,y0,nx,n
 function birdSkyAccess(q,g){return birdSweepClear(q,{x:q.x,y:viewYMax-.5},g)||birdGridNeighbors(q,g).length>0;}
 function birdGridCorners(a,z,g){
  const grid=birdAirGrid(g),nodes=grid.nodes,starts=birdGridNeighbors(a,g),ends=new Set(birdGridNeighbors(z,g));if(!starts.length||!ends.size)return null;
- const prev=new Int32Array(nodes.length).fill(-2),queue=[];for(const i of starts){prev[i]=-1;queue.push(i);}let end=-1;
- for(let k=0;k<queue.length;k++){const i=queue[k];if(ends.has(i)){end=i;break;}for(const j of nodes[i].links)if(nodes[j].sky&&prev[j]===-2){prev[j]=i;queue.push(j);}}
+ const prev=new Int32Array(nodes.length).fill(-2),dist=new Float64Array(nodes.length).fill(Infinity),heap=[];
+ const push=(id,cost)=>{let k=heap.length;heap.push({id,cost});while(k){const p=(k-1)>>1;if(heap[p].cost<=cost)break;heap[k]=heap[p];k=p;}heap[k]={id,cost};};
+ const pop=()=>{const head=heap[0],tail=heap.pop();if(heap.length){let k=0;while(k*2+1<heap.length){let j=k*2+1;if(j+1<heap.length&&heap[j+1].cost<heap[j].cost)j++;if(heap[j].cost>=tail.cost)break;heap[k]=heap[j];k=j;}heap[k]=tail;}return head;};
+ for(const i of starts){dist[i]=Math.hypot(nodes[i].x-a.x,nodes[i].y-a.y)*(1+.9*nodes[i].clearance);prev[i]=-1;push(i,dist[i]);}let end=-1,best=Infinity;
+ while(heap.length){const {id:i,cost}=pop();if(cost!==dist[i])continue;if(cost>best)break;if(ends.has(i)){const total=cost+Math.hypot(nodes[i].x-z.x,nodes[i].y-z.y)*(1+.9*nodes[i].clearance);if(total<best){best=total;end=i;}}for(const j of nodes[i].links){if(!nodes[j].sky)continue;const d=cost+Math.hypot(nodes[j].x-nodes[i].x,nodes[j].y-nodes[i].y)*(1+1.6*(nodes[i].clearance+nodes[j].clearance)/2);if(d<dist[j]){dist[j]=d;prev[j]=i;push(j,d);}}}
  if(end<0)return null;
  const raw=[z];for(let i=end;i!==-1;i=prev[i])raw.push(nodes[i]);raw.push(a);raw.reverse();
- const corners=[a];for(let i=0;i<raw.length-1;){let j=raw.length-1;while(j>i+1&&!birdSweepClear(raw[i],raw[j],g))j--;corners.push(raw[j]);i=j;}
+ const corners=[a];for(let i=0;i<raw.length-1;){let j=raw.length-1;while(j>i+1&&!birdSafeSweep(raw[i],raw[j],g,.18))j--;corners.push(raw[j]);i=j;}
  return corners;
 }
 function birdRoundedRoute(corners,g){
+ corners=corners.filter((q,i)=>{if(i===0||i===corners.length-1)return true;const p=corners[i-1],r=corners[i+1];return Math.abs((q.x-p.x)*(r.y-q.y)-(q.y-p.y)*(r.x-q.x))>1e-7;});
  const a=corners[0],z=corners[corners.length-1];
  const points=[a];const lerp=(p,q,t)=>({x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t});
  for(let i=1;i<corners.length-1;i++){
   const p=corners[i-1],q=corners[i],r=corners[i+1];let rounded=false;
-  for(const k of [.24,.12,.05]){const u=lerp(q,p,k),v=lerp(q,r,k),arc=[u];for(let j=1;j<=12;j++){const t=j/12;arc.push(lerp(lerp(u,q,t),lerp(q,v,t),t));}
+  for(const k of [.45,.34,.24,.12,.05]){const u=lerp(q,p,k),v=lerp(q,r,k),arc=[u];for(let j=1;j<=12;j++){const t=j/12;arc.push(lerp(lerp(u,q,t),lerp(q,v,t),t));}
    if(birdSweepClear(points[points.length-1],u,g)&&arc.every((n,j)=>j===0||birdSweepClear(arc[j-1],n,g))){points.push(...arc);rounded=true;break;}}
   if(!rounded)points.push(q);
  }
@@ -3129,7 +3232,7 @@ function birdFlightCurve(a,z,g,variation=1){
   for(const [startShoulder,endShoulder] of [[.22,.22],[.12,.12],[.055,.055],[.015,.015],[0,0],[-.06,.08],[.08,-.06],[-.06,-.06],[-.14,.02],[.02,-.14],[-.14,-.14]]){
    const c=[a,{x:a.x+dx*startShoulder,y:a.y+lift},{x:z.x-dx*endShoulder,y:z.y+lift},z];
    let valid=true,prev=a;const samples=Math.max(180,Math.ceil(dist*65));
-   for(let i=1;i<=samples;i++){const q=birdCurvePoint(c,i/samples);if(!birdAirClear(q,g)||!birdSweepClear(prev,q,g)){valid=false;break;}prev=q;}
+   for(let i=1;i<=samples;i++){const q=birdCurvePoint(c,i/samples);const margin=.24*Math.min(1,Math.hypot(q.x-a.x,q.y-a.y)/.75,Math.hypot(q.x-z.x,q.y-z.y)/.75);if(!birdBufferedClear(q,g,margin)||!birdSweepClear(prev,q,g)){valid=false;break;}prev=q;}
    if(valid)return c;
   }
  }
@@ -3178,13 +3281,29 @@ function tickBirdFlock(dt){
  if(f.flight){
   const r=f.flight;
   const elapsed=f.time-r.start,invalidTarget=!birdPerchValid(r.to,g);
-  // Bei zerstörter Plattform oder blockiertem Ziel sanft von der aktuellen Position umplanen.
-  if((elapsed>=r.duration*.70&&!r.checked)||invalidTarget||!r.paths){
-   r.checked=true;
-   if(invalidTarget||birdDistance(r.to)<1.22||!r.paths){
-    const alt=findBirdRoute(f,r.to,r.reason,invalidTarget)||(!invalidTarget?makeBirdRoute(f,r.to,r.reason):null);
-    if(alt){f.flight=alt;return;}
-    if(invalidTarget||!r.paths){f.site=r.to;f.flight=null;f.retryAt=f.time+.5;f.layer.setAttribute('visibility','hidden');f.layer.setAttribute('data-bird-state','waiting');return;}
+  if(r.brake){
+   const b=r.brake,u=Math.min(1,Math.max(0,(f.time-b.start)/b.duration)),e=u*(2-u);
+   f.birds.forEach((v,i)=>{const t=b.progress[i]+(b.end[i]-b.progress[i])*e,q=birdCurvePoint(r.paths[i],birdEase(t));if(Math.abs(q.x-v.x)>.001)v.dir=Math.sign(q.x-v.x);paintBird(v,q.x,q.y,true,f.time);});
+   if(u>=1){f.flight=b.alt;f.flight.start=f.time;f.layer.setAttribute('data-bird-state','flying');f.layer.setAttribute('data-bird-flight-reason','redirect');}
+   return;
+  }
+  // Recheck throughout the approach, not only once at 70%. Continue the
+  // existing trajectory while braking; the new route starts from rest.
+  if((elapsed>=r.duration*.30&&f.time>=(r.nextCheck??0))||invalidTarget){
+   r.nextCheck=f.time+.18;
+   if(invalidTarget||birdDistance(r.to)<1.40){
+    const progress=f.birds.map((_,i)=>Math.max(0,Math.min(1,(f.time-r.start-i*.10)/r.duration)));
+    const duration=Math.max(.08,Math.min(.62,2*r.duration*Math.max(0,1-Math.max(...progress))));
+    const end=progress.map(t=>Math.min(1,t+duration/(2*r.duration)));
+    const virtual={...f,time:f.time+duration,birds:f.birds.map((v,i)=>({...v,...birdCurvePoint(r.paths[i],birdEase(end[i]))}))};
+    const alt=findBirdRoute(virtual,r.to,'redirect',invalidTarget);
+    if(alt){
+        r.brake={start:f.time,duration,progress,end,alt};
+        f.birds.forEach((v,i)=>{const q=birdCurvePoint(r.paths[i],birdEase(progress[i]));if(Math.abs(q.x-v.x)>.001)v.dir=Math.sign(q.x-v.x);paintBird(v,q.x,q.y,true,f.time);});
+        f.layer.setAttribute('data-bird-state','braking');return;
+    }
+    // If no alternate route is available, retain the valid approach and
+    // retry shortly. A removed perch is handled by the support check below.
    }
   }
   let finished=true;
@@ -3301,6 +3420,7 @@ function drawDepthEmbers(parent,left,right,wet=false){
 // Lebensdauer pro Rakete; kein Wiederholen einer vorgefertigten Sequenz.
 let fireworksLayer=null,fireworksTimer=0,fireworksLevel=null,fireworksSerial=0;
 let easterEggActivated=false,easterEggAt=0;
+let eggBonusRevealed=0,eggBonusAwardedThisRun=false;
 const eggRocketTimers=new Set();
 function clearEggRockets(){for(const timer of eggRocketTimers){clearTimeout(timer);fireworkAudioTimers.delete(timer);}eggRocketTimers.clear();fireworksLayer?.querySelectorAll('[data-egg-rocket]').forEach(n=>n.remove());}
 let lastFireworkX=null,lastFireworkColor=null;
@@ -3318,6 +3438,32 @@ function launchFinalFireworks(){
     clearFinalFireworks();fireworksLevel=level;
     emitFinalRocket();
 }
+// Goldener Stern im Explosionszentrum: fünf echte, auseinanderfliegende Fragmente.
+// Die Animation ist rein dekorativ; keine zusätzlichen Pflichtsterne im Level.
+function drawEggBonusBurst(group,x,y,burst,showReward){
+    const center=el('g',{transform:`translate(${x} ${y})`,'data-egg-bonus-star':'1','pointer-events':'none'},group);
+    const r=19,inner=8.5,vertices=Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,rad=i%2?inner:r;return [Math.cos(a)*rad,Math.sin(a)*rad];});
+    const points=arr=>arr.map(p=>p.join(',')).join(' ');
+    const whole=el('g',{opacity:0},center);
+    el('polygon',{points:points(vertices),fill:'#ffe16a',stroke:'#b57b12','stroke-width':1.7,'stroke-linejoin':'round'},whole);
+    el('animate',{attributeName:'opacity',values:'0;1;1;0',keyTimes:'0;.28;.98;1',begin:`${burst-.23}s`,dur:'.23s',fill:'freeze'},whole);
+    el('animateTransform',{attributeName:'transform',type:'scale',values:'.45;1.12;1',keyTimes:'0;.65;1',begin:`${burst-.23}s`,dur:'.23s',fill:'freeze'},whole);
+    for(let k=0;k<5;k++){
+        const tip=vertices[k*2],prev=vertices[(k*2+9)%10],next=vertices[(k*2+1)%10],angle=-Math.PI/2+k*2*Math.PI/5;
+        const fragment=el('g',{opacity:0,'data-egg-star-fragment':k},center);
+        const shard=el('polygon',{points:points([[0,0],prev,tip,next]),fill:k%2?'#ffcd45':'#ffe77c',stroke:'#b57b12','stroke-width':1.1,'stroke-linejoin':'round'},fragment);
+        const dx=Math.cos(angle)*(40+Math.random()*12),dy=Math.sin(angle)*(38+Math.random()*10),rot=(Math.random()>.5?1:-1)*(65+Math.random()*100);
+        el('animateTransform',{attributeName:'transform',type:'translate',values:`0 0;${dx*.72} ${dy*.72};${dx} ${dy+21}`,keyTimes:'0;.45;1',calcMode:'spline',keySplines:'.18 .55 .45 1;.3 0 .75 1',begin:`${burst}s`,dur:'.85s',fill:'freeze'},fragment);
+        el('animateTransform',{attributeName:'transform',type:'rotate',values:`0;${rot}`,begin:`${burst}s`,dur:'.85s',fill:'freeze'},shard);
+        el('animate',{attributeName:'opacity',values:'1;1;0',keyTimes:'0;.35;1',begin:`${burst}s`,dur:'.85s',fill:'freeze'},fragment);
+    }
+    if(showReward){
+        const label=el('g',{opacity:0,'data-egg-bonus-label':'1'},center);
+        addText({x:0,y:-25,'text-anchor':'middle','font-size':23,'font-weight':800,fill:'#a46a04',stroke:'#fff8df','stroke-width':4,'paint-order':'stroke'},'+1 ★',label);
+        el('animateTransform',{attributeName:'transform',type:'translate',values:'0 0;0 -30',begin:`${burst+.13}s`,dur:'1.1s',fill:'freeze'},label);
+        el('animate',{attributeName:'opacity',values:'0;1;1;0',keyTimes:'0;.18;.7;1',begin:`${burst+.13}s`,dur:'1.1s',fill:'freeze'},label);
+    }
+}
 function emitFinalRocket(single=false,delay=0){
     if(!single)fireworksTimer=0;
     if(!fireworksLayer?.isConnected||(!single&&fireworksLevel!==level)){if(!single)clearFinalFireworks();return;}
@@ -3328,7 +3474,7 @@ function emitFinalRocket(single=false,delay=0){
     for(let j=0;j<12&&lastFireworkX!==null&&Math.abs(x-lastFireworkX)<105;j++)x=110+rand()*780;
     lastFireworkX=x;
     const colorOptions=colors.filter(c=>c!==lastFireworkColor),color=colorOptions[Math.floor(rand()*colorOptions.length)];lastFireworkColor=color;
-    const y=70+rand()*175,flight=.8+rand()*.35,burst=now+flight,i=fireworksSerial++;
+    const y=single?90+rand()*75:70+rand()*175,flight=.8+rand()*.35,burst=now+flight,i=fireworksSerial++;
     const currentLevel=level;
     const group=el('g',{'data-firework-batch':i,'data-firework-expires':burst+1.65,...(single?{'data-egg-rocket':'1'}:{})},fireworksLayer);
     // SMIL-Burst und Zeitgeber teilen eine einmalige Audioauslösung.
@@ -3336,6 +3482,11 @@ function emitFinalRocket(single=false,delay=0){
     const playBurst=()=>{
         if(burstPlayed||level!==currentLevel||!group.isConnected||(!single&&fireworksLevel!==currentLevel))return;
         burstPlayed=true;
+        if(single&&currentLevel===5&&easterEggActivated){
+            eggBonusRevealed=Math.min(EGG_BONUS_TOTAL,eggBonusRevealed+1);
+            updateCoinCount();
+            if(running&&!deathLocked)status.textContent=eggBonusClaimed?'Den Bonus hast du bereits erhalten.':'Bonussterne entdeckt! Du erhältst sie, wenn du das Level erfolgreich abschließt.';
+        }
         if(audioReady())playSound('firework');
         else if(soundUnlocked&&audioContext?.state==='suspended'&&!document.hidden){audioContext.resume().then(()=>{if(level===currentLevel&&group.isConnected)playSound('firework');}).catch(()=>{});}
     };
@@ -3354,9 +3505,10 @@ function emitFinalRocket(single=false,delay=0){
         const burstAnimation=el('animate',{attributeName:'opacity',values:'0;1;.85;0',keyTimes:'0;.08;.4;1',begin:`${burst}s`,dur:'1.5s'},spark);
         if(j===0)burstAnimation.addEventListener('beginEvent',playBurst,{once:true});
     }
+    if(single&&currentLevel===5)drawEggBonusBurst(group,x,y,burst,!eggBonusClaimed);
     for(const node of [...fireworksLayer.children])if(+node.dataset.fireworkExpires<svg.getCurrentTime())node.remove();
     if(!single)fireworksTimer=setTimeout(emitFinalRocket,460+rand()*490);
-    else setTimeout(()=>group.remove(),(flight+1.7)*1000);
+    else setTimeout(()=>group.remove(),(delay+flight+1.7)*1000);
 }
 function drawSkyAndGrid(defs){
     el('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#sky)' });
@@ -3790,6 +3942,28 @@ function transitionGraph(state,target){
     paintGraphTransition(state,from);
     state.raf=requestAnimationFrame(tick);
 }
+function drawGraphNames(hidden){
+    const placed=[];
+    for(const [i,c] of [p,p2].entries()){
+        if(!c)continue;
+        const spans=hidden?traversedCurveSegments.filter(s=>s.index===i+1).map(s=>[s.fromX,s.toX]):[[viewXMin,viewXMax]];
+        let best=null;
+        for(const [left,right] of spans){const lo=Math.max(left,viewXMin+.35),hi=Math.min(right,viewXMax-.35);if(hi<lo)continue;
+            for(let k=0;k<=40;k++){const x=lo+(hi-lo)*k/40,y=evaluateFunction(c,x);if(y<viewYMin+.35||y>viewYMax-.45)continue;
+                for(const side of [1,-1]){const n=Math.hypot(1,c.m),lx=x-side*.36*c.m/n,ly=y+side*.36/n;
+                    if(lx<viewXMin+.25||lx>viewXMax-.25||ly<viewYMin+.25||ly>viewYMax-.25)continue;
+                    if(ly<terrainFloor(lx)+.18||activeBlocks().some(b=>Math.abs(lx-b.x)<.75&&Math.abs(ly-b.y)<.75)||pipes.some(q=>Math.abs(lx-q.x)<q.w/2+.24&&ly<q.height+.25&&ly>terrainFloor(lx)))continue;
+                    const other=i===0?p2:p,nearOther=!hidden&&other?Math.abs(ly-evaluateFunction(other,lx))/Math.hypot(1,other.m):2;
+                    const nearStar=Math.min(2,...coins.map(q=>Math.hypot(lx-q.x,ly-q.y))),nearLabel=Math.min(2,...placed.map(q=>Math.hypot(lx-q.x,ly-q.y)));
+                    const score=(ly>=defaultViewYMin+.35?5:0)+Math.min(1,nearOther)*2+Math.min(1,nearStar)*2+Math.min(1,nearLabel)*4- Math.abs(x-(i?10:4))*.15+(side===1?.4:0);
+                    if(!best||score>best.score)best={x:lx,y:ly,score};
+                }
+            }
+        }
+        // Auch bei einer vollständig verdeckten Geraden darf kein unsichtbarer Teil beschriftet werden.
+        if(best){placed.push(best);addText({x:sx(best.x),y:sy(best.y)+6,'text-anchor':'middle','font-size':23,'font-weight':800,'font-style':'italic',fill:i?'#0f766e':'#7c3aed',stroke:'#fff','stroke-width':4,'paint-order':'stroke fill','pointer-events':'none','data-graph-name':i?'g':'f'},i?'g':'f',graphSceneLayer);}
+    }
+}
 function drawGraphLayer(){
     const hidden=isHiddenPreviewMode();
     const preview=pathVisible&&!hidden;
@@ -3827,7 +4001,25 @@ function drawGraphLayer(){
             }else drawCurve(curve,segment.fromX,segment.toX,color);
         });
     }
+    if(pathVisible)drawGraphNames(hidden);
     graphSceneKey=key;
+}
+// Unveränderte Block- und Sternzeichnungen wiederverwenden. Schwache Referenzen
+// geben die SVG-Knoten nach Levelwechsel/Undo frei. Pflanzen, Hebel und Figur
+// behalten ihre zeitabhängige Darstellung; Despawn-Kopien bleiben unabhängig.
+const worldSpriteCache=new WeakMap();
+function drawCachedWorldSprite(obj,scale,kind){
+    if(kind==='star'&&obj.hit)return;
+    if(kind==='block'&&level===5&&obj.id==='L5-block-2'){drawBlock(obj,scale);return;}
+    const selected=selectedSandboxObject?.type===kind&&String(selectedSandboxObject.id)===String(obj.id);
+    const key=[kind,obj.x,obj.y,obj.id,obj.sandbox===true,!!selected,!!obj.dragInvalid,kind==='block'?obj.shadeOrder?.join(','):''].join('|');
+    let cached=worldSpriteCache.get(obj);
+    if(!cached||cached.key!==key){
+        if(kind==='block')drawBlock(obj,1);else drawCoin(obj,1);
+        cached={key,node:renderParent.lastElementChild,scale:1};
+        worldSpriteCache.set(obj,cached);
+    }else renderParent.appendChild(cached.node);
+    if(cached.scale!==scale){cached.node.setAttribute('transform',scaleAround(scale,sx(obj.x),sy(obj.y)));cached.scale=scale;}
 }
 function scene() {
     const sceneKey=sceneBackgroundKey();
@@ -3846,10 +4038,10 @@ function scene() {
     renderParent=dynamicSceneLayer;
     pipes.forEach((pipe, index) => drawPipe(pipe, objectPopScale('pipe', pipe, index)));
     const visibleBlocks=activeBlocks();
-    visibleBlocks.forEach((block, index) => drawBlock(block, objectPopScale('block', block, pipes.length + index)));
+    visibleBlocks.forEach((block, index) => drawCachedWorldSprite(block, objectPopScale('block', block, pipes.length + index),'block'));
     blockDebris.forEach(drawBlockDebris);
     drawGoal(popScale(pipes.length + visibleBlocks.length));
-    coins.forEach((c, index) => drawCoin(c, objectPopScale('star', c, pipes.length + visibleBlocks.length + 1 + index)));
+    coins.forEach((c, index) => {if(!c.hit)drawCachedWorldSprite(c, objectPopScale('star', c, pipes.length + visibleBlocks.length + 1 + index),'star');});
     drawDespawnAnimations();
     player();
     if (pathVisible && !isHiddenPreviewMode()) { if (p) drawParameterMarker(p, '#dc2626'); if (p2) drawParameterMarker(p2, '#dc2626'); }
@@ -4056,22 +4248,32 @@ function drawPipe(pipe, scale = 1) {
 }
 
 function drawFloodedCactusPreview(){
-    if(!sandboxEditing||!(dragInfo?.type==='water'||dragInfo?.type==='terrain'))return;
+    if(!sandboxEditing||!['water','terrain','pipe','block'].includes(dragInfo?.type))return;
     const regions=basinsForLevel();
     for(const p of pipes){
-        if(!cactusFlooded(p,regions))continue;
+        if(p.dragInvalid||!cactusFlooded(p,regions))continue;
         const x=sx(p.x-p.w/2)-4,y=sy(p.height)-9,w=p.w*UNIT+8,h=sy(obstacleFootHeight(p))-y;
         el('rect',{x,y,width:w,height:h,rx:7,fill:'#ef4444','fill-opacity':.18,stroke:'#dc2626','stroke-width':3.5,'data-flooded-cactus-preview':p.id,'pointer-events':'none'});
     }
 }
-function commitFloodedCacti(){
-    const regions=basinsForLevel(),dead=pipes.filter(p=>cactusFlooded(p,regions));
-    if(!dead.length)return;
-    const ids=new Set(dead.map(p=>String(p.id)));
-    pipes=pipes.filter(p=>!ids.has(String(p.id)));
-    if(selectedSandboxObject?.type==='pipe'&&ids.has(String(selectedSandboxObject.id)))selectedSandboxObject=null;
+// Spielbedingte Blockbrüche ändern das Modell nicht dauerhaft. Beim Reset
+// kehren die während des Laufs ertrunkenen Kakteen gemeinsam mit den Blöcken zurück.
+let preRunFloodPipes=null;
+function commitFloodedCacti(temporary=false){
+    if(!pipes.some(p=>p.kind==='cactus'))return 0;
+    const regions=basinsForLevel(),dead=pipes.filter(p=>!p.dragInvalid&&cactusFlooded(p,regions));
+    if(!dead.length)return 0;
+    if(temporary&&!preRunFloodPipes)preRunFloodPipes=pipes.slice();
+    const victims=new Set(dead);
+    pipes=pipes.filter(p=>!victims.has(p));
+    if(selectedSandboxObject?.type==='pipe'&&dead.some(p=>String(p.id)===String(selectedSandboxObject.id)))selectedSandboxObject=null;
     for(const p of dead)startDespawn('flooded-cactus',p);
-    playSound('wilt');
+    playSound('wilt');return dead.length;
+}
+function restoreRunFloodCacti(){
+    if(!preRunFloodPipes)return;
+    pipes=preRunFloodPipes;preRunFloodPipes=null;
+    despawnAnimations=despawnAnimations.filter(a=>a.type!=='flooded-cactus');
 }
 function drawSelectionOverlay() {
     if (!sandboxEditing || !selectedSandboxObject)
@@ -4213,6 +4415,7 @@ function shatterBlock(block, impactY) {
     if (!exists || destroyedBlockIds.has(String(block.id)))
         return false;
     destroyedBlockIds.add(String(block.id));playSound('break');
+    commitFloodedCacti(true);
     const order = Array.isArray(block.shadeOrder) ? block.shadeOrder : [0, 1, 2, 3, 4, 5, 6, 7, 8];
     const size = 1 / 3;
     for (let row = 0; row < 3; row++) {
@@ -4553,12 +4756,16 @@ function drawExtraSkin(g,id,{airborne=false,dancing=false,sad=false,dead=false,d
     if(sad)path('M29 23 Q33 29 29 31 Q26 29 29 23 Z','#a5e7ff','#2886b1',.7);
 }
 function syncSkinPicker(){
-    document.querySelectorAll('.skinChoice').forEach(button=>{const selected=button.dataset.skin===pendingSkin;button.classList.toggle('selected',selected);button.setAttribute('aria-checked',String(selected));});
+    const balance=starBalance();document.getElementById('skinBalance').textContent=`★ ${balance}`;
+    document.querySelectorAll('.skinChoice').forEach(button=>{const id=button.dataset.skin,owned=ownedSkins.has(id),selected=id===pendingSkin;button.classList.toggle('selected',selected);button.classList.toggle('purchaseSelected',selected&&owned&&id===recentlyPurchasedSkin);button.setAttribute('aria-checked',String(selected));button.dataset.locked=String(!owned);button.dataset.affordable=String(owned||balance>=SKIN_PRICES[id]);button.querySelector('.skinPrice').textContent=owned?(selected?'Ausgewählt':'Im Besitz'):`★ ${SKIN_PRICES[id]}`;button.title=owned?'Spielfigur auswählen':`Für ${SKIN_PRICES[id]} Sterne kaufen`;});
+}
+function rejectSkin(button){
+    if(!button)return;clearTimeout(button.rejectionTimer);button.classList.remove('skinRejected');void button.offsetWidth;button.classList.add('skinRejected');button.rejectionTimer=setTimeout(()=>button.classList.remove('skinRejected'),850);playSound('skinReject');
 }
 function initSkinPicker(){
     const picker=document.getElementById('skinPicker');
     for(const [id,name] of SKINS){const b=document.createElement('button');b.type='button';b.className='skinChoice';b.dataset.skin=id;b.setAttribute('role','radio');
-        const preview=document.createElementNS('http://www.w3.org/2000/svg','svg');preview.setAttribute('viewBox','-4 -2 50 64');preview.setAttribute('aria-hidden','true');b.append(preview);drawSkinArt(preview,id);const label=document.createElement('span');label.textContent=name;b.append(label);b.onclick=()=>{pendingSkin=id;syncSkinPicker();};picker.append(b);
+        const preview=document.createElementNS('http://www.w3.org/2000/svg','svg');preview.setAttribute('viewBox','-4 -2 50 64');preview.setAttribute('aria-hidden','true');b.append(preview);drawSkinArt(preview,id);const label=document.createElement('span');label.textContent=name;b.append(label);const price=document.createElement('span');price.className='skinPrice';b.append(price);b.onclick=()=>{const buying=!ownedSkins.has(id);if(buying&&starBalance()<SKIN_PRICES[id]){rejectSkin(b);return;}if(buying){skinSpent+=SKIN_PRICES[id];ownedSkins.add(id);recentlyPurchasedSkin=id;playSound('skinAccept');}else{if(id!==playerSkin)recentlyPurchasedSkin=null;playUiClick();}playerSkin=pendingSkin=id;syncSkinPicker();persistSavedContexts();scene();};picker.append(b);
     }syncSkinPicker();
 }
 // Akzeptiert sowohl 1,25 als auch 1.25. Ungültige oder gemischte Schreibweisen werden abgewiesen.
@@ -4823,9 +5030,10 @@ function updateCoins(previousX = playerX, previousY = trajectoryY(previousX)) {
     let newlyCollected = false;
     const span = playerX - previousX;
     const steps = Math.max(1, Math.ceil(Math.abs(span) / .01));
+    const endY=trajectoryY(playerX);
     for (let i = 0; i <= steps; i++) {
         const probeX = previousX + span * i / steps;
-        const probeY = previousY + (trajectoryY(playerX)-previousY)*i/steps;
+        const probeY = previousY + (endY-previousY)*i/steps;
         coins.forEach(c => {
             if (!c.hit && Math.hypot(probeX - c.x, probeY - c.y) < STAR_RADIUS) {
                 c.hit = true;
@@ -4931,11 +5139,19 @@ quizCheck.onclick=()=>{
 };
 function completeRegularLevel(){
     const wasComplete=solvedLevels.size===MAX_LEVEL;
-    solvedLevels.add(level);
+    if(!solvedLevels.has(level))earnedStars+=levelStarTotal(level);
+    const awardBonus=level===5&&easterEggActivated&&!eggBonusClaimed;
+    if(awardBonus){
+        eggBonusClaimed=true;eggBonusAwardedThisRun=true;
+        eggBonusRevealed=EGG_BONUS_TOTAL;earnedStars+=EGG_BONUS_TOTAL;
+        updateCoinCount();
+    }
+    solvedLevels.add(level);syncSkinPicker();
     if(!wasComplete&&solvedLevels.size===MAX_LEVEL)launchFinalFireworks();
     if(level<MAX_LEVEL)unlockedLevel=Math.max(unlockedLevel,level+1);else sandboxUnlocked=true;
     updateLevelLocks();persistSavedContexts();
     status.innerHTML=level===MAX_LEVEL?`<span class="ok">Level ${MAX_LEVEL} geschafft! Die Sandbox ist jetzt verfügbar. 🎉</span>`:`<span class="ok">Level ${level} geschafft! Level ${level+1} ist jetzt verfügbar. 🎉</span>`;
+    if(awardBonus)status.innerHTML+=' <span class="coinsDone">+3 Bonussterne gutgeschrieben! ★</span>';
 }
 function beginWinCelebration(){
     celebrationMode='jump';celebrationElapsed=0;celebrationAltitude=0;playerX=goalX;playerMood='normal';playerArrivalAltitude=0;playerFallAltitude=null;playerFallVelocity=0;playerSupportedBlockId=null;
@@ -5137,7 +5353,7 @@ function animate(t) {
             finishFlagAnimation();
         }
     }
-    if (appearanceAnimating) {
+    if (appearanceAnimating&&!initialBuildWaiting) {
         tickLevelAppearanceSound(t);
         const lastAppearanceIndex = pipes.length + activeBlocks().length + coins.length;
         if (t - appearanceStartedAt >= APPEAR_DURATION + lastAppearanceIndex * APPEAR_STAGGER)
@@ -5234,6 +5450,7 @@ function resetRunState() {
     activeCurveTrailSegment = null;
     blockDebris = [];
     destroyedBlockIds.clear();
+    restoreRunFloodCacti();
     playerX = 0;
     playerSupportedBlockId = null;
     playerCurveIndex = null;
@@ -5328,7 +5545,7 @@ function resetFlagState() {
     closeLevelQuiz();
     if(fireworksLevel!==null&&fireworksLevel!==level)clearFinalFireworks();
     attemptStarted=false;
-    easterEggActivated=false;easterEggAt=0;clearEggRockets();
+    easterEggActivated=false;easterEggAt=0;eggBonusRevealed=0;eggBonusAwardedThisRun=false;clearEggRockets();
     setBridgesPrepared(false);
     playerSlideBlockId = null;
     playerFreeY=terrainFloor(0);
@@ -5364,7 +5581,7 @@ function readUiFunctionState() {
 // ── Sandbox-Historie und Persistenz ──
 function cloneSandboxWorld() {
     return {
-        pipes: pipes.map(item => ({ ...item })),
+        pipes: (preRunFloodPipes||pipes).map(item => ({ ...item })),
         blocks: blocks.map(item => ({ ...item })),
         coins: coins.map(item => ({ ...item })),
         nextSandboxId, terrain: JSON.parse(JSON.stringify(sandboxTerrain)), water: sandboxWater.map(q=>({...q}))
@@ -5376,6 +5593,7 @@ function captureSandboxHistoryState() {
     // Transiente Vorschauzustände gehören nicht in die Historie.
     state.pipes.forEach(item => delete item.dragInvalid);
     state.blocks.forEach(item => delete item.dragInvalid);
+    state.coins.forEach(item => delete item.dragInvalid);
     return JSON.parse(JSON.stringify(state));
 }
 function sandboxHistoryStateKey(state) {
@@ -5390,6 +5608,7 @@ function updateSandboxHistoryButtons() {
 }
 function recordSandboxAction(beforeState) {
     if (!beforeState || !sandboxEditing || level !== 0 || !sandboxAvailable()) return;
+    commitFloodedCacti();
     const afterState = captureSandboxHistoryState();
     if (sandboxHistoryStateKey(beforeState) === sandboxHistoryStateKey(afterState)) return;
     sandboxUndoStack.push(beforeState);
@@ -5427,13 +5646,12 @@ function restoreSandboxHistoryState(state) {
     }
     stop();
     appearanceAnimating = false;
+    preRunFloodPipes=null;
     pipes = (nextState.pipes || []).map(item => ({ ...item }));
     blocks = (nextState.blocks || []).map(item => ({ ...item }));
     coins = (nextState.coins || []).map(item => ({ ...item }));
     nextSandboxId = Number(nextState.nextSandboxId) || 1;
     restoreSandboxTerrain(nextState);
-    const restoredWater=basinsForLevel();
-    for(const cactus of removedCactusCandidates){const flooded=cactusFlooded(cactus,restoredWater);startDespawn(flooded?'flooded-cactus':'pipe',cactus);if(flooded)playSound('wilt');}
     destroyedBlockIds.clear();
     (nextState.destroyedBlockIds || []).forEach(id => destroyedBlockIds.add(String(id)));
     // Geänderte oder wiederhergestellte Zielobjekte erscheinen wie beim Level-Laden.
@@ -5451,6 +5669,9 @@ function restoreSandboxHistoryState(state) {
     selectedSandboxObject = null;
     dragInfo = null;
     resetRunState();
+    const restoredWater=basinsForLevel();
+    for(const cactus of removedCactusCandidates){const flooded=cactusFlooded(cactus,restoredWater);startDespawn(flooded?'flooded-cactus':'pipe',cactus);if(flooded)playSound('wilt');}
+    commitFloodedCacti();
     updateCoinCount();
     updateSandboxTools();
     updateSandboxHistoryButtons();
@@ -5460,6 +5681,12 @@ function restoreSandboxHistoryState(state) {
 }
 function updateCoinCount() {
     coinCount.textContent = `Sterne: ${coins.filter(c => c.hit).length} / ${coins.length}`;
+    if(level===5&&eggBonusRevealed>0){
+        const bonus=document.createElement('span');bonus.className='coinsDone';bonus.style.fontSize='.82em';bonus.style.whiteSpace='nowrap';
+        bonus.textContent=eggBonusAwardedThisRun?' · Bonus: +3 ★':eggBonusClaimed?' · Bonus bereits erhalten':` · Bonus: +${eggBonusRevealed} ★`;
+        bonus.title=eggBonusAwardedThisRun?'Bonussterne gutgeschrieben':eggBonusClaimed?'Der Bonus wurde bereits einmal gutgeschrieben.':'Bonussterne werden erst nach erfolgreichem Levelabschluss gutgeschrieben.';
+        coinCount.append(bonus);
+    }
 }
 function undoSandboxAction() {
     if (!sandboxEditing || level !== 0 || !sandboxAvailable() || !sandboxUndoStack.length) return;
@@ -5480,6 +5707,7 @@ function persistSavedContexts() {
     savedContexts.__progress = { unlockedLevel, sandboxUnlocked, allLevelsUnlocked, solvedLevels:[...solvedLevels].sort((a,b)=>a-b) };
     savedContexts.__functionMode = functionMode;
     savedContexts.__skin=playerSkin;
+    savedContexts.__ownedSkins=[...ownedSkins];savedContexts.__earnedStars=earnedStars;savedContexts.__skinSpent=skinSpent;savedContexts.__eggBonusClaimed=eggBonusClaimed;
     delete savedContexts.__soundEnabled;
     savedContexts.__sandboxSlot=sandboxSlot;
     try {
@@ -5488,6 +5716,7 @@ function persistSavedContexts() {
     catch (_) { /* Speicherung ist optional, z. B. bei blockiertem localStorage. */ }
 }
 function persistActiveContext() {
+    if(dragInfo?.isNew||dragInfo?.moved)return;
     if (!activeContextKey) {
         initialUiEdited = true;
         return;
@@ -5578,6 +5807,7 @@ function load(n) {
     despawnAnimations = [];
     objectAppearances = [];
     const context = switchFunctionContext(`level${n}`);
+    preRunFloodPipes=null;
     stop();
     blockDebris = [];
     destroyedBlockIds.clear();
@@ -5622,6 +5852,7 @@ function loadSandbox(slot=sandboxSlot) {
     if(activeContextKey!==sandboxKey(slot)){sandboxUndoStack=[];sandboxRedoStack=[];}
     sandboxSlot=slot;
     const context = switchFunctionContext(sandboxKey(slot));
+    preRunFloodPipes=null;
     stop();
     blockDebris = [];
     level = 0;
@@ -5648,6 +5879,8 @@ function loadSandbox(slot=sandboxSlot) {
     playerCurveIndex = null;
     playerLastFunctionProbeX = playerX;
     updateCurveRideState(playerX, playerX);
+    // Auch ältere/importierte Welten mit bereits überfluteten Kakteen korrigieren.
+    commitFloodedCacti();
     // Sandbox erneut laden wie ein Level: gespeicherte Objekte erscheinen der Reihe nach.
     beginObjectAppearance();
     persistActiveContext();
@@ -5730,6 +5963,7 @@ function editTerrainAt(point,tool,gesture=null){
     const i=Math.floor(point.x), y=Math.floor(point.y);
     if(i<viewXMin||i>=goalX||point.y<viewYMin||point.y>=6){status.textContent='Gelände kann links der Zielflagge zwischen y = −8 und y = 5 gestaltet werden.';return;}
     const before=captureSandboxHistoryState();
+    const previousStarConflicts=new Set(coins.filter(starOverlapsObjects).map(c=>c.id));
     const previousPipeBlockConflicts=new Set(pipes.flatMap(p=>blocks.filter(b=>pipeBlockOverlap(p,b)).map(b=>`${p.id}:${b.id}`)));
     const [a,b]=terrainColumn(i);
     if(tool==='earthAdd'){
@@ -5749,10 +5983,10 @@ function editTerrainAt(point,tool,gesture=null){
         sandboxWater=sandboxWater.filter(q=>waterRegionForSeed(q.x,h,true)!==span&&!seedInBasin(q,old));
         sandboxWater.push({x:point.x,surface:h});
     }
-    if(blocks.some(blockOverlapsTerrain)||pipes.some(p=>blocks.some(b=>pipeBlockOverlap(p,b)&&!previousPipeBlockConflicts.has(`${p.id}:${b.id}`)))){
+    if(coins.some(c=>!previousStarConflicts.has(c.id)&&starOverlapsObjects(c))||blocks.some(blockOverlapsTerrain)||pipes.some(p=>blocks.some(b=>pipeBlockOverlap(p,b)&&!previousPipeBlockConflicts.has(`${p.id}:${b.id}`)))){
         sandboxTerrain=JSON.parse(JSON.stringify(before.terrain||{}));
         sandboxWater=(before.water||[]).map(q=>({...q}));
-        status.textContent='Hier liegt bereits ein Block. Entferne oder verschiebe ihn zuerst.';return;
+        status.textContent='Hier liegt bereits ein Objekt oder Stern. Entferne oder verschiebe es zuerst.';return;
     }
     // Entfernte Senken hinterlassen keine unsichtbaren Wasserquellen.
     sandboxWater=sandboxWater.filter(q=>terrainFloor(q.x)<q.surface-1e-8);
@@ -5869,6 +6103,7 @@ svg.addEventListener('pointerdown', event => {
         placementType = null;
         chooseSandboxObject(type, object);
         dragInfo = { type, id: object.id, pointerId: event.pointerId, moved: false, startX: point.x, startY: point.y, startObjectX: object.x, startObjectY: object.y, startHeight: object.height, lastValidX: object.x, lastValidY: object.y, lastValidHeight: object.height, beforeState: captureSandboxHistoryState() };
+        if(type==='star')startStarAirDrag(dragInfo,object);
         try {
             svg.setPointerCapture(event.pointerId);
         }
@@ -5896,7 +6131,11 @@ svg.addEventListener('pointerdown', event => {
         }
         else if (placementType === 'star') {
             const starX=clamp(point.x,viewXMin+.25,viewXMax-.25);
-            const star = { id: nextSandboxId++, x:starX, y:clamp(point.y,Math.max(viewYMin+.25,terrainFloor(starX)),viewYMax-.25), hit:false,sandbox:true };
+            const star = { id: nextSandboxId++, x:starX, y:clamp(point.y,viewYMin+.25,viewYMax-.25), hit:false,sandbox:true };
+            const air=starAirSpace();let cells=air.cells;
+            if(starOverlapsObjects(star)){const open=new Set(cells.filter(c=>Math.abs(c.hi-air.ymax)<1e-8).map(c=>c.component));cells=cells.filter(c=>open.has(c.component));}
+            const initial=nearestStarAir(star,cells);if(!initial)return;
+            star.x=initial.x;star.y=initial.y;star.dragInvalid=false;
             coins.push(star);
             newObject = star;
             updateCoinCount();
@@ -5923,6 +6162,7 @@ svg.addEventListener('pointerdown', event => {
                 isNew: true,
                 beforeState
             };
+            if(dragInfo.type==='star')startStarAirDrag(dragInfo,newObject);
             try {
                 svg.setPointerCapture(event.pointerId);
             }
@@ -5987,8 +6227,7 @@ svg.addEventListener('pointermove', event => {
         }
     }
     else {
-        object.x = clamp(point.x, viewXMin+.25, viewXMax-.25);
-        object.y = clamp(point.y,Math.max(viewYMin+.25,terrainFloor(object.x)),viewYMax-.25);
+        moveStarInAir(dragInfo,object,point);
     }
     dragInfo.moved = true;
     scene();
@@ -6000,11 +6239,13 @@ function endSandboxDrag(event) {
         if(completedDrag.type==='water'){dragInfo=null;if(completedDrag.moved){resetRunState();commitFloodedCacti();playSound('water');recordSandboxAction(completedDrag.beforeState);}updateSandboxTools();scene();persistActiveContext();return;}
         const object = findSandboxObject(completedDrag.type, completedDrag.id);
         let committed = !!object;
-        if (object && (completedDrag.type === 'block' || completedDrag.type === 'pipe')) {
+        if (object && (['block','pipe','star'].includes(completedDrag.type))) {
             if (object.dragInvalid && completedDrag.isNew) {
                 // Ein neu angelegter ungültiger Kandidat wird nur behalten, wenn er vor dem Loslassen gültig wurde.
                 if (completedDrag.type === 'pipe')
                     pipes = pipes.filter(item => String(item.id) !== String(object.id));
+                else if(completedDrag.type==='star')
+                    coins=coins.filter(item=>String(item.id)!==String(object.id));
                 else
                     blocks = blocks.filter(item => String(item.id) !== String(object.id));
                 if (selectedSandboxObject && String(selectedSandboxObject.id) === String(object.id))
@@ -6013,7 +6254,7 @@ function endSandboxDrag(event) {
             }
             else if (object.dragInvalid) {
                 object.x = Number.isFinite(completedDrag.lastValidX) ? completedDrag.lastValidX : completedDrag.startObjectX;
-                if (completedDrag.type === 'block') {
+                if (completedDrag.type === 'block' || completedDrag.type === 'star') {
                     object.y = Number.isFinite(completedDrag.lastValidY) ? completedDrag.lastValidY : completedDrag.startObjectY;
                 }
                 else {
@@ -6022,7 +6263,7 @@ function endSandboxDrag(event) {
             }
             delete object.dragInvalid;
         }
-        dragInfo = null;
+        dragInfo = null;updateCoinCount();
         if (committed && completedDrag.beforeState){
             recordSandboxAction(completedDrag.beforeState);if(completedDrag.isNew||completedDrag.moved)playSound('place');
         }
@@ -6086,6 +6327,7 @@ document.getElementById('addBlock').onclick = () => {
 function deleteSelectedSandboxObject() {
     if (!sandboxEditing || !selectedSandboxObject)
         return;
+    if(bridgesPrepared||preRunFloodPipes)resetRunState();
     const beforeState = captureSandboxHistoryState();
     placementType = null;
     dragInfo = null;
@@ -6125,6 +6367,7 @@ function deleteAllSandboxObjects() {
     visiblePipes.forEach(item => startDespawn('pipe', item));
     visibleBlocks.forEach(item => startDespawn('block', item));
     visibleStars.forEach(item => startDespawn('star', item));
+    preRunFloodPipes=null;
     pipes = [];
     blocks = [];
     coins = [];
@@ -6249,7 +6492,7 @@ function syncUnlockCard(){
     unlockAllButton.classList.toggle('selected',pendingUnlockAll);
     unlockAllButton.setAttribute('aria-pressed',String(pendingUnlockAll));
 }
-unlockAllButton.addEventListener('click',()=>{pendingUnlockAll=!pendingUnlockAll;syncUnlockCard();});
+unlockAllButton.addEventListener('click',()=>{allLevelsUnlocked=pendingUnlockAll=!allLevelsUnlocked;syncUnlockCard();updateLevelLocks();persistSavedContexts();});
 function syncModeOptionCards(selectedMode = functionMode) {
     document.querySelectorAll('.modeOption').forEach(card => {
         const selected = card.dataset.modeChoice === selectedMode;
@@ -6271,6 +6514,18 @@ function applyFunctionMode(nextMode){
 }
 const helpDialog = document.getElementById('helpDialog');
 const settingsDialog = document.getElementById('settingsDialog');
+// Schrift nur bei zu geringer Breite verkleinern; die Kartenkanten bleiben unverändert.
+const factoryResetButton=document.getElementById('factoryReset');
+function fitFactoryResetLabel(){
+    if(!settingsDialog.open||!factoryResetButton.clientWidth)return;
+    const style=getComputedStyle(factoryResetButton),available=factoryResetButton.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+    const range=document.createRange();range.selectNodeContents(factoryResetButton);
+    factoryResetButton.style.fontSize='12px';
+    const width=range.getBoundingClientRect().width;
+    if(width>available-.5)factoryResetButton.style.fontSize=`${Math.floor(1200*(available-.5)/width)/100}px`;
+}
+if(typeof ResizeObserver==='function')new ResizeObserver(fitFactoryResetLabel).observe(settingsDialog);
+else window.addEventListener('resize',fitFactoryResetLabel);
 
 const introToggle = document.getElementById('introToggle');
 const introBody = document.getElementById('introBody');
@@ -6293,36 +6548,37 @@ try {
 setIntroCollapsed(introInitiallyCollapsed,false);
 
 document.querySelectorAll('.modeOption').forEach(card => card.addEventListener('click', () => {
-    pendingFunctionMode = VALID_FUNCTION_MODES.includes(card.dataset.modeChoice) ? card.dataset.modeChoice : 'free';
-    syncModeOptionCards(pendingFunctionMode);
+    document.getElementById('modeError').textContent='';
+    if(applyFunctionMode(card.dataset.modeChoice))persistSavedContexts();
+    else syncModeOptionCards(functionMode);
 }));
 document.getElementById('showHelp').onclick = () => {
     if (!helpDialog.open)
         helpDialog.showModal();
 };
 document.getElementById('confirmHelp').onclick = () => helpDialog.close();
+helpDialog.addEventListener('close',()=>{if(initialBuildWaiting){initialBuildWaiting=false;beginObjectAppearance();}});
 document.getElementById('showSettings').onclick = () => {
     pendingUnlockAll = allLevelsUnlocked; syncUnlockCard();
     pendingFunctionMode = functionMode;
-    pendingSkin=playerSkin;syncSkinPicker();
-    document.getElementById('modeError').textContent='';
+    recentlyPurchasedSkin=null;pendingSkin=playerSkin;syncSkinPicker();
+    document.getElementById('modeError').textContent='';document.getElementById('modeError').style.color='#b91c1c';
     syncModeOptionCards(functionMode);
     if (!settingsDialog.open) {
         settingsDialog.showModal();
+        fitFactoryResetLabel();
         document.getElementById('settingsTitle').focus({preventScroll:true});
         settingsDialog.scrollTop=0;
     }
 };
-function cancelSettings(){
-    pendingFunctionMode=functionMode;
-    pendingSkin=playerSkin;
-    pendingUnlockAll=allLevelsUnlocked;
-    syncModeOptionCards(functionMode);syncSkinPicker();syncUnlockCard();
+function closeSettings(){
+    recentlyPurchasedSkin=null;
+    syncSkinPicker();
     document.getElementById('modeError').textContent='';
     settingsDialog.close();
 }
-document.getElementById('cancelSettings').onclick=cancelSettings;
-settingsDialog.addEventListener('cancel',event=>{event.preventDefault();cancelSettings();});
+document.getElementById('closeSettings').onclick=closeSettings;
+settingsDialog.addEventListener('cancel',event=>{event.preventDefault();closeSettings();});
 // Nur echte Klicks auf die Dialogkulisse schließen das Fenster. Ziehen
 // aus dem Dialog heraus, Scrollen und Klicks auf Innenabstände bleiben erlaubt.
 function dismissOnBackdrop(dialog,dismiss){
@@ -6334,17 +6590,21 @@ function dismissOnBackdrop(dialog,dismiss){
     dialog.addEventListener('close',()=>{outsidePress=null;});
 }
 dismissOnBackdrop(helpDialog,()=>helpDialog.close());
-dismissOnBackdrop(settingsDialog,cancelSettings);
-document.getElementById('applySettings').onclick = () => {
-    if(!applyFunctionMode(pendingFunctionMode))return;
-    playerSkin=pendingSkin;persistSavedContexts();scene();
-    const unlockAll = pendingUnlockAll;
-    if (unlockAll !== allLevelsUnlocked) {
-        allLevelsUnlocked = unlockAll;
-        updateLevelLocks();
-        persistSavedContexts();
-    }
-    settingsDialog.close();
+dismissOnBackdrop(settingsDialog,closeSettings);
+const factoryResetDialog=document.getElementById('factoryResetDialog');
+document.getElementById('factoryReset').onclick=()=>factoryResetDialog.showModal();
+document.getElementById('cancelFactoryReset').onclick=()=>factoryResetDialog.close();
+dismissOnBackdrop(factoryResetDialog,()=>factoryResetDialog.close());
+document.getElementById('confirmFactoryReset').onclick=()=>{
+    if(activeContextKey&&isSandboxKey(activeContextKey))persistActiveContext();
+    stop();activeContextKey=null;initialUiEdited=false;
+    for(const key of Object.keys(savedContexts))if(!isSandboxKey(key)&&key!=='__schemaVersion')delete savedContexts[key];
+    solvedLevels.clear();earnedStars=0;eggBonusClaimed=false;skinSpent=0;ownedSkins.clear();ownedSkins.add('mario');
+    unlockedLevel=1;sandboxUnlocked=false;allLevelsUnlocked=false;pendingUnlockAll=false;sandboxSlot=1;
+    functionMode=pendingFunctionMode='free';playerSkin=pendingSkin='mario';recentlyPurchasedSkin=null;
+    setIntroCollapsed(true);syncModeOptionCards(functionMode);syncSkinPicker();syncUnlockCard();
+    factoryResetDialog.close();settingsDialog.close();updateLevelLocks();load(1);persistSavedContexts();
+    status.textContent='Spielfortschritt zurückgesetzt. Deine Sandboxlevel bleiben erhalten.';
 };
 // Die Hilfe wird beim ersten Öffnen der Lernumgebung automatisch eingeblendet.
 if (!helpDialog.open)
