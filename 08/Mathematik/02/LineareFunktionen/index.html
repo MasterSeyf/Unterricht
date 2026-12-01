@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>M_08_LineareFunktionen_V90</title>
+<title>M_08_LineareFunktionen_V102</title>
 <style>
 :root { --ui-easing:cubic-bezier(.2,.75,.25,1); --ui-motion:.24s; --ui-fade:.18s; }
 * {
@@ -963,32 +963,32 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 #sandboxTools > h3 + p.toolNote,#sandboxSharePanel > h3 + p.toolNote{margin-bottom:10px;}
 #sandboxDescriptionWrap.too-long .sandboxFieldLabel{color:#991b1b;}
 /* V64: Gemeinsame Ausgangsposition der Aufgabenbeschreibung. */
-#sidebarIntroHeading{font-size:clamp(11px,1.05vw,14px);}
-#introToggle{box-sizing:border-box;height:calc(10px + 18px + 1.2 * clamp(11px,1.05vw,14px));min-height:40px;padding:4px 10px;line-height:1.2;}
-#introToggle span{min-width:0;}
+:is(#sidebarIntroHeading,#parameterHintHeading){font-size:clamp(11px,1.05vw,14px);}
+:is(#introToggle,#parameterHintToggle){box-sizing:border-box;height:calc(10px + 18px + 1.2 * clamp(11px,1.05vw,14px));min-height:40px;padding:4px 10px;line-height:1.2;}
+:is(#introToggle,#parameterHintToggle) span{min-width:0;}
 #sandboxTabs{box-sizing:border-box;height:calc(10px + 18px + 1.2 * clamp(11px,1.05vw,14px));min-height:40px;}
 #sandboxTabs button{line-height:1.2;padding-block:0;}
 #levelInfo{margin-top:12px;padding:12px;box-sizing:border-box;}
 #levelInfo strong{font-size:15px;line-height:1.3;margin:0 0 6px;}
 
 /* V65: Der Rahmen umfasst Überschrift und animiert aufklappbaren Inhalt. */
-#sidebarIntroPanel{border:1px solid #dbe4f0;border-radius:10px;background:#f8fafc;overflow:hidden;}
-#sidebarIntroPanel #introToggle{border:0;border-radius:9px;min-height:38px;height:calc(max(40px, 28px + 1.2 * clamp(11px,1.05vw,14px)) - 2px);}
-#sidebarIntroPanel .sidebarIntroBody{transform:none;}
-#sidebarIntroPanel .sidebarIntroText{padding:4px 10px 10px;display:flex;flex-direction:column;gap:3px;}
-#sidebarIntroPanel .sidebarIntroText p{margin:0;font-size:13px;line-height:1.4;}
+:is(#sidebarIntroPanel,#parameterHint){border:1px solid #dbe4f0;border-radius:10px;background:#f8fafc;overflow:hidden;}
+:is(#sidebarIntroPanel,#parameterHint) :is(#introToggle,#parameterHintToggle){border:0;border-radius:9px;min-height:38px;height:calc(max(40px, 28px + 1.2 * clamp(11px,1.05vw,14px)) - 2px);}
+:is(#sidebarIntroPanel,#parameterHint) .sidebarIntroBody{transform:none;}
+:is(#sidebarIntroPanel,#parameterHint) .sidebarIntroText{padding:4px 10px 10px;display:flex;flex-direction:column;gap:3px;}
+:is(#sidebarIntroPanel,#parameterHint) .sidebarIntroText p{margin:0;font-size:13px;line-height:1.4;}
 /* Identische Abstände vor den beiden Auswahlgruppen. */
 #settingsDialog h3{margin:0;font-size:1.17em;}
 #settingsTitle:focus{outline:none;}
 #settingsDialog .modeOptions{margin:6px 0 16px;}
 #settingsDialog .skinPicker{margin:6px 0 14px;}
-@media(prefers-reduced-motion:reduce){#sidebarIntroPanel .sidebarIntroBody,#sidebarIntroPanel .sidebarIntroToggle{transition:none;}}
+@media(prefers-reduced-motion:reduce){:is(#sidebarIntroPanel,#parameterHint) .sidebarIntroBody,:is(#sidebarIntroPanel,#parameterHint) .sidebarIntroToggle{transition:none;}}
 #sandboxTools > h3{color:inherit;}
 #shareQrInfo{text-align:center;}
 #sandboxTools .terrainEditor .toolNote{font-size:14px;line-height:1.45;}
 #runFeedback{margin-top:12px;padding:10px;background:#f8fafc;border-radius:8px;}
 #runFeedback .coins{margin:0 0 5px;}
-#runFeedback .status{margin:0;padding:0;min-height:0;background:none;}
+#runFeedback .status{margin:0;padding:0;min-height:0;background:none;white-space:pre-line;}
 #levelQuizDialog{position:fixed;inset:auto;margin:0;box-sizing:border-box;width:min(510px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;scrollbar-gutter:stable;border:1px solid #cbd5e1;border-radius:15px;padding:22px;color:#172033;background:#fff;box-shadow:0 20px 65px #0f172a40;}
 #levelQuizDialog::backdrop{background:#0f172a72;}
 #levelQuizDialog[open]{animation:quizPop .22s cubic-bezier(.2,.75,.3,1) both;}
@@ -1030,7 +1030,7 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
  button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
  .mainControls{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;}.mainControls button{min-height:44px;font-size:clamp(11px,1.5vw,15px);padding:6px 2px;}
  .levels{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;}.levels button,.sandboxSlots button,#sandbox{min-height:44px;font-size:14px;}
- #sidebarIntroPanel #introToggle{height:44px;font-size:14px;}
+ :is(#sidebarIntroPanel,#parameterHint) :is(#introToggle,#parameterHintToggle){height:44px;font-size:14px;}
  #sandboxTabs{height:auto;min-height:52px;}#sandboxTabs button,.shareSwitch button{min-height:44px;font-size:14px;padding:6px 2px;}
  #levelHintButton{min-height:40px;min-width:76px;font-size:13px;top:5px;right:5px;}.levelHintOverlay{top:49px;max-height:calc(100% - 55px);}
  .functionInput,.parambox,.parambox.aBox{font-size:17px;height:48px;}.functionInput{padding-right:49px;}.clearFunctionInput{width:40px;height:40px;top:4px;right:4px;}
@@ -1044,9 +1044,6 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
  #settingsDialog .modeOption,#settingsDialog .skinChoice,#settingsDialog .unlockOption,.dialogActions button,.quizChoice,[data-import-slot]{min-height:44px;}
  #levelQuizDialog .dialogActions button{min-height:44px;height:auto;}#levelQuizDialog .quizChoice{font-size:15px;}
  #shareQrCanvas{width:min(100%,320px);}
- .touchMathBar{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;}.touchMathBar[hidden]{display:none!important;}
- .touchMathBar button{flex:1 1 29px;min-width:29px;min-height:40px;padding:4px;margin:0;background:#e2e8f0;color:#334155;font-size:16px;}
- .touchMathBar button[data-math-done]{flex:1.3 1 54px;font-size:12px;background:#475569;color:white;}
  html.touch-keyboard .layout>section.card{position:relative;}html.touch-keyboard .playfieldViewport{max-width:min(100%,calc(var(--touch-vh,100vh)*.58));}
 }
 @media (hover:none) and (pointer:coarse) and (orientation:landscape) and (min-width:720px){
@@ -1066,12 +1063,14 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 
 
 @media (hover:none) and (pointer:coarse){
- .touchMathBar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:7px;}.touchMathBar[hidden]{display:none!important;}
- .touchMathBar button{min-width:0;min-height:40px;padding:3px 0;margin:0;background:#e2e8f0;color:#334155;font-size:17px;line-height:1;}
+ .touchMathBar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:7px;}.touchMathBar[hidden]{display:none!important;}
+ .touchMathBar button{touch-action:manipulation;user-select:none;-webkit-user-select:none;min-width:0;min-height:40px;padding:3px 0;margin:0;background:#e2e8f0;color:#334155;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;}
  .touchMathBar button[data-math-digit]{background:#f1f5f9;border:1px solid #d5deea;}
  .touchMathBar button[data-math-delete]{background:#dbe2eb;}
- .touchMathBar button[data-math-done]{font-size:11px;background:#475569;color:white;}
- .touchMathBar button:active{background:#cbd5e1;transform:scale(.96);}
+ .touchMathBar button[data-math="x"]{background:#dbeafe;color:#1d4ed8;font-family:Georgia,serif;font-style:italic;font-size:23px;font-weight:700;}
+ .touchMathBar button svg{width:21px;height:21px;max-width:90%;pointer-events:none;}
+ .touchMathBar button:disabled{opacity:.42;cursor:default;}
+ .touchMathBar button:active:not(:disabled){filter:brightness(.93);transform:scale(.96);}
  .functionInput:read-only,.parambox:read-only{cursor:text;caret-color:currentColor;}
  #settingsDialog{padding:12px 15px;--selection-card-height:66px;}
  #settingsDialog h3{font-size:17px;line-height:1.2;}
@@ -1115,6 +1114,33 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 #settingsDialog .settingsActions #closeSettings{grid-column:4 / 6;}
 @media(max-width:470px){#settingsDialog .settingsActions button{min-width:0;padding:7px 6px;font-size:12px}#settingsDialog .settingsActions #factoryReset{padding:7px 2px;}}
 @media (hover:none) and (pointer:coarse){#settingsDialog{--skin-column-gap:5px;}}
+
+/* V93: kompakte mathematische Hinweise, mit derselben Klappanimation wie die Beispiele. */
+#parameterHint {margin:8px 0;}
+#parameterHint .parameterHintList {margin:0;padding:0 0 0 1.15em;display:grid;gap:2px;color:#334155;font-size:13px;line-height:1.3;font-weight:400;}
+#parameterHint .parameterHintList li {padding-left:2px;}
+#parameterHint .parameterHintList li::marker {color:#64748b;font-size:.85em;}
+#parameterHint .parameterHintList strong {color:#172033;font-weight:700;}
+#adaptiveHintNav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding-bottom:7px;border-bottom:1px solid #e8d5aa;color:#795217;font-size:12px;font-weight:600}#adaptiveHintNav button{min-width:36px;margin:0;padding:2px 10px;background:#ffe8ae;color:#795217;font-size:19px;border:1px solid #d6b773;border-radius:6px}#adaptiveHintNav button:disabled{opacity:.35}#adaptiveHintNav[hidden]{display:none} .presetImportHeading{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:8px 0 5px}.presetImportHeading .sandboxFieldLabel{margin:0}.presetImportHeading button{margin:0;padding:6px 9px;font-size:11px;line-height:1.2;background:#e2e8f0;color:#334155}#presetLevelDialog{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box}#presetChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}#presetChoices button{margin:0;font-size:13px;padding:10px 6px}#presetLevelDialog p{font-size:13px;line-height:1.4}@media(hover:none) and (pointer:coarse){#adaptiveHintNav button,.presetImportHeading button{min-height:44px}#presetChoices button{min-height:44px}}
+/* Parameter-Löschknopf: dieselbe Position und Größe wie bei freier Eingabe. */
+.parameterModeFields .formulaArea{display:block;width:100%;}
+.parameterModeFields .formula-boxes{position:relative;box-sizing:border-box;width:100%;padding-right:45px;align-items:flex-start;}
+.parameterModeFields .paramBox{flex:1 1 0;min-width:0;max-width:112px;}
+.parameterModeFields .paramInputGroup{display:flex;width:100%;min-width:0;}
+.parameterModeFields .paramInputGroup .parambox{flex:1 1 0;min-width:0;width:0;max-width:80px;}
+.parameterModeFields .stepBtns{flex-shrink:0;}
+.parameterModeFields .clearParameterFunction{right:9px;}
+@media (hover:none) and (pointer:coarse){.parameterModeFields .formula-boxes{padding-right:49px;}.parameterModeFields .clearParameterFunction{right:4px;}}
+
+/* V100: Löschknopf und letzte Tastaturspalte besitzen dieselbe Breite und Kante. */
+@media (hover:none) and (pointer:coarse){
+ .formulaPanel .expressionRow{position:relative;}
+ .formulaPanel .functionInputWrap{position:static;}
+ .formulaPanel .touchMathBar{margin-right:4px;}
+ .formulaPanel .clearFunctionInput{right:4px;width:calc((100% - 24px) / 6);min-width:0;}
+ .formulaPanel .functionInput{padding-right:calc((100% + 29px) / 6 + 9px);}
+ .parameterModeFields .formula-boxes{padding-right:calc((100% - 24px) / 6 + 9px);}
+}
 </style>
 </head>
 <body>
@@ -1130,7 +1156,7 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
     </div>
   </header>
   <div class="layout">
-    <section class="card playfieldCard"><div class="playfieldViewport"><button type="button" id="levelHintButton" aria-controls="levelHintOverlay" aria-expanded="false" hidden>Hinweise</button><svg id="scene" viewBox="0 0 1000 812.5" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Koordinatensystem mit Spielfigur, linearen Funktionen, Sternen, Fresspflanzen, Wasser und Blöcken"></svg><section id="levelHintOverlay" class="levelHintOverlay" aria-label="Hinweise zur Aufgabe" aria-hidden="true" inert hidden><p id="levelHintText"></p></section></div></section>
+    <section class="card playfieldCard"><div class="playfieldViewport"><button type="button" id="levelHintButton" aria-controls="levelHintOverlay" aria-expanded="false" hidden>Hinweise</button><svg id="scene" viewBox="0 0 1000 812.5" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Koordinatensystem mit Spielfigur, linearen Funktionen, Sternen, Fresspflanzen, Wasser und Blöcken"></svg><section id="levelHintOverlay" class="levelHintOverlay" aria-label="Hinweise zur Aufgabe" aria-hidden="true" inert hidden><div id="adaptiveHintNav" hidden><button type="button" id="hintPrev" aria-label="Vorheriger Hinweis">‹</button><span id="hintNumber"></span><button type="button" id="hintNext" aria-label="Nächster Hinweis">›</button></div><p id="levelHintText"></p></section></div></section>
     <aside class="card">
       <div id="sandboxTabs" class="sandboxTabs" role="tablist" aria-label="Sandbox-Bereiche" hidden>
         <button type="button" id="tabModel" role="tab" aria-controls="sandboxTools" aria-selected="false" data-sandbox-tab="model" tabindex="-1">Modellieren</button>
@@ -1146,6 +1172,16 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
         <p class="fieldHelp examplesHelp">Beispiele: <code>0,5x-2</code>, <code>-x+5</code>, <code>(2/3)x+1</code> oder <code>3</code>.</p>
       </div></div></div>
       </div>
+      <div id="parameterHint" style="display:none">
+        <h2 id="parameterHintHeading" class="sidebarIntroHeading"><button type="button" id="parameterHintToggle" class="sidebarIntroHeader" aria-expanded="false" aria-controls="parameterHintBody"><span>Hinweise</span><svg class="sidebarIntroToggle" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+        <div id="parameterHintBody" class="sidebarIntroBody is-collapsed" aria-hidden="true" inert><div class="sidebarIntroInner"><div class="sidebarIntroText"><ul class="parameterHintList">
+          <li><strong>m</strong> ist die Steigung der Gerade, also Höhe/Breite.</li>
+          <li><strong>b</strong> ist der y-Achsenabschnitt, also der Wert von f(0).</li>
+          <li>Bei <strong>m = 0</strong> ist es eine konstante Funktion.</li>
+          <li>Bei <strong>b = 0</strong> ist es eine Ursprungsgerade.</li>
+          <li>Ansonsten ist es eine allgemeine lineare Funktion.</li>
+        </ul></div></div></div>
+      </div>
       <div id="levelInfo" class="levelInfo" aria-live="polite"><strong>Willkommen!</strong>Wähle Level 1, um zu starten.</div>
       <div id="sandboxDescriptionWrap" class="levelInfo" hidden><label class="sandboxFieldLabel" for="sandboxDescription" id="sandboxDescriptionLabel">Sandbox 1</label><textarea id="sandboxDescription" rows="3" maxlength="2000" placeholder="Formuliere hier optional die Beschreibung deines Levels."></textarea></div>
       <section id="firstFormulaArea" class="formulaPanel" aria-label="Erste Funktion">
@@ -1160,7 +1196,7 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
           <div class="formulaArea"><div class="formula-boxes">
             <span class="formulaPrefix"><span class="prefixFunction">f(x)</span><span class="prefixEquals">=</span></span>
             <span class="paramBox"><span class="paramInputGroup"><input id="m" class="parambox" aria-label="Steigung f(x)" placeholder="m" value="" inputmode="text" autocomplete="off"><span class="stepBtns"><button type="button" class="stepBtn" data-target="m" data-step=".25" data-dir="1" aria-label="m erhöhen">▲</button><button type="button" class="stepBtn" data-target="m" data-step=".25" data-dir="-1" aria-label="m verringern">▼</button></span></span></span><span>· x +</span><span class="paramBox"><span class="paramInputGroup"><input id="b" class="parambox" aria-label="y-Achsenabschnitt f(x)" placeholder="b" value="" inputmode="text" autocomplete="off"><span class="stepBtns"><button type="button" class="stepBtn" data-target="b" data-step="0.5" data-dir="1" aria-label="b erhöhen">▲</button><button type="button" class="stepBtn" data-target="b" data-step="0.5" data-dir="-1" aria-label="b verringern">▼</button></span></span></span>
-          </div></div>
+          <button type="button" class="clearFunctionInput clearParameterFunction" data-clear-target="m,b" aria-label="Funktionsgleichung f löschen" title="Eingabe löschen">×</button></div></div>
         </div>
       </section>
       <section id="secondFunctionArea" class="formulaPanel" aria-label="Zweite Funktion">
@@ -1175,10 +1211,9 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
           <div class="formulaArea"><div class="formula-boxes">
             <span class="formulaPrefix"><span class="prefixFunction">g(x)</span><span class="prefixEquals">=</span></span>
             <span class="paramBox"><span class="paramInputGroup"><input id="m2" class="parambox" aria-label="Steigung g(x)" placeholder="m" value="" inputmode="text" autocomplete="off"><span class="stepBtns"><button type="button" class="stepBtn" data-target="m2" data-step=".25" data-dir="1" aria-label="m erhöhen">▲</button><button type="button" class="stepBtn" data-target="m2" data-step=".25" data-dir="-1" aria-label="m verringern">▼</button></span></span></span><span>· x +</span><span class="paramBox"><span class="paramInputGroup"><input id="b2" class="parambox" aria-label="y-Achsenabschnitt g(x)" placeholder="b" value="" inputmode="text" autocomplete="off"><span class="stepBtns"><button type="button" class="stepBtn" data-target="b2" data-step="0.5" data-dir="1" aria-label="b erhöhen">▲</button><button type="button" class="stepBtn" data-target="b2" data-step="0.5" data-dir="-1" aria-label="b verringern">▼</button></span></span></span>
-          </div></div>
+          <button type="button" class="clearFunctionInput clearParameterFunction" data-clear-target="m2,b2" aria-label="Funktionsgleichung g löschen" title="Eingabe löschen">×</button></div></div>
         </div>
       </section>
-      <p id="parameterHint" class="hint">Hinweise:<br>m ist die Steigung der Geraden.<br>b ist der Schnittpunkt mit der y-Achse, also der Wert von f(0)<br>Bei b = 0 handelt es sich um eine Ursprungsgerade. Ansonsten um eine allgemeine lineare Funktion.</p>
       <div class="mainControls"><button id="simulate" aria-keyshortcuts="Enter" title="Simulieren (Enter)">Simulieren</button><button id="start" aria-keyshortcuts="Enter" title="Starten (Enter)">Starten</button><button id="stop" class="secondary" aria-keyshortcuts="P" title="Pausieren (P)">Pausieren</button><button id="reset" class="secondary" aria-keyshortcuts="R" title="Reset (R)" disabled>Reset</button></div>
       </div>
       <section id="sandboxTools" class="sandboxTools" aria-label="Sandbox-Editor">
@@ -1217,7 +1252,7 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
         <div id="shareLinkPanel"><label class="sandboxFieldLabel" for="shareUrl">Freigabelink</label><textarea id="shareUrl" readonly rows="6" placeholder="Link wird erstellt …"></textarea><div class="shareActions"><button type="button" id="copyShareLink" disabled>Link kopieren</button></div></div>
         <div id="shareQrPanel" hidden><canvas id="shareQrCanvas" hidden aria-label="QR-Code des Sandboxlevels"></canvas><p id="shareQrInfo" class="toolNote" aria-live="polite"></p></div>
         <p id="shareStatus" class="toolNote" role="status"></p>
-        <div id="shareImportPanel" class="shareImport"><label class="sandboxFieldLabel" for="shareImport">Geteiltes Level öffnen</label><textarea id="shareImport" rows="6" placeholder="Freigabelink einfügen"></textarea><button type="button" id="importShare">Level laden</button></div>
+        <div id="shareImportPanel" class="shareImport"><div class="presetImportHeading"><label class="sandboxFieldLabel" for="shareImport">Geteiltes Level öffnen</label><button type="button" id="openPresetLevel">Vorgefertigtes Level öffnen</button></div><textarea id="shareImport" rows="6" placeholder="Freigabelink einfügen"></textarea><button type="button" id="importShare">Level laden</button></div>
       </section>
       <div class="levels"><button class="level" data-n="1">Level 1</button><button class="level" data-n="2">Level 2</button><button class="level" data-n="3">Level 3</button><button class="level" data-n="4">Level 4</button><button class="level" data-n="5">Level 5</button><button class="level" data-n="6">Level 6</button><button class="level" data-n="7">Level 7</button><button class="level" data-n="8">Level 8</button><button class="level" data-n="9">Level 9</button><button class="level" data-n="10">Level 10</button></div>
       <button id="sandbox" disabled>Sandbox-Modus</button>
@@ -1228,7 +1263,8 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
   </div>
 </div>
 
-<dialog id="importSlotDialog" aria-labelledby="importSlotTitle"><h2 id="importSlotTitle">Sandboxlevel laden</h2><p>Wähle den Speicherplatz für das geteilte Level.</p><div class="importSlotChoices" role="group" aria-label="Zielspeicherplatz"><button type="button" data-import-slot="1" aria-pressed="false">Sandbox 1<small></small></button><button type="button" data-import-slot="2" aria-pressed="false">Sandbox 2<small></small></button><button type="button" data-import-slot="3" aria-pressed="false">Sandbox 3<small></small></button></div><p id="importSlotWarning" role="status">Wähle einen Speicherplatz.</p><button type="button" id="cancelImportSlot" class="secondary">Abbrechen</button><button type="button" id="confirmImportSlot" disabled>Level laden</button></dialog>
+<dialog id="presetLevelDialog" aria-labelledby="presetLevelTitle"><h2 id="presetLevelTitle">Vorgefertigtes Level öffnen</h2><p>Wähle ein Level als Vorlage für deine Sandbox.</p><div id="presetChoices"></div><button type="button" id="closePresetLevel" class="secondary">Abbrechen</button></dialog>
+<dialog id="importSlotDialog" aria-labelledby="importSlotTitle"><h2 id="importSlotTitle">Sandboxlevel laden</h2><p id="importSlotDescription">Wähle den Speicherplatz für das geteilte Level.</p><div class="importSlotChoices" role="group" aria-label="Zielspeicherplatz"><button type="button" data-import-slot="1" aria-pressed="false">Sandbox 1<small></small></button><button type="button" data-import-slot="2" aria-pressed="false">Sandbox 2<small></small></button><button type="button" data-import-slot="3" aria-pressed="false">Sandbox 3<small></small></button></div><p id="importSlotWarning" role="status">Wähle einen Speicherplatz.</p><button type="button" id="cancelImportSlot" class="secondary">Abbrechen</button><button type="button" id="confirmImportSlot" disabled>Level laden</button></dialog>
 <dialog id="levelQuizDialog" aria-labelledby="levelQuizTitle" aria-describedby="levelQuizQuestion">
   <h2 id="levelQuizTitle" tabindex="-1">Verständnisfrage</h2>
   <p class="quizSubtitle" id="levelQuizSubtitle"></p>
@@ -1297,6 +1333,7 @@ let waterSceneLayer=null, terrainSceneLayer=null, sceneWorldKey=null;
 let renderedWaterBasins=new Map(), waterClipSerial=0;
 let dynamicSceneLayer = null;
 let graphSceneLayer=null, graphSceneKey=null;
+let graphNameStates=[];
 let graphTransition=null;
 const GRAPH_TRANSITION_MS=460;
 let cloudCleanupCallbacks=[];
@@ -1305,7 +1342,7 @@ let despawnAnimations = [];
 let objectAppearances = [];
 const DESPAWN_DURATION = 460;
 const despawnDuration=item=>item.type==='flooded-cactus'?1000:DESPAWN_DURATION;
-const GAME_VERSION = 90;
+const GAME_VERSION = 102;
 document.title = `M_08_LineareFunktionen_V${GAME_VERSION}`;
 const STORAGE_PREFIX = 'rampenLineareFunktionenKl8V';
 const CONTEXT_STORAGE_KEY = STORAGE_PREFIX + GAME_VERSION;
@@ -1491,7 +1528,7 @@ function updateFlagSound(progress){
 }
 function tickLevelAppearanceSound(t){
     if(!levelSoundActive||!appearanceAnimating||initialBuildWaiting)return;
-    const total=pipes.length+activeBlocks().length+1+coins.length;
+    const total=pipes.length+activeBlocks().length+1+coins.length+(level===10&&!storkReturned?1:0);
     const index=Math.min(total-1,Math.floor((t-appearanceStartedAt)/APPEAR_STAGGER));
     if(index>=levelSoundCursor){levelSoundCursor=index+1;playSound('levelPop');}
     if(levelSoundCursor>=total)levelSoundActive=false;
@@ -1543,7 +1580,7 @@ const defaultViewYMin=-5;
 const UNIT = 62.5;
 const W = (viewXMax-viewXMin)*UNIT, H = (viewYMax-viewYMin)*UNIT;
 const cameraHeight=(viewYMax-defaultViewYMin)*UNIT;
-let cameraTop=0, cameraDrag=null;
+let cameraTop=0, cameraDrag=null, starCoordinatesReady=false;
 let cameraFollowActive=false,cameraFollowTarget=0,cameraFollowRaf=0,cameraFollowLast=0;
 function cancelCameraFollow(restore=false){
     const followed=cameraFollowActive;
@@ -1585,7 +1622,8 @@ function updateCameraFollow(y,previousY=y){
 function setCameraTop(value){
     cameraTop=Math.max(0,Math.min(H-cameraHeight,value));
     svg.setAttribute('viewBox',`0 ${cameraTop} ${W} ${cameraHeight}`);
-
+    updateGraphNamePositions();
+    if(starCoordinatesReady)refreshStarCoordinates();
 }
 setCameraTop(0);
 const sx = x => (x-viewXMin)*UNIT;
@@ -1604,7 +1642,10 @@ function levelStarTotal(n){const d=LEVELS[n],stars=[];if(!d)return 0;const add=(
 let earnedStars=0;
 const EGG_BONUS_TOTAL=3;
 // Bonus ist unabhängig vom normalen Levelabschluss: auch nachträglich einmalig verdienbar.
-let eggBonusClaimed=savedContexts.__eggBonusClaimed===true;
+let eggBonusClaimed=savedContexts.__eggBonusClaimed===true,eggBonus10Claimed=savedContexts.__eggBonus10Claimed===true;
+function eggLevel(n=level){return n===5||n===10;}
+function bonusClaimed(n=level){return n===5?eggBonusClaimed:n===10?eggBonus10Claimed:false;}
+function eggBlockId(n=level){return n===5?'L5-block-2':n===10?'L10-block-2':null;}
 function starBalance(){return Math.max(0,earnedStars-skinSpent);}
 function sandboxAvailable() { return sandboxUnlocked || allLevelsUnlocked; }
 // Leveldaten: Sterne werden aus der Zielfunktion erzeugt; keine Musterlösung wird in die UI übernommen.
@@ -1620,7 +1661,7 @@ const LEVELS = {
   7: {title:'Zwei steigende Geraden', task:'Die Spielfigur startet in einer trockenen Senke. Bestimme zwei steigende Geraden: Die erste führt zur Schlucht, die zweite übernimmt am Schnittpunkt und führt auf die Blockplattform.', tip:'Bestimme beide Steigungen aus je zwei Sternen. Die Geraden treffen sich bei (6 | 1,5). Die zweite Gerade trifft die Plattform bei (8 | 4).', targets:[{m:.75,b:-3,xs:[4,4.5,5,6]},{m:1.25,b:-6,xs:[6,7,8]}], pipes:[{x:8.5,w:.9,height:1.5,kind:'cactus'}], blocks:[[8,3]], basins:[{from:6,to:8,swimmable:false,surface:0}], terrain:{'-2':[-1,-1],'-1':[-1,-1],0:[-1,-1],1:[-1,-1],2:[-1,0]}},
   8: {title:'Zwei Geraden kombinieren', task:'Die Spielfigur startet auf einer Anhöhe. Finde eine steigende und eine fallende Gerade. Am Schnittpunkt wechselt die Spielfigur und taucht ins Wasser. Erdrampen führen zurück zur Flagge.', tip:'Bestimme beide Gleichungen getrennt. Die Geraden treffen sich bei (5 | 3).', targets:[{m:.4,b:1,xs:[2.5,3,4,5]},{m:-.75,b:6.75,xs:[6,7,8,9,10,10.5]}], pipes:[{x:3.5,w:.9,height:1.45}], blocks:[[7,3],[8,3]], basins:[{from:9,to:10,swimmable:true,surface:0}], terrain:{'-2':[1,1],'-1':[1,1],0:[1,1],1:[1,0],10:[-2,-1],11:[-1,0]}},
   9: {title:'Zwei Brücken mit Geländewechsel',task:'Überquere die erste Schlucht, laufe über den Hügel und falle am Ende der Rampe auf den tieferen Boden. Überbrücke danach die zweite Schlucht und sammle die restlichen Sterne.',tip:'Die erste Gerade erreicht die ansteigende Erdrampe bei (4 | 3). Die zweite beginnt erst auf dem tieferen Boden bei (9 | 2).',targets:[{m:.25,b:2,xs:[1,2,3,4]},{m:.5,b:-2.5,xs:[9.5,10,11]}],pipes:[{x:-1.15,w:.65,height:3.15,kind:"cactus"}],blocks:[],basins:[{from:2,to:4,swimmable:false},{from:9,to:11,swimmable:false}],terrain:{'-2':[2,2],'-1':[2,2],0:[2,2],1:[2,1],4:[3,4],5:[4,5],6:[5,4],7:[2,2],8:[2,2]}},
-  10: {title:'Absteigen und wieder aufsteigen',task:'Starte auf der Anhöhe, falle auf den tieferen Absatz und überquere die erste Schlucht auf einer fallenden Gerade und erreiche das Tal. Laufe ein Stück auf dem Boden, bevor du die zweite, steigende Brücke betrittst. Sammle alle Sterne.',tip:'Bestimme beide Geraden getrennt. Die erste erreicht den Talboden bei (6 | 0). Nutze für die zweite Gerade die gut ablesbaren Sterne bei x = 8 und x = 10.',targets:[{m:-.75,b:4.5,xs:[3.5,4,4.5,5,6]},{m:1.5,b:-11.5,xs:[8,26/3,28/3,10,32/3,34/3]}],pipes:[],blocks:[[5,4],[6,4],[7,4],[6,3]],basins:[{from:3,to:6,swimmable:false},{from:8,to:11,swimmable:true,surface:0}],terrain:{'-2':[4,4],'-1':[4,4],0:[4,4],1:[4,4],2:[2,1]}}
+  10: {title:'Absteigen und wieder aufsteigen',task:'Starte auf der Anhöhe, falle auf den tieferen Absatz und überquere die erste Schlucht auf einer fallenden Gerade und erreiche das Tal. Laufe ein Stück auf dem Boden, bevor du die zweite, steigende Brücke betrittst. Sammle alle Sterne.',tip:'Bestimme beide Geraden getrennt. Die erste erreicht den Talboden bei (6 | 0). Nutze für die zweite Gerade die gut ablesbaren Sterne bei x = 8 und x = 10.',targets:[{m:-.75,b:4.5,xs:[3.5,4,4.5,5,6]},{m:1.5,b:-11.5,xs:[8,26/3,28/3,10,32/3,34/3]}],pipes:[],blocks:[[5,4],[6,4],[7,4],[6,3]],basins:[{from:3,to:6,swimmable:false},{from:8,to:11,swimmable:true,surface:0}],terrain:{'-2':[5,4],'-1':[4,4],0:[4,4],1:[4,4],2:[2,1],8:[-1,-2]}}
 };
 earnedStars=Number.isInteger(savedContexts.__earnedStars)&&savedContexts.__earnedStars>=0?Math.min(savedContexts.__earnedStars,10000):[...solvedLevels].reduce((sum,n)=>sum+levelStarTotal(n),0);
 // Gelände als Rasterprofil: jede Spalte besitzt eine linke und rechte Oberkante.
@@ -2489,13 +2530,13 @@ function updateMainControlState(){
     const stopBtn=document.getElementById('stop');
     const resetBtn=document.getElementById('reset');
     const setDisabled=(button,value)=>{if(button&&button.disabled!==value)button.disabled=value;};
-    setDisabled(simulateBtn,!!(paused || running || flagLowering || celebrationMode || attemptEnded || deathLocked));
-    setDisabled(startBtn,!!(paused || !bridgesPrepared || running || flagLowering || celebrationMode || attemptEnded || deathLocked));
-    setDisabled(stopBtn,!!(!paused && !running && !flagLowering && !celebrationMode));
+    setDisabled(simulateBtn,!!(storkFlight || paused || running || flagLowering || celebrationMode || attemptEnded || deathLocked));
+    setDisabled(startBtn,!!(storkFlight || paused || !bridgesPrepared || running || flagLowering || celebrationMode || attemptEnded || deathLocked));
+    setDisabled(stopBtn,!!(!paused && !running && !flagLowering && !celebrationMode && !storkFlight));
     const label=paused?'Fortsetzen':'Pausieren';
     if(stopBtn.textContent!==label)stopBtn.textContent=label;
     const title=label+' (P)';if(stopBtn.title!==title)stopBtn.title=title;
-    setDisabled(resetBtn,!attemptStarted&&!bridgesPrepared);
+    setDisabled(resetBtn,!attemptStarted&&!bridgesPrepared&&!storkReturned&&!storkFlight);
 }
 function setBridgesPrepared(prepared){
     if(bridgesPrepared!==prepared)playSound(prepared?'simulate':'deconstruct');
@@ -2516,13 +2557,29 @@ function bridgeGeometryKey(){
     }
     return JSON.stringify([level,sandboxTerrain,p?.m,p?.b,p2?.m,p2?.b,activeBlocks().map(b=>[b.id,b.x,b.y]),sandboxWater,pipes.filter(isWaterPipe).map(p=>[p.x,p.w,p.height])]);
 }
+function risingTerrainWallContact(fromX,toX,fromY,curveIndex,dt){
+    if(toX<=fromX)return null;
+    for(let edge=Math.floor(fromX)+1;edge<=Math.floor(toX);edge++){
+        const left=terrainColumn(edge-1)[1],right=terrainColumn(edge)[0];
+        if(right<=left+1e-7)continue;
+        let y=fromY;
+        if(playerFallAltitude!==null){
+            const elapsed=dt*(edge-fromX)/(toX-fromX);
+            y=fromY-Math.min(PLAYER_MAX_FALL_SPEED,playerFallVelocity+PLAYER_FALL_GRAVITY*elapsed)*elapsed;
+        }else if(curveIndex!==null)y=curveValue(curveIndex,edge);
+        else if(!supportedBlockAt(fromX)&&Math.abs(fromY-terrainFloor(fromX))<1e-6)y=left;
+        if(y<right-.025)return {edge,y};
+    }
+    return null;
+}
 function predictedBridgeRuns(){
     const key=bridgeGeometryKey();
     if(bridgeRouteCache.key===key)return bridgeRouteCache.runs;
     const saved=[playerX,playerFreeY,playerCurveIndex,playerSupportedBlockId,playerSlideBlockId,playerFallAltitude,playerFallVelocity,playerLastFunctionProbeX,playerArrivalAltitude];
     const runs=[];let run=null;
     const previousPrediction=bridgePredictionGeometry;
-    bridgePredictionGeometry=[p?bridgeSegments(p,p2):[],p2?bridgeSegments(p2,p):[]];
+    const solids=activeBlocks();
+    bridgePredictionGeometry=[p?bridgeSegments(p,p2).filter(s=>!bridgeRoofedDeadEnd(p,s,solids)):[],p2?bridgeSegments(p2,p).filter(s=>!bridgeRoofedDeadEnd(p2,s,solids)):[]];
     try{
         playerX=0;playerFreeY=terrainFloor(0);playerCurveIndex=null;playerSlideBlockId=null;playerFallAltitude=null;playerFallVelocity=0;playerLastFunctionProbeX=0;playerArrivalAltitude=null;
         playerSupportedBlockId=((level&&LEVELS[level].start)||(level===0&&sandboxEditing))?activeBlocks().filter(b=>b.x===-.5&&b.y+.5>=terrainFloor(0)-1e-8&&b.y+.5+PLAYER_HEADROOM<yMax).sort((a,b)=>b.y-a.y)[0]?.id||null:null;
@@ -2530,11 +2587,7 @@ function predictedBridgeRuns(){
         for(let k=0;k<Math.ceil(goalX/(dt*PLAYER_WALK_SPEED*PLAYER_WATER_SPEED_FACTOR))+2&&playerX<goalX-1e-8;k++){
             const old=playerX,prevY=trajectoryY(old),prevIndex=playerCurveIndex;
             playerX=Math.min(goalX,old+dt*playerWalkingSpeed(old,prevY));
-            if(Math.floor(playerX)>Math.floor(old)){
-                const edge=Math.floor(playerX),left=terrainColumn(edge-1)[1],right=terrainColumn(edge)[0];
-                const edgeY=prevIndex!==null?curveValue(prevIndex,edge):prevY;
-                if(right>left+1e-7&&edgeY<right-.025)break;
-            }
+            if(risingTerrainWallContact(old,playerX,prevY,prevIndex,dt))break;
             updateCurveRideState(old,playerX);
             const ride=playerCurveIndex;
             if(collidedWithBlockUnderside(prevY,trajectoryY(playerX),playerX))break;
@@ -2567,6 +2620,25 @@ function bridgeHasWalkableAnchor(c,x,solidBlocks=activeBlocks()){
         return h>viewYMin+eps&&Math.abs(y-h)<eps;
     });
 }
+// Eine Brücke darf auch seitlich an einer freiliegenden Blockwand befestigt
+// werden. Diese Befestigung ist keine begehbare Oberkante: Betreten nur
+// durch die unveränderte Kontakt-/Landungsphysik.
+function bridgeHasRightFaceAnchor(c,x,solids=activeBlocks()){
+    const eps=1e-6,y=evaluateFunction(c,x),probe=x+1e-4;
+    if(y<=viewYMin+eps||y>viewYMax+eps||y<terrainFloor(probe)-eps)return false;
+    const atFace=solids.some(b=>Math.abs(x-b.x-.5)<eps&&y>=b.y-.5-eps&&y<=b.y+.5+eps);
+    if(!atFace)return false;
+    const nextY=evaluateFunction(c,probe);
+    return !solids.some(b=>probe>b.x-.5+eps&&probe<b.x+.5-eps&&nextY>b.y-.5-eps&&nextY<b.y+.5+eps);
+}
+// Ein unbefahrener, überdachter Sackgassenabschnitt ist kein sinnvoller
+// Ersatz für eine Brücke außerhalb der Blockformation.
+function bridgeRoofedDeadEnd(c,[a,b],solids){
+    const eps=1e-6;
+    if(!solids.some(o=>Math.abs(o.x-.5-b)<eps&&evaluateFunction(c,b)>o.y-.5-eps&&evaluateFunction(c,b)<o.y+.5-eps))return false;
+    const xs=[a,b,...solids.flatMap(o=>[o.x-.5,o.x+.5]).filter(x=>x>a+eps&&x<b-eps)].sort((l,r)=>l-r);
+    return xs.slice(1).every((x,i)=>{const mid=(x+xs[i])/2,y=evaluateFunction(c,mid);return solids.some(o=>mid>o.x-.5-eps&&mid<o.x+.5+eps&&o.y-.5>=y-eps);});
+}
 function bridgeAtWorldEdge(c,x){
     return x>viewXMin+1e-7&&(Math.abs(x-viewXMax)<1e-7||
         Math.abs(evaluateFunction(c,x)-viewYMin)<1e-6||Math.abs(evaluateFunction(c,x)-viewYMax)<1e-6);
@@ -2577,20 +2649,26 @@ function selectAnchoredBridges(curves){
         const segments=c?bridgeSegments(c,curves[1-i]):[];
         const used=segments.filter(([a,b])=>runs.some(r=>r.index===i+1&&
             Math.min(b,r.to)-Math.max(a,r.from)>Math.min(.055,(b-a)*.5)));
-        const direct=new Set(segments.filter(([a,b])=>bridgeHasWalkableAnchor(c,a,solidBlocks)||bridgeHasWalkableAnchor(c,b,solidBlocks)));
-        return {c,segments,used,direct,selected:new Set()};
+        const side=new Set(segments.filter(([a,b])=>bridgeHasRightFaceAnchor(c,a,solidBlocks)));
+        const direct=new Set(segments.filter(s=>bridgeHasWalkableAnchor(c,s[0],solidBlocks)||bridgeHasWalkableAnchor(c,s[1],solidBlocks)));
+        const deadEnds=new Set(segments.filter(s=>bridgeRoofedDeadEnd(c,s,solidBlocks)));
+        return {c,segments,used:used.filter(s=>!deadEnds.has(s)),direct,side,deadEnds,selected:new Set()};
     });
     const [f,g]=curves;
     const cross=f&&g&&Math.abs(f.m-g.m)>1e-7?(g.b-f.b)/(f.m-g.m):null;
+    let allowSideAnchors=false;
     const supported=(i,segment)=>{
         if(entries[i].direct.has(segment))return true;
+        // Seitenbefestigung nur als erste Brücke der Funktion, nicht als
+        // nachträgliche Verlängerung eines bereits verankerten Laufwegs.
+        if(allowSideAnchors&&!entries[i].selected.size&&entries[i].side.has(segment))return true;
         // Der Schnittpunkt ist erst dann begehbar, wenn die andere Gerade
         // dort eine tatsächlich verankerte Brücke besitzt. Kein Zirkelschluss.
         return cross!==null&&segment.some(x=>Math.abs(x-cross)<eps)&&
             [...entries[1-i].selected].some(([a,b])=>cross>=a-eps&&cross<=b+eps);
     };
     const add=(i,segment)=>{
-        if(!segment||entries[i].selected.has(segment)||!supported(i,segment))return false;
+        if(!segment||entries[i].deadEnds.has(segment)||entries[i].selected.has(segment)||!supported(i,segment))return false;
         entries[i].selected.add(segment);return true;
     };
     // Vorrang für den Laufweg aus V47; der nächste Kontaktpunkt begrenzt
@@ -2600,14 +2678,16 @@ function selectAnchoredBridges(curves){
         do{changed=false;entries.forEach((e,i)=>e.used.forEach(s=>{if(add(i,s))changed=true;}));}while(changed);
     };
     addUsed();
+    allowSideAnchors=true;
+    addUsed();
     // Auch eine momentan unerreichbare Brücke ist möglich, sofern sie einen
     // echten Auflagepunkt hat. Zunächst feste Kontakte, dann Brückenanschlüsse.
     entries.forEach((e,i)=>{
-        if(!e.selected.size)add(i,e.segments.find(s=>e.direct.has(s)));
+        if(!e.selected.size)add(i,e.segments.find(s=>e.side.has(s)&&!e.deadEnds.has(s))||e.segments.find(s=>e.direct.has(s)&&!e.deadEnds.has(s)));
     });
     addUsed();
     entries.forEach((e,i)=>{
-        if(!e.selected.size)add(i,e.segments.find(s=>supported(i,s)));
+        if(!e.selected.size)add(i,e.segments.find(s=>supported(i,s)&&!e.deadEnds.has(s)));
     });
     addUsed();
     // Vorgelagerte Randabschnitte aus V49 bleiben möglich, aber ebenfalls
@@ -2733,7 +2813,7 @@ function drawCoin(c, scale = 1) {
     const isSandboxStar = c.sandbox === true;
     const isSelected = isSandboxStar && selectedSandboxObject && selectedSandboxObject.type === 'star' && String(selectedSandboxObject.id) === String(c.id);
     const starTransform = scaleAround(scale, sx(c.x), sy(c.y));
-    const g = el('g', { transform: starTransform, ...(isSandboxStar ? { 'data-object-type': 'star', 'data-object-id': c.id, 'style': 'cursor:grab' } : {}) });
+    const g = el('g', { transform: starTransform, 'data-star-coordinate':`${c.x},${c.y}`, ...(!isSandboxStar?{style:'cursor:pointer'}:{}), ...(isSandboxStar ? { 'data-object-type': 'star', 'data-object-id': c.id, 'style': 'cursor:grab' } : {}) });
     if (isSelected || c.dragInvalid)
         el('circle', { cx: sx(c.x), cy: sy(c.y), r: 19, fill: 'none', stroke: c.dragInvalid?'#dc2626':'#facc15', 'stroke-width': 5 }, g);
     el('circle', { cx: sx(c.x), cy: sy(c.y), r: 14, fill: '#ffd84d', stroke: isSelected ? '#facc15' : '#b98200', 'stroke-width': isSelected ? 4 : 3 }, g);
@@ -3386,6 +3466,7 @@ function initializeSceneLayers(){
     staticSceneLayer = el('g', { 'data-scene-layer': 'background' }, svg);
     graphSceneLayer = el('g', { 'data-scene-layer': 'graphs' }, svg);
     graphSceneKey=null;
+    graphNameStates=[];
     dynamicSceneLayer = el('g', { 'data-scene-layer': 'objects' }, svg);
     renderParent = staticSceneLayer;
     return defs;
@@ -3419,6 +3500,8 @@ function drawDepthEmbers(parent,left,right,wet=false){
 // Unabhängiger, fortlaufender Feuerwerkstakt. Nur ein Timer und begrenzte
 // Lebensdauer pro Rakete; kein Wiederholen einer vorgefertigten Sequenz.
 let fireworksLayer=null,fireworksTimer=0,fireworksLevel=null,fireworksSerial=0;
+let storkFlight=null,storkReturned=false,storkIdleLayer=null,storkReturn=null,storkReturnRaf=0;
+let butterflyLayer=null,butterflyKey=null,starCoordLayer=null,starCoordTimers=new Map();starCoordinatesReady=true;
 let easterEggActivated=false,easterEggAt=0;
 let eggBonusRevealed=0,eggBonusAwardedThisRun=false;
 const eggRocketTimers=new Set();
@@ -3482,10 +3565,10 @@ function emitFinalRocket(single=false,delay=0){
     const playBurst=()=>{
         if(burstPlayed||level!==currentLevel||!group.isConnected||(!single&&fireworksLevel!==currentLevel))return;
         burstPlayed=true;
-        if(single&&currentLevel===5&&easterEggActivated){
+        if(single&&eggLevel(currentLevel)&&easterEggActivated){
             eggBonusRevealed=Math.min(EGG_BONUS_TOTAL,eggBonusRevealed+1);
             updateCoinCount();
-            if(running&&!deathLocked)status.textContent=eggBonusClaimed?'Den Bonus hast du bereits erhalten.':'Bonussterne entdeckt! Du erhältst sie, wenn du das Level erfolgreich abschließt.';
+            if(running&&!deathLocked)status.textContent=bonusClaimed(currentLevel)?'Den Bonus hast du bereits erhalten.':'Bonussterne entdeckt! Du erhältst sie, wenn du das Level erfolgreich abschließt.';
         }
         if(audioReady())playSound('firework');
         else if(soundUnlocked&&audioContext?.state==='suspended'&&!document.hidden){audioContext.resume().then(()=>{if(level===currentLevel&&group.isConnected)playSound('firework');}).catch(()=>{});}
@@ -3505,7 +3588,7 @@ function emitFinalRocket(single=false,delay=0){
         const burstAnimation=el('animate',{attributeName:'opacity',values:'0;1;.85;0',keyTimes:'0;.08;.4;1',begin:`${burst}s`,dur:'1.5s'},spark);
         if(j===0)burstAnimation.addEventListener('beginEvent',playBurst,{once:true});
     }
-    if(single&&currentLevel===5)drawEggBonusBurst(group,x,y,burst,!eggBonusClaimed);
+    if(single&&eggLevel(currentLevel))drawEggBonusBurst(group,x,y,burst,!bonusClaimed(currentLevel));
     for(const node of [...fireworksLayer.children])if(+node.dataset.fireworkExpires<svg.getCurrentTime())node.remove();
     if(!single)fireworksTimer=setTimeout(emitFinalRocket,460+rand()*490);
     else setTimeout(()=>group.remove(),(delay+flight+1.7)*1000);
@@ -3942,26 +4025,93 @@ function transitionGraph(state,target){
     paintGraphTransition(state,from);
     state.raf=requestAnimationFrame(tick);
 }
+// Beschriftungen bleiben an ihrem bevorzugten Graphenabschnitt, solange er
+// sichtbar ist. Die Kamera verschiebt nur die Textknoten, nie die Brücken.
 function drawGraphNames(hidden){
-    const placed=[];
+    graphNameStates=[];
+    const placed=[], obstacles=activeBlocks();
     for(const [i,c] of [p,p2].entries()){
         if(!c)continue;
-        const spans=hidden?traversedCurveSegments.filter(s=>s.index===i+1).map(s=>[s.fromX,s.toX]):[[viewXMin,viewXMax]];
-        let best=null;
-        for(const [left,right] of spans){const lo=Math.max(left,viewXMin+.35),hi=Math.min(right,viewXMax-.35);if(hi<lo)continue;
-            for(let k=0;k<=40;k++){const x=lo+(hi-lo)*k/40,y=evaluateFunction(c,x);if(y<viewYMin+.35||y>viewYMax-.45)continue;
-                for(const side of [1,-1]){const n=Math.hypot(1,c.m),lx=x-side*.36*c.m/n,ly=y+side*.36/n;
-                    if(lx<viewXMin+.25||lx>viewXMax-.25||ly<viewYMin+.25||ly>viewYMax-.25)continue;
-                    if(ly<terrainFloor(lx)+.18||activeBlocks().some(b=>Math.abs(lx-b.x)<.75&&Math.abs(ly-b.y)<.75)||pipes.some(q=>Math.abs(lx-q.x)<q.w/2+.24&&ly<q.height+.25&&ly>terrainFloor(lx)))continue;
-                    const other=i===0?p2:p,nearOther=!hidden&&other?Math.abs(ly-evaluateFunction(other,lx))/Math.hypot(1,other.m):2;
-                    const nearStar=Math.min(2,...coins.map(q=>Math.hypot(lx-q.x,ly-q.y))),nearLabel=Math.min(2,...placed.map(q=>Math.hypot(lx-q.x,ly-q.y)));
-                    const score=(ly>=defaultViewYMin+.35?5:0)+Math.min(1,nearOther)*2+Math.min(1,nearStar)*2+Math.min(1,nearLabel)*4- Math.abs(x-(i?10:4))*.15+(side===1?.4:0);
-                    if(!best||score>best.score)best={x:lx,y:ly,score};
+        const spans=(hidden?traversedCurveSegments.filter(s=>s.index===i+1).map(s=>[s.fromX,s.toX]):[[viewXMin,viewXMax]])
+            .filter(([a,b])=>b>a+.001);
+        if(!spans.length)continue;
+        const n=Math.hypot(1,c.m), candidates=[];
+        const make=(x,side)=>({baseX:x,baseY:evaluateFunction(c,x),side,x:x-side*.36*c.m/n,y:evaluateFunction(c,x)+side*.36/n});
+        const free=q=>q.y>=terrainFloor(q.x)+.18&&!obstacles.some(b=>Math.abs(q.x-b.x)<.75&&Math.abs(q.y-b.y)<.75)&&!pipes.some(p=>Math.abs(q.x-p.x)<p.w/2+.24&&q.y<p.height+.25&&q.y>terrainFloor(q.x));
+        const inWorld=q=>q.x>=viewXMin+.25&&q.x<=viewXMax-.25&&q.y>=viewYMin+.25&&q.y<=viewYMax-.25;
+        let best=null, fallback=null;
+        for(const [a,b] of spans){
+            const lo=Math.max(a,viewXMin),hi=Math.min(b,viewXMax);if(hi<lo)continue;
+            const count=Math.max(1,Math.ceil((hi-lo)*14));
+            for(let k=0;k<=count;k++)for(const side of [1,-1]){
+                const q=make(lo+(hi-lo)*k/count,side);
+                if(!inWorld(q)||q.baseY<viewYMin||q.baseY>viewYMax)continue;
+                q.free=free(q);candidates.push(q);
+                const other=i===0?p2:p,nearOther=!hidden&&other?Math.abs(q.y-evaluateFunction(other,q.x))/Math.hypot(1,other.m):2;
+                const nearStar=Math.min(2,...coins.map(s=>Math.hypot(q.x-s.x,q.y-s.y))),nearLabel=Math.min(2,...placed.map(s=>Math.hypot(q.x-s.x,q.y-s.y)));
+                q.score=(q.y>=defaultViewYMin+.35?5:0)+Math.min(1,nearOther)*2+Math.min(1,nearStar)*2+Math.min(1,nearLabel)*4-Math.abs(q.baseX-(i?10:4))*.15+(side===1?.4:0);
+                if(!fallback||q.score>fallback.score)fallback=q;
+                if(q.free&&(!best||q.score>best.score))best=q;
+            }
+        }
+        const preferred=best||fallback||make(clamp(i?10:4,spans[0][0],spans[0][1]),1);
+        placed.push(preferred);
+        const node=el('text',{'text-anchor':'middle','font-size':23,'font-weight':800,'font-style':'italic',fill:i?'#0f766e':'#7c3aed',stroke:'#fff','stroke-width':4,'paint-order':'stroke fill','pointer-events':'none','data-graph-name':i?'g':'f'},graphSceneLayer);
+        node.textContent=i?'g':'f';
+        graphNameStates.push({c,spans,make,free,candidates,preferred,node});
+    }
+    updateGraphNamePositions();
+}
+function updateGraphNamePositions(){
+    if(!graphNameStates.length)return;
+    const top=viewYMax-cameraTop/UNIT,bottom=top-cameraHeight/UNIT;
+    const placed=[];
+    for(const state of graphNameStates){
+        const {c,spans,make,free,candidates,preferred,node}=state;
+        if(!node.isConnected)continue;
+        const valid=q=>q.x>=viewXMin+.25-1e-8&&q.x<=viewXMax-.25+1e-8&&q.y>=bottom+.25-1e-8&&q.y<=top-.3+1e-8&&q.baseY>=bottom-1e-8&&q.baseY<=top+1e-8;
+        // Exakte Schnittintervalle mit dem sichtbaren Rechteck, damit sich die
+        // Schrift beim Kameraschwenk stetig statt in Abtastschritten bewegt.
+        const dynamic=[];
+        for(const [a,b] of spans)for(const side of [1,-1]){
+            const offset=make(0,side),ox=offset.x,oy=offset.y-c.b;
+            let lo=Math.max(a,viewXMin,viewXMin+.25-ox),hi=Math.min(b,viewXMax,viewXMax-.25-ox);
+            const ylo=Math.max(bottom,bottom+.25-oy),yhi=Math.min(top,top-.3-oy);
+            if(ylo>yhi)continue;
+            if(c.m===0){if(c.b<ylo||c.b>yhi)continue;}
+            else {const aa=(ylo-c.b)/c.m,bb=(yhi-c.b)/c.m;lo=Math.max(lo,Math.min(aa,bb));hi=Math.min(hi,Math.max(aa,bb));}
+            if(lo>hi)continue;
+            const closest=(preferred.x-ox+c.m*(preferred.y-c.b-oy))/(1+c.m*c.m);
+            for(const x of [clamp(closest,lo,hi),lo,hi]){const q=make(x,side);q.free=free(q);dynamic.push(q);}
+        }
+        let best=null,bestScore=Infinity;
+        for(const q of [...dynamic,...candidates]){
+            if(!valid(q))continue;
+            const separation=Math.min(2,...placed.map(p=>Math.hypot(q.x-p.x,q.y-p.y)));
+            const score=Math.hypot(q.x-preferred.x,q.y-preferred.y)+(q.free?0:100)+(separation<.55?20*(.55-separation)+4:0)+(q.side===preferred.side?0:.025);
+            if(score<bestScore){best=q;bestScore=score;}
+        }
+        // Liegt nur ein sehr kurzes Stück in einer Ecke, den Text möglichst
+        // nah an dieses Stück und gerade noch vollständig ins Bild setzen.
+        if(!best){
+            for(const [a,b] of spans){
+                let lo=Math.max(a,viewXMin),hi=Math.min(b,viewXMax);
+                if(c.m===0){if(c.b<bottom||c.b>top)continue;}
+                else {const aa=(bottom-c.b)/c.m,bb=(top-c.b)/c.m;lo=Math.max(lo,Math.min(aa,bb));hi=Math.min(hi,Math.max(aa,bb));}
+                if(hi-lo<1e-8)continue;
+                const x=clamp(preferred.baseX,lo,hi);
+                for(const side of [preferred.side,-preferred.side]){
+                    const q=make(x,side);q.x=clamp(q.x,viewXMin+.25,viewXMax-.25);q.y=clamp(q.y,bottom+.25,top-.3);
+                    const score=Math.hypot(q.x-preferred.x,q.y-preferred.y)+(free(q)?0:100);
+                    if(score<bestScore){best=q;bestScore=score;}
                 }
             }
         }
-        // Auch bei einer vollständig verdeckten Geraden darf kein unsichtbarer Teil beschriftet werden.
-        if(best){placed.push(best);addText({x:sx(best.x),y:sy(best.y)+6,'text-anchor':'middle','font-size':23,'font-weight':800,'font-style':'italic',fill:i?'#0f766e':'#7c3aed',stroke:'#fff','stroke-width':4,'paint-order':'stroke fill','pointer-events':'none','data-graph-name':i?'g':'f'},i?'g':'f',graphSceneLayer);}
+        // Bei einem vollständig außerhalb der Ansicht liegenden Graphen keine
+        // irreführende, frei schwebende Beschriftung anzeigen.
+        if(!best){node.setAttribute('visibility','hidden');continue;}
+        placed.push(best);node.removeAttribute('visibility');
+        node.setAttribute('x',sx(best.x));node.setAttribute('y',sy(best.y)+6);
     }
 }
 function drawGraphLayer(){
@@ -3976,6 +4126,7 @@ function drawGraphLayer(){
     const previous=graphTransition;
     disposeGraphTransition();
     graphSceneLayer.replaceChildren();
+    graphNameStates=[];
     renderParent=graphSceneLayer;
     if(preview){
         const root=el('g',{'data-graph-preview':'1'},graphSceneLayer);
@@ -4010,7 +4161,7 @@ function drawGraphLayer(){
 const worldSpriteCache=new WeakMap();
 function drawCachedWorldSprite(obj,scale,kind){
     if(kind==='star'&&obj.hit)return;
-    if(kind==='block'&&level===5&&obj.id==='L5-block-2'){drawBlock(obj,scale);return;}
+    if(kind==='block'&&eggLevel()&&obj.id===eggBlockId()){drawBlock(obj,scale);return;}
     const selected=selectedSandboxObject?.type===kind&&String(selectedSandboxObject.id)===String(obj.id);
     const key=[kind,obj.x,obj.y,obj.id,obj.sandbox===true,!!selected,!!obj.dragInvalid,kind==='block'?obj.shadeOrder?.join(','):''].join('|');
     let cached=worldSpriteCache.get(obj);
@@ -4021,7 +4172,109 @@ function drawCachedWorldSprite(obj,scale,kind){
     }else renderParent.appendChild(cached.node);
     if(cached.scale!==scale){cached.node.setAttribute('transform',scaleAround(scale,sx(obj.x),sy(obj.y)));cached.scale=scale;}
 }
+// Kleine, rein dekorative Schmetterlingsgruppen auf trockenen Grünflächen.
+const BUTTERFLY_LEVELS=new Set([1,2,3,4,6,7,8,9,10]);
+function ensureButterflies(){
+ if(!BUTTERFLY_LEVELS.has(level)){butterflyLayer?.remove();butterflyLayer=null;butterflyKey=null;return;}
+ if(butterflyLayer?.isConnected&&butterflyKey===level)return;
+ butterflyLayer?.remove();butterflyKey=level;butterflyLayer=el('g',{'data-scene-layer':'butterflies','pointer-events':'none','aria-hidden':'true'},svg);svg.insertBefore(butterflyLayer,graphSceneLayer);
+ const geo=birdGeometry(),sites=[];
+ for(let x=-1.1;x<13.2;x+=.5){const y=terrainFloor(x);if(y<0||y>5.1||Math.abs(terrainFloor(x-.45)-y)>.6||Math.abs(terrainFloor(x+.45)-y)>.6||basinAt(x,y+.06))continue;
+ const cy=y+.82;let good=birdVolumeClear(x-.72,x+.72,cy-.40,cy+.43,geo);for(let dx=-.7;dx<=.7;dx+=.2)if(basinAt(x+dx,cy-.36))good=false;if(good)sites.push({x,y:cy});}
+ if(!sites.length)return;
+ const site=sites[Math.floor(Math.random()*sites.length)],colors=['#f6bb44','#f6a1a7','#a7b6f3'];
+ for(let i=0;i<4;i++){const x=sx(site.x),y=sy(site.y),rx=UNIT*(.42+.14*Math.random()),ry=UNIT*(.15+.09*Math.random()),phase=Math.random()*Math.PI*2;
+ const g=el('g',{'data-butterfly':i},butterflyLayer),body=el('g',{transform:'scale(.78)'},g),wing=el('g',{},body),color=colors[i%colors.length];
+ el('path',{d:'M0 0 C-3 -8 -9 -7 -7 -1 C-9 4 -3 5 0 1 C3 5 9 4 7 -1 C9 -7 3 -8 0 0Z',fill:color,stroke:'#866b59','stroke-width':.75},wing);el('path',{d:'M0 -3 V4',stroke:'#594b42','stroke-width':1.2,'stroke-linecap':'round'},body);
+ el('animateTransform',{attributeName:'transform',type:'scale',values:'1 1;.28 1;1 1',dur:`${.23+Math.random()*.15}s`,repeatCount:'indefinite'},wing);
+ const points=Array.from({length:12},(_,j)=>{const a=phase+j*Math.PI/6;return [x+rx*Math.cos(a),y+ry*Math.sin(2*a)+3*Math.sin(a)];});
+ const d='M'+points[0].join(' ')+' '+points.map((a,j)=>{const prev=points[(j+11)%12],b=points[(j+1)%12],next=points[(j+2)%12];const c=a.map((v,k)=>v+(b[k]-prev[k])/6),e=b.map((v,k)=>v-(next[k]-a[k])/6);return 'C'+c.join(' ')+' '+e.join(' ')+' '+b.join(' ');}).join(' ')+'Z';
+ el('animateMotion',{path:d,dur:`${5.5+Math.random()*4}s`,begin:`-${Math.random()*5}s`,repeatCount:'indefinite',calcMode:'paced'},g);
+ }
+}
+function starAtPointer(event){const q=graphPointFromEvent(event),matrix=svg.getScreenCTM();const radius=event.pointerType==='touch'&&matrix?Math.max(.25,Math.min(.48,22/(UNIT*Math.hypot(matrix.a,matrix.b)))):.29;return coins.filter(c=>!c.hit&&Math.hypot(c.x-q.x,c.y-q.y)<=radius).sort((a,b)=>Math.hypot(a.x-q.x,a.y-q.y)-Math.hypot(b.x-q.x,b.y-q.y))[0]||null;}
+function clearStarCoordinates(){for(const item of starCoordTimers.values())clearTimeout(item.timer);starCoordTimers.clear();starCoordLayer?.remove();starCoordLayer=null;}
+function refreshStarCoordinates(){if(!starCoordTimers.size)return;if(!starCoordLayer?.isConnected)starCoordLayer=el('g',{'data-star-coordinates':'1','pointer-events':'none'},svg);for(const [star,item] of starCoordTimers){if(star.hit||!coins.includes(star)){clearTimeout(item.timer);item.node?.remove();starCoordTimers.delete(star);}else{if(!item.node.isConnected)starCoordLayer.append(item.node);item.node.setAttribute('transform',`translate(${sx(star.x)} ${sy(star.y)})`);positionStarCoordinate(star,item);}}}
+function starCoordinateText(v){if(level===0){const rounded=Math.round(v*100)/100;return (rounded===0?0:rounded).toLocaleString('de-DE',{useGrouping:false,maximumFractionDigits:2});}if(Math.abs(v-Math.round(v*100)/100)<1e-8)return formatGermanNumber(Math.round(v*100)/100);for(let d=2;d<=12;d++){const n=Math.round(v*d);if(Math.abs(n/d-v)<1e-8)return rtext(rat(BigInt(n),BigInt(d)));}return formatGermanNumber(v);}
+function positionStarCoordinate(star,item){if(item.inner)item.inner.setAttribute('transform',`translate(${clamp(sx(star.x),item.width/2+3,W-item.width/2-3)-sx(star.x)} ${sy(star.y)-cameraTop<50?52:-24})`);}
+function holdStarCoordinates(star,item,wait=1960){
+    clearTimeout(item.timer);
+    item.timer=setTimeout(()=>{
+        if(starCoordTimers.get(star)!==item)return;
+        item.phase='out';item.animation?.cancel();
+        item.animation=item.inner.animate([{opacity:1,translate:'0 0'},{opacity:0,translate:'0 -5px'}],{duration:504,fill:'both',easing:'ease-in'});
+        item.timer=setTimeout(()=>{if(starCoordTimers.get(star)===item){item.node.remove();starCoordTimers.delete(star);}},504);
+    },wait);
+}
+function showStarCoordinates(star){
+    if(!star||star.hit||!coins.includes(star))return;
+    const old=starCoordTimers.get(star);
+    if(old){
+        if(old.phase==='out'){
+            const style=getComputedStyle(old.inner),opacity=Number(style.opacity),translate=style.translate==='none'?'0 0':style.translate;
+            old.animation.cancel();old.phase='in';
+            old.animation=old.inner.animate([{opacity,translate},{opacity:1,translate:'0 0'}],{duration:Math.max(90,336*(1-opacity)),fill:'both',easing:'ease-out'});
+        }
+        const remaining=old.phase==='in'?Math.max(0,Number(old.animation.effect.getTiming().duration)-(old.animation.currentTime||0)):0;
+        holdStarCoordinates(star,old,1960+remaining);return;
+    }
+    if(!starCoordLayer?.isConnected)starCoordLayer=el('g',{'data-star-coordinates':'1','pointer-events':'none'},svg);
+    const g=el('g',{transform:`translate(${sx(star.x)} ${sy(star.y)})`},starCoordLayer),text=`(${starCoordinateText(star.x)} | ${starCoordinateText(star.y)})`;
+    const inner=el('g',{},g),rect=el('rect',{y:-22,height:26,rx:7,fill:'#fff8e4',stroke:'#ba8b29','stroke-width':1.4},inner),label=el('text',{x:0,y:-4,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#664b16'},inner);
+    label.textContent=text;const width=Math.ceil((label.getComputedTextLength()||text.length*8.6)+12);rect.setAttribute('x',-width/2);rect.setAttribute('width',width);
+    const item={node:g,inner,width,phase:'in',animation:inner.animate([{opacity:0,translate:'0 7px'},{opacity:1,translate:'0 0'}],{duration:336,fill:'both',easing:'ease-out'}),timer:0};
+    starCoordTimers.set(star,item);positionStarCoordinate(star,item);holdStarCoordinates(star,item,2296);
+}
+// Storch: ein einmaliger Rückflug pro Versuch. Die Figur wird während des
+// Transports nicht von der normalen Kollisions- oder Sammellogik bewegt.
+function clearStorkTransport(){storkFlight=null;storkReturned=false;cancelStorkReturn();storkIdleLayer?.remove();storkIdleLayer=null;}
+function cancelStorkReturn(){if(storkReturnRaf)cancelAnimationFrame(storkReturnRaf);storkReturnRaf=0;storkReturn=null;}
+function beginStorkReturn(state=null){cancelStorkReturn();storkReturn=state||{elapsed:0,last:0,duration:5400};storkReturn.last=0;storkReturnRaf=requestAnimationFrame(tickStorkReturn);}
+function tickStorkReturn(now){storkReturnRaf=0;if(!storkReturn||level!==10||!storkReturned)return;const f=storkReturn,dt=f.last?Math.min(50,now-f.last):0;f.last=now;if(!paused&&!document.hidden)f.elapsed+=dt;if(f.elapsed>=f.duration){cancelStorkReturn();storkIdleLayer?.remove();storkIdleLayer=null;return;}drawReturningStork();storkReturnRaf=requestAnimationFrame(tickStorkReturn);}
+function drawReturningStork(){if(!storkReturn)return;const t=birdEase(clamp(storkReturn.elapsed/storkReturn.duration,0,1)),x=(viewXMax+1.6)*t,y=terrainFloor(0)+.78+(6.7-terrainFloor(0)-.78)*Math.sin(Math.PI*t*.5);if(!storkIdleLayer?.isConnected){storkIdleLayer=el('g',{'data-stork-idle':'1','pointer-events':'none'},svg);svg.insertBefore(storkIdleLayer,dynamicSceneLayer);}storkIdleLayer.replaceChildren();storkArt(storkIdleLayer,x,y,true,1,false);}
+function discardFailedStorkProgress(){if(level===10&&storkReturned&&deathLocked){storkReturned=false;cancelStorkReturn();storkIdleLayer?.remove();storkIdleLayer=null;coins.forEach(c=>c.hit=false);easterEggActivated=false;eggBonusRevealed=0;clearEggRockets();updateCoinCount();}}
+function maybeStartStorkTransport(y){if(level!==10||storkReturned||storkFlight||playerFallAltitude!==null)return false;const b=activeBlocks().find(q=>q.id==='L10-block-3');if(!b||Math.abs(y-(b.y+.5))>.035||playerX<b.x-.12||playerX>b.x+.5)return false;storkFlight={x:playerX,y,elapsed:0,duration:4100};running=false;playerCurveIndex=null;playerSupportedBlockId=null;playerArrivalAltitude=y;status.textContent='Der Storch bringt dich zurück. Deine Sterne bleiben erhalten!';playSound('flag');updateMainControlState();return true;}
+function advanceStorkTransport(dt){const f=storkFlight;if(!f)return;f.elapsed+=dt;const t=clamp(f.elapsed/f.duration,0,1),e=birdEase(t),previous=playerArrivalAltitude??f.y;playerX=f.x*(1-e);playerArrivalAltitude=f.y+(terrainFloor(0)-f.y)*e+1.35*Math.sin(Math.PI*e);updateCameraFollow(playerArrivalAltitude,previous);if(t>=1){storkReturned=true;const revealed=easterEggActivated?EGG_BONUS_TOTAL:eggBonusRevealed;eggBonusRevealed=revealed;resetRunState(true);beginStorkReturn();applyFunctionInputs();status.textContent='Zurück am Start! Passe deine Geraden an und sammle die übrigen Sterne.';updateCoinCount();persistActiveContext();}}
+function storkArt(parent,x,y,flying=false,direction=-1,carrying=true){
+    const g=el('g',{transform:`translate(${sx(x)} ${sy(y)})`,'data-stork':flying?'flying':'resting','pointer-events':'none'},parent),face=el('g',{transform:`scale(${direction*.82} .82)`},g);
+    const outline='#7c858c',ivory='#fffdf8',shade='#e6e9e9',dark='#343e49',leg='#b95639',beak='#e4774a';
+    const path=(d,fill,stroke=outline,w=1.15,p=face)=>el('path',{d,fill,stroke,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'},p);
+    const beat=Math.sin(performance.now()/90),legs=el('g',{},face);
+    if(flying){path(carrying?'M-6 -24 L-12 -7 L-5 5 L2 5 M5 -23 L1 -7 L8 5 L15 5':'M-6 -24 L-23 -17 L-31 -19 M5 -23 L-14 -14 L-23 -16','none',leg,2.4,legs);}
+    else{path('M-6 -24 L-8 -12 L-7 -2 Q-6 0 2 0 M5 -24 L7 -12 L7 -2 Q8 0 16 0','none',leg,2.5,legs);path('M-7 -1 L-11 0 M7 -1 L3 0','none',leg,1.3,legs);}
+    if(flying){path(`M-3 -33 Q-15 ${-48-14*beat} -35 ${-42-29*beat} Q-25 -27 4 -24Z`,shade,outline);}
+    path('M-17 -32 Q-26 -34 -29 -27 L-19 -22 L-11 -24Z',dark);
+    path('M-20 -31 C-14 -42 8 -44 19 -32 C24 -23 10 -16 -3 -17 C-16 -17 -23 -23 -20 -31Z',ivory);
+    path('M-17 -24 Q-4 -18 13 -25 Q3 -16 -7 -19Z',shade,'none');
+    const head=el('g',{},face),neck=flying?'M9 -31 C19 -39 28 -43 34 -43':'M10 -31 C20 -37 12 -51 22 -60';
+    path(neck,'none',outline,12.4,head);path(neck,'none',ivory,10.2,head);
+    const hx=flying?35:23,hy=flying?-43:-60;
+    el('ellipse',{cx:hx,cy:hy,rx:8.2,ry:7.1,fill:ivory,stroke:outline,'stroke-width':1.05},head);
+    path(`M${hx+5} ${hy-3} L${hx+27} ${hy+1} L${hx+5} ${hy+3}Z`,beak,'#a94b32',.9,head);
+    path(`M${hx+7} ${hy} L${hx+25} ${hy+1}`,'none','#b65437',.65,head);
+    el('circle',{cx:hx+2.8,cy:hy-1.6,r:2.1,fill:'#222e39'},head);el('circle',{cx:hx+3.4,cy:hy-2.2,r:.65,fill:'#fff'},head);
+    if(flying){
+        const wing=el('g',{},face),tip=-42-29*beat;
+        path(`M3 -34 Q-16 ${-50-14*beat} -47 ${tip} Q-39 ${tip+13} -30 ${tip+17} Q-31 ${tip+21} -19 ${tip+21} Q-19 -22 5 -25Z`,ivory,outline,1.3,wing);
+        path(`M-47 ${tip} Q-39 ${tip+13} -30 ${tip+17} Q-31 ${tip+21} -19 ${tip+21} L-12 ${tip+13} Q-29 ${tip+7} -36 ${tip-2}Z`,dark,'none',1,wing);
+    }else{
+        path('M-18 -30 Q-8 -40 8 -31 Q5 -20 -14 -22 L-21 -26Z',shade,outline,.8);
+        path('M-19 -29 Q-9 -28 0 -24 Q-8 -19 -18 -23 L-23 -25Z',dark,'none');
+        el('animateTransform',{attributeName:'transform',type:'rotate',values:'0 10 -31;0 10 -31;87 10 -31;93 10 -31;0 10 -31;0 10 -31',keyTimes:'0;.58;.65;.73;.81;1',dur:'9s',repeatCount:'indefinite'},head);
+    }
+    return g;
+}
+function drawStork(){
+    if(level!==10){storkIdleLayer?.remove();storkIdleLayer=null;return;}
+    if(storkReturn){if(!storkIdleLayer?.isConnected)drawReturningStork();return;}
+    if(storkFlight){storkIdleLayer?.remove();storkIdleLayer=null;storkArt(dynamicSceneLayer,playerX,(playerArrivalAltitude??5)+.78,true);return;}
+    const b=activeBlocks().find(q=>q.id==='L10-block-3');
+    if(storkReturned||!b){storkIdleLayer?.remove();storkIdleLayer=null;return;}
+    if(!storkIdleLayer?.isConnected){storkIdleLayer=el('g',{'data-stork-idle':'1','pointer-events':'none'},svg);svg.insertBefore(storkIdleLayer,dynamicSceneLayer);storkArt(storkIdleLayer,b.x,b.y+.5);}
+    const scale=popScale(pipes.length+activeBlocks().length+1+coins.length);storkIdleLayer.setAttribute('transform',scaleAround(scale,sx(b.x),sy(b.y+.5)));
+}
 function scene() {
+    recordHintFailure();discardFailedStorkProgress();
     const sceneKey=sceneBackgroundKey();
     if (!dynamicSceneLayer || staticSceneLevel !== sceneKey)
         buildStaticScene(sceneKey);
@@ -4034,6 +4287,7 @@ function scene() {
         defs.querySelectorAll('[id^="plant-mouth-mask-"], [id^="selected-"], [id^="obstacle-ground-"]').forEach(node => node.remove());
     renderParent = dynamicSceneLayer;
     if(BIRD_LEVELS.has(level)&&!birdFlock)initializeBirdFlock();
+    ensureButterflies();
     drawGraphLayer();
     renderParent=dynamicSceneLayer;
     pipes.forEach((pipe, index) => drawPipe(pipe, objectPopScale('pipe', pipe, index)));
@@ -4043,7 +4297,9 @@ function scene() {
     drawGoal(popScale(pipes.length + visibleBlocks.length));
     coins.forEach((c, index) => {if(!c.hit)drawCachedWorldSprite(c, objectPopScale('star', c, pipes.length + visibleBlocks.length + 1 + index),'star');});
     drawDespawnAnimations();
+    drawStork();
     player();
+    refreshStarCoordinates();
     if (pathVisible && !isHiddenPreviewMode()) { if (p) drawParameterMarker(p, '#dc2626'); if (p2) drawParameterMarker(p2, '#dc2626'); }
     // Die Auswahlkontur wird als oberste SVG-Ebene gezeichnet, auch wenn die Spielfigur davorsteht.
     drawSelectionOverlay();
@@ -4053,26 +4309,45 @@ function scene() {
 // Lernhilfen nur im einfachsten Modus: Achsenabschnitt und Steigungsdreieck.
 function drawParameterMarker(params, color) {
     if(functionMode !== 'parameters') return;
-    const guideColor = '#dc2626';
-    const {m,b}=params;
+    const guideColor = '#dc2626', {m,b}=params;
+    const label={fill:guideColor,'font-size':16,'font-weight':'bold','paint-order':'stroke',stroke:'white','stroke-width':4,'pointer-events':'none'};
     if(b>=viewYMin && b<=viewYMax) {
         el('circle',{cx:sx(0),cy:sy(b),r:7,fill:'#fff',stroke:guideColor,'stroke-width':3,'pointer-events':'none'});
         el('circle',{cx:sx(0),cy:sy(b),r:3.5,fill:guideColor,'pointer-events':'none'});
-        addText({x:sx(0)+11,y:Math.max(20,sy(b)-12),fill:guideColor,'font-size':16,'font-weight':'bold','paint-order':'stroke',stroke:'white','stroke-width':4,'pointer-events':'none'},`b = ${params.bText}`);
+        const txt=`b = ${params.bText??formatGermanNumber(b)}`;
+        addText({...label,x:sx(0)-11,y:clamp(sy(b)-12,19,H-8),'text-anchor':'end','font-size':Math.min(16,190/txt.length),'data-intercept-label':'1'},txt);
     }
-    if(m===0) return;
-    const denominator=Number((params.mText||'').split('/')[1])||1;
-    const dx=denominator<=4?denominator:1;
-    for(let x=1;x<=10-dx;x+=.5){
-        const y=evaluateFunction(params,x), y2=evaluateFunction(params,x+dx);
-        if(Math.min(y,y2)<viewYMin+.2||Math.max(y,y2)>viewYMax-.2) continue;
-        el('path',{d:`M${sx(x)} ${sy(y)} H${sx(x+dx)} V${sy(y2)} Z`,fill:'#fecaca',opacity:.35,stroke:guideColor,'stroke-width':4,'pointer-events':'none'});
-        el('path',{d:`M${sx(x)} ${sy(y)} H${sx(x+dx)} V${sy(y2)}`,fill:'none',stroke:guideColor,'stroke-width':4,'pointer-events':'none'});
-        const label={fill:guideColor,'font-size':14,'font-weight':'bold','paint-order':'stroke',stroke:'white','stroke-width':4,'pointer-events':'none'};
-        addText({...label,x:sx(x+dx/2),y:sy(y)+18,'text-anchor':'middle'},`${dx}`);
-        addText({...label,x:sx(x+dx)+8,y:sy((y+y2)/2)},`${formatGermanNumber(m*dx)}`);
-        break;
-    }
+    // Der erste Eckpunkt liegt stets auf der y-Achse. Bei sehr steilen
+    // Geraden wird nur die Breite verkleinert, nicht der Start verschoben.
+    if(m===0||b<viewYMin||b>viewYMax)return;
+    let slope;
+    try{slope=readConstant(params.mText??String(m),'Steigung');}catch(e){slope=rdecimal(String(m));}
+    const room=m>0?viewYMax-b:m<0?b-viewYMin:Infinity;
+    if(room<=1e-9&&m!==0)return;
+    const maxDx=m===0?6:Math.min(6,room/Math.abs(m));
+    let dx=Number(slope.d)<=6?Number(slope.d):1;
+    if(dx>maxDx+1e-8){dx=[1,.5,.25,.1,.05,.01,.005,.001,.0001,.00001,.000001].find(d=>d<=maxDx+1e-9)??maxDx*.8;}
+    if(dx<=0)return;
+    const rise=rmul(slope,rdecimal(String(dx))),riseText=rtext(rise),widthText=formatGermanNumber(dx),resultText=params.mText??rtext(slope);
+    const x0=sx(0),x1=sx(dx),y0=sy(b),y1=sy(b+m*dx);
+    const g=el('g',{'data-slope-triangle':'1','data-start-x':'0','pointer-events':'none'});
+    if(m!==0)el('path',{d:`M${x0} ${y0} H${x1} V${y1} Z`,fill:'#fecaca',opacity:.35,stroke:guideColor,'stroke-width':4},g);
+    el('path',{d:`M${x0} ${y0} H${x1} V${y1}`,fill:'none',stroke:guideColor,'stroke-width':4},g);
+    const small={...label,'font-size':14};
+    addText({...small,x:(x0+x1)/2,y:clamp(y0+(m<0?-11:18),16,H-8),'text-anchor':'middle'},widthText,g);
+    const middle=clamp((y0+y1)/2,32,H-32);
+    addText({...small,x:x1+8,y:middle+5},riseText,g);
+    // Setzt die Rechnung rechts neben die Höhe, mit einem echten Bruchstrich.
+    const calc=el('g',{'data-slope-calculation':'1','aria-label':`m = ${riseText} geteilt durch ${widthText} = ${resultText}`},g);
+    let cx=x1+Math.max(28,riseText.length*8+20),cy=middle;
+    const fractionW=Math.max(26,Math.max(riseText.length,widthText.length)*9+8),calcW=40+fractionW+25+resultText.length*10;
+    const scale=Math.min(1,(W-cx-8)/calcW);
+    if(scale<1)calc.setAttribute('transform',`translate(${cx} ${cy}) scale(${Math.max(.45,scale)}) translate(${-cx} ${-cy})`);
+    addText({...label,x:cx,y:cy+5},'m =',calc);cx+=37;
+    addText({...label,x:cx+fractionW/2,y:cy-9,'text-anchor':'middle'},riseText,calc);
+    el('line',{x1:cx,y1:cy,x2:cx+fractionW,y2:cy,stroke:guideColor,'stroke-width':2,'stroke-linecap':'round'},calc);
+    addText({...label,x:cx+fractionW/2,y:cy+19,'text-anchor':'middle'},widthText,calc);
+    addText({...label,x:cx+fractionW+10,y:cy+5},`= ${resultText}`,calc);
 }
 function obstacleFootHeight(pipe){return terrainRangeMinimum(pipe.x-pipe.w/2,pipe.x+pipe.w/2);}
 function obstacleGroundProfile(pipe){
@@ -4334,7 +4609,7 @@ function drawBlock(block, scale = 1) {
             el('path', { d: `M${tx + 2} ${ty + 2} H${tx + tile - 2} M${tx + 2} ${ty + 2} V${ty + tile - 2}`, fill: 'none', stroke: invalid ? '#fee2e2' : '#ffdfa0', 'stroke-width': 1, opacity: .85 }, g);
         }
     }
-    if(level===5&&block.id==='L5-block-2'){
+    if(eggLevel()&&block.id===eggBlockId()){
         const marker=el('g',{'data-easter-egg-marker':block.id,'pointer-events':'none'},g);
         const lx=cx,ly=top-3,progress=easterEggActivated?birdEase((performance.now()-easterEggAt)/260):0,angle=-32+92*progress;
         el('rect',{x:lx-9,y:top-5,width:18,height:5,rx:1.5,fill:'#74664e',stroke:'#493d2d','stroke-width':1},marker);
@@ -4987,6 +5262,8 @@ function readFunctionInputs(mId,bId,label){
 function read(){return isFreeInputMode()?readFreeFunction('fExpression','Funktion 1'):readFunctionInputs('m','b','Funktion 1');}
 function readSecond(){return isFreeInputMode()?readFreeFunction('gExpression','Funktion 2'):readFunctionInputs('m2','b2','Funktion 2');}
 function readFunctionPair(){const first=read(),second=readSecond();return {first,second,empty:!first&&!second};}
+// Fehler einer Eingabe dürfen die gültige andere Gerade nicht ausblenden.
+function readPreviewPair(){const errors=[];const get=(reader,name)=>{try{return reader();}catch(e){errors.push(`${name}: ${e.message.replace(/^Funktion [12]:\s*/, '')}`);return null;}};const first=get(read,'f'),second=get(readSecond,'g');return {first,second,empty:!first&&!second,errors};}
 function parameterFunctionToExpression(params){
     if(!params)return '';
     const m=params.mText,b=params.bText;
@@ -5140,9 +5417,9 @@ quizCheck.onclick=()=>{
 function completeRegularLevel(){
     const wasComplete=solvedLevels.size===MAX_LEVEL;
     if(!solvedLevels.has(level))earnedStars+=levelStarTotal(level);
-    const awardBonus=level===5&&easterEggActivated&&!eggBonusClaimed;
+    const awardBonus=eggLevel()&&easterEggActivated&&!bonusClaimed();
     if(awardBonus){
-        eggBonusClaimed=true;eggBonusAwardedThisRun=true;
+        if(level===5)eggBonusClaimed=true;else eggBonus10Claimed=true;eggBonusAwardedThisRun=true;
         eggBonusRevealed=EGG_BONUS_TOTAL;earnedStars+=EGG_BONUS_TOTAL;
         updateCoinCount();
     }
@@ -5151,7 +5428,6 @@ function completeRegularLevel(){
     if(level<MAX_LEVEL)unlockedLevel=Math.max(unlockedLevel,level+1);else sandboxUnlocked=true;
     updateLevelLocks();persistSavedContexts();
     status.innerHTML=level===MAX_LEVEL?`<span class="ok">Level ${MAX_LEVEL} geschafft! Die Sandbox ist jetzt verfügbar. 🎉</span>`:`<span class="ok">Level ${level} geschafft! Level ${level+1} ist jetzt verfügbar. 🎉</span>`;
-    if(awardBonus)status.innerHTML+=' <span class="coinsDone">+3 Bonussterne gutgeschrieben! ★</span>';
 }
 function beginWinCelebration(){
     celebrationMode='jump';celebrationElapsed=0;celebrationAltitude=0;playerX=goalX;playerMood='normal';playerArrivalAltitude=0;playerFallAltitude=null;playerFallVelocity=0;playerSupportedBlockId=null;
@@ -5187,7 +5463,7 @@ function finishFlagAnimation() {
 // ── Spielschleife und Versuchszustand ──
 function animate(t) {
     if(paused){raf=0;return;}
-    if (!running && !flagLowering && !celebrationMode && !appearanceAnimating && !blockDebris.length && !despawnAnimations.length && !objectAppearances.length) {
+    if (!storkFlight && !running && !flagLowering && !celebrationMode && !appearanceAnimating && !blockDebris.length && !despawnAnimations.length && !objectAppearances.length) {
         raf = 0;
         return;
     }
@@ -5219,6 +5495,7 @@ function animate(t) {
         celebrationAltitude = 0;
         playerArrivalAltitude = 0;
     }
+    if(storkFlight)advanceStorkTransport(dt);
     if (running) {
         const previousX = playerX;
         const previousBaseY = trajectoryY(previousX);
@@ -5226,20 +5503,18 @@ function animate(t) {
         const wasFalling=playerFallAltitude!==null;
         const wasWet=!!basinAt(previousX,previousBaseY+1e-6);
         playerX = Math.min(goalX, playerX + dt * playerWalkingSpeed(previousX,previousBaseY));
-        const oldCol=Math.floor(previousX), newCol=Math.floor(playerX);
-        if(newCol>oldCol){
-            const edge=newCol, left=terrainColumn(edge-1)[1], right=terrainColumn(edge)[0];
-            const edgeY=playerCurveIndex!==null?curveValue(playerCurveIndex,edge):previousBaseY;
-            if(right>left+1e-7 && edgeY<right-.025){
-                playerX=edge-1e-7;
-                if(terrainAt(playerX)==='pit'){
-                    if(playerFallAltitude===null)beginPlayerFall(previousBaseY);
-                }else{
-                    running=false;playerMood='hurt';deathLocked=true;deathCause='collision';playSound('death');
-                    status.innerHTML='<strong style="color:#b91c1c">Die Spielfigur ist gegen eine Erdwand gestoßen. Nutze eine passende Gerade oder Erdrampe.</strong>';
-                    scene();raf=0;return;
-                }
-            }
+        const wall=risingTerrainWallContact(previousX,playerX,previousBaseY,previousCurveIndex,dt);
+        if(wall){
+            // Auch in einer Schlucht ist die senkrechte Erdwand ein echtes
+            // Hindernis. Kein wiederholtes Zurücksetzen auf dieselbe X-Position.
+            playerX=wall.edge-1e-7;
+            playerCurveIndex=null;playerSupportedBlockId=null;playerSlideBlockId=null;
+            playerFreeY=wall.y;playerFallAltitude=null;playerFallVelocity=0;
+            running=false;playerMood='hurt';deathLocked=true;deathCause='collision';playSound('death');
+            status.innerHTML='<strong style="color:#b91c1c">Die Spielfigur ist gegen eine Erdwand gestoßen. Nutze eine passende Gerade oder Erdrampe.</strong>';
+            scene();
+            raf=(appearanceAnimating||blockDebris.length||despawnAnimations.length||objectAppearances.length)?requestAnimationFrame(animate):0;
+            return;
         }
         updateCurveRideState(previousX, playerX);
         const pathY = trajectoryY(playerX);
@@ -5263,9 +5538,9 @@ function animate(t) {
             Math.floor(previousX*8/Math.PI)<Math.floor(playerX*8/Math.PI)){
             const step=surfaceStepSound(playerX,rawY);if(step)playSound(step);
         }
-        if(level===5&&!easterEggActivated){
-            const eggBlock=activeBlocks().find(b=>b.id==='L5-block-2');
-            if(eggBlock&&playerFallAltitude===null&&playerX>=eggBlock.x-.5&&playerX<=eggBlock.x+.5&&Math.abs(rawY-(eggBlock.y+.5))<1e-6&&supportedBlockAt(playerX)?.id===eggBlock.id){
+        if(eggLevel()&&!easterEggActivated){
+            const eggBlock=activeBlocks().find(b=>b.id===eggBlockId());
+            if(eggBlock&&playerFallAltitude===null&&playerX>=eggBlock.x-(level===10?.15:.5)&&playerX<=eggBlock.x+.5&&Math.abs(rawY-(eggBlock.y+.5))<1e-6&&(supportedBlockAt(playerX)?.id===eggBlock.id||level===10)){
                 easterEggActivated=true;easterEggAt=performance.now();
                 emitFinalRocket(true);emitFinalRocket(true,.38);emitFinalRocket(true,.76);playSound('click');
             }
@@ -5318,6 +5593,7 @@ function animate(t) {
             return;
         }
         updateCoins(previousX, previousBaseY);
+        if(maybeStartStorkTransport(rawY)){scene();raf=requestAnimationFrame(animate);return;}
         if (playerX >= goalX) {
             playerX = goalX;
             running = false;
@@ -5355,31 +5631,25 @@ function animate(t) {
     }
     if (appearanceAnimating&&!initialBuildWaiting) {
         tickLevelAppearanceSound(t);
-        const lastAppearanceIndex = pipes.length + activeBlocks().length + coins.length;
+        const lastAppearanceIndex = pipes.length + activeBlocks().length + coins.length+(level===10&&!storkReturned?1:0);
         if (t - appearanceStartedAt >= APPEAR_DURATION + lastAppearanceIndex * APPEAR_STAGGER)
             appearanceAnimating = false;
     }
     scene();
-    if (running || flagLowering || celebrationMode || appearanceAnimating || blockDebris.length || despawnAnimations.length || objectAppearances.length)
+    if (storkFlight || running || flagLowering || celebrationMode || appearanceAnimating || blockDebris.length || despawnAnimations.length || objectAppearances.length)
         raf = requestAnimationFrame(animate);
     else
         raf = 0;
 }
 function applyFunctionInputs(){
-    try {
-        const pair = readFunctionPair();
-        p = pair.first;
-        p2 = pair.second;
-        pathVisible = true;
-        return true;
-    }
-    catch (e) {
-        status.textContent = e.message;
-        return false;
-    }
+    const pair=readPreviewPair();p=pair.first;p2=pair.second;pathVisible=!pair.empty;
+    if(pair.errors.length){scene();status.textContent=pair.errors.join('\n');return !pair.empty;}
+    return true;
 }
+function appendFunctionWarnings(){const errors=readPreviewPair().errors;if(errors.length)status.textContent+='\n'+errors.join('\n');}
+
 function simulateRun(){
-    if(paused||running)return;
+    if(storkFlight||paused||running)return;
     if (deathLocked) {
         status.textContent = 'Dieser Lauf ist vorbei. Drücke zuerst „Reset“, um einen neuen Lauf zu starten.';
         return;
@@ -5396,9 +5666,10 @@ function simulateRun(){
     setBridgesPrepared(true);
     scene();
     status.textContent=isHiddenPreviewMode()?'Simulation vorbereitet. Starte die Spielfigur; der Laufweg wird erst beim Laufen sichtbar.':'Brücken simuliert. Drücke „Starten“, um die Spielfigur loslaufen zu lassen.';
+    appendFunctionWarnings();
 }
 function startRun() {
-    if(paused||running)return;
+    if(storkFlight||paused||running)return;
     if (deathLocked) {
         status.textContent = 'Dieser Lauf ist vorbei. Drücke zuerst „Reset“, um einen neuen Lauf zu starten.';
         return;
@@ -5426,6 +5697,7 @@ function startRun() {
         updateMainControlState();
         last = 0;
         status.textContent = level ? 'Die Spielfigur läuft los, sammelt Sterne und läuft zur Zielflagge!' : 'Die Spielfigur läuft durch die Sandbox.';
+        appendFunctionWarnings();
         raf = requestAnimationFrame(animate);
     }
 }
@@ -5440,7 +5712,8 @@ function stop() {
     raf = 0;
     last = 0;
 }
-function resetRunState() {
+function resetRunState(preserveReturn=false) {
+    const retained=preserveReturn&&level===10&&storkReturned?{hits:coins.map(c=>c.hit),egg:easterEggActivated,bonus:eggBonusRevealed,at:easterEggAt,returning:storkReturn?{...storkReturn}:null}:null;
     cancelCameraFollow(true);
     stop();
     celebrationMode = null;
@@ -5461,13 +5734,14 @@ function resetRunState() {
     playerArrivalStartAltitude = 0;
     coins.forEach(c => c.hit = false);
     resetFlagState();
-    coinCount.textContent = `Sterne: 0 / ${coins.length}`;
+    if(retained){storkReturned=true;coins.forEach((c,i)=>c.hit=retained.hits[i]);easterEggActivated=retained.egg;eggBonusRevealed=retained.bonus;easterEggAt=retained.at;if(retained.returning)beginStorkReturn(retained.returning);updateCoinCount();}else coinCount.textContent = `Sterne: 0 / ${coins.length}`;
 }
 function tryLiveUpdate() {
     // Jede Funktionsänderung verhält sich wie ein Reset: Die Spielfigur wird angehalten und an den Start gesetzt.
-    resetRunState();
+    if(storkFlight)return;
+    resetRunState(true);
     try {
-        const pair = readFunctionPair();
+        const pair = readPreviewPair();
         p = pair.first;
         p2 = pair.second;
         playerCurveIndex = null;
@@ -5482,8 +5756,9 @@ function tryLiveUpdate() {
         else {
             updatePlayerBlockSupport(playerX);
             scene();
-            status.textContent = level ? `Level ${level}: Funktion aktualisiert; der Lauf wurde zurückgesetzt.` : 'Funktion aktualisiert; der Lauf wurde zurückgesetzt.';
+            status.textContent = level ? (storkReturned?'Funktion aktualisiert. Deine gesammelten Sterne bleiben erhalten.':`Level ${level}: Funktion aktualisiert; der Lauf wurde zurückgesetzt.`) : 'Funktion aktualisiert; der Lauf wurde zurückgesetzt.';
         }
+        if(pair.errors.length)status.textContent=pair.errors.join('\n');
     }
     catch (e) {
         // Ungültige Eingabe deaktiviert die Vorschau; kein veralteter Graph bleibt sichtbar.
@@ -5506,7 +5781,23 @@ function createLevelBlocks(n) {
     ensureBlockShadeOrders(preset);
     return preset;
 }
-let hintOpen=false,hintHideTimer=null;
+let hintOpen=false,hintHideTimer=null,hintIndex=0,hintRecorded=false;
+const hintFailures=new Map();
+const ADAPTIVE_HINTS={
+1:['Schau zuerst auf die drei Sterne über der Rampe. Was haben ihre x- und y-Werte gemeinsam?','Nutze zum Beispiel (1 | 1) und (3 | 3). Wie groß sind Höhe und Breite?'],
+2:['Eine Ursprungsgerade beginnt bei (0 | 0). Wie hoch liegt der Stern bei x = 4?','Vergleiche (2 | 1) und (4 | 2): Teile die Höhe durch die Breite.'],
+3:['Den Stern auf der linken Plattform erreichst du ohne Brücke. Suche zwei Sterne rechts davon.','Nutze (6 | 3) und (9 | 4). Setze anschließend einen Punkt in y = m · x + b ein.'],
+4:['Die Gerade fällt. Welches Vorzeichen muss m haben?','Vergleiche die Sterne bei x = 4 und x = 8. Bestimme b aus einem dieser Punkte.'],
+5:['Vergleiche die y-Koordinaten der Sterne. Ändert sich die Höhe?','Bei x = 7 und x = 9 liegen beide Sterne bei y = −1. Was folgt daraus für m und b?'],
+6:['Die beiden Sterngruppen liegen auf verschiedenen Geraden. Betrachte sie nacheinander.','Nutze für die erste Gerade x = 4 und x = 6, für die zweite x = 10 und x = 11.'],
+7:['Die zweite Gerade ist steiler. Beide müssen am gemeinsamen Stern zusammentreffen.','Vergleiche (4 | 0) mit (6 | 1,5), danach (6 | 1,5) mit (8 | 4).'],
+8:['Die erste Gerade steigt, die zweite fällt. Beide führen durch den gemeinsamen Stern.','Für die erste Gerade eignen sich (2,5 | 2) und (5 | 3), für die zweite (5 | 3) und (9 | 0).'],
+9:['Die beiden Brücken sind voneinander getrennt. Nutze jeweils die Sterne auf einer Brücke.','Vergleiche die Punkte bei x = 2 und x = 4 bzw. x = 10 und x = 11.'],
+10:['Bestimme zuerst die fallende Gerade, anschließend die steigende. Der Abschnitt zwischen den Brücken ist begehbar.','Nutze (4 | 1,5) und (6 | 0) sowie (8 | 0,5) und (10 | 3,5).']};
+function availableHints(){const tip=LEVELS[level]?.tip;if(!tip)return [];const count=hintFailures.get(level)||0;return [tip,...(ADAPTIVE_HINTS[level]||[]).slice(0,Math.min(2,count))];}
+function renderAdaptiveHint(){const hints=availableHints();hintIndex=clamp(hintIndex,0,Math.max(0,hints.length-1));document.getElementById('levelHintText').textContent=hints[hintIndex]||'';document.getElementById('adaptiveHintNav').hidden=hints.length<2;document.getElementById('hintNumber').textContent=`${hintIndex+1} / ${hints.length}`;document.getElementById('hintPrev').disabled=hintIndex===0;document.getElementById('hintNext').disabled=hintIndex>=hints.length-1;}
+function recordHintFailure(){if(level>0&&attemptStarted&&!hintRecorded&&(deathLocked||(attemptEnded&&!allCoinsCollected()))){hintRecorded=true;hintFailures.set(level,(hintFailures.get(level)||0)+1);if(hintOpen)renderAdaptiveHint();}}
+document.getElementById('hintPrev').onclick=()=>{hintIndex--;renderAdaptiveHint();};document.getElementById('hintNext').onclick=()=>{hintIndex++;renderAdaptiveHint();};
 function setLevelHint(open){
     const button=document.getElementById('levelHintButton'),overlay=document.getElementById('levelHintOverlay');
     const tip=LEVELS[level]?.tip;
@@ -5515,7 +5806,7 @@ function setLevelHint(open){
     button.hidden=!tip;
     button.setAttribute('aria-expanded',String(hintOpen));
     if(hintOpen){
-        document.getElementById('levelHintText').textContent=tip;
+        renderAdaptiveHint();
         overlay.hidden=false;overlay.inert=false;overlay.setAttribute('aria-hidden','false');
         void overlay.offsetWidth;overlay.classList.add('is-visible');
     }else{
@@ -5527,7 +5818,7 @@ function setLevelHint(open){
 document.getElementById('levelHintButton').onclick=()=>setLevelHint(!hintOpen);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hintOpen){setLevelHint(false);e.preventDefault();}});
 function updateLevelInfo() {
-    setLevelHint(false);
+    hintIndex=0;setLevelHint(false);
     const box = document.getElementById('levelInfo');
     if (level > 0 && LEVELS[level]) {
         const def = LEVELS[level];
@@ -5542,6 +5833,7 @@ function updateLevelInfo() {
     document.querySelectorAll('.level').forEach(button => {const current=level>0&&+button.dataset.n===level;button.classList.toggle('current',current);if(current)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current');});
 }
 function resetFlagState() {
+    hintRecorded=false;clearStorkTransport();clearStarCoordinates();
     closeLevelQuiz();
     if(fireworksLevel!==null&&fireworksLevel!==level)clearFinalFireworks();
     attemptStarted=false;
@@ -5681,10 +5973,10 @@ function restoreSandboxHistoryState(state) {
 }
 function updateCoinCount() {
     coinCount.textContent = `Sterne: ${coins.filter(c => c.hit).length} / ${coins.length}`;
-    if(level===5&&eggBonusRevealed>0){
-        const bonus=document.createElement('span');bonus.className='coinsDone';bonus.style.fontSize='.82em';bonus.style.whiteSpace='nowrap';
-        bonus.textContent=eggBonusAwardedThisRun?' · Bonus: +3 ★':eggBonusClaimed?' · Bonus bereits erhalten':` · Bonus: +${eggBonusRevealed} ★`;
-        bonus.title=eggBonusAwardedThisRun?'Bonussterne gutgeschrieben':eggBonusClaimed?'Der Bonus wurde bereits einmal gutgeschrieben.':'Bonussterne werden erst nach erfolgreichem Levelabschluss gutgeschrieben.';
+    if(eggLevel()&&eggBonusRevealed>0){
+        const bonus=document.createElement('span');bonus.className='coinsDone';bonus.style.fontSize='inherit';bonus.style.fontFamily='inherit';bonus.style.whiteSpace='nowrap';
+        bonus.textContent=eggBonusAwardedThisRun?' · Bonussterne: +3':bonusClaimed()?' · Bonussterne: bereits erhalten':` · Bonussterne: +${eggBonusRevealed}`;
+        bonus.title=eggBonusAwardedThisRun?'Bonussterne gutgeschrieben':bonusClaimed()?'Der Bonus wurde bereits einmal gutgeschrieben.':'Bonussterne werden erst nach erfolgreichem Levelabschluss gutgeschrieben.';
         coinCount.append(bonus);
     }
 }
@@ -5707,7 +5999,7 @@ function persistSavedContexts() {
     savedContexts.__progress = { unlockedLevel, sandboxUnlocked, allLevelsUnlocked, solvedLevels:[...solvedLevels].sort((a,b)=>a-b) };
     savedContexts.__functionMode = functionMode;
     savedContexts.__skin=playerSkin;
-    savedContexts.__ownedSkins=[...ownedSkins];savedContexts.__earnedStars=earnedStars;savedContexts.__skinSpent=skinSpent;savedContexts.__eggBonusClaimed=eggBonusClaimed;
+    savedContexts.__ownedSkins=[...ownedSkins];savedContexts.__earnedStars=earnedStars;savedContexts.__skinSpent=skinSpent;savedContexts.__eggBonusClaimed=eggBonusClaimed;savedContexts.__eggBonus10Claimed=eggBonus10Claimed;
     delete savedContexts.__soundEnabled;
     savedContexts.__sandboxSlot=sandboxSlot;
     try {
@@ -5739,7 +6031,7 @@ function restoreFunctionState(state, preferredMode = null) {
     let error='';
     try {convertFunctionMode(desiredMode);functionMode=desiredMode;} catch(e){error=e.message;}
     updateFunctionPanels();syncModeOptionCards(functionMode);
-    try{const pair=readFunctionPair();p=pair.first;p2=pair.second;pathVisible=!pair.empty;}catch(e){p=null;p2=null;pathVisible=false;error=e.message;}
+    const pair=readPreviewPair();p=pair.first;p2=pair.second;pathVisible=!pair.empty;if(pair.errors.length)error=pair.errors.join('\n');
     if(error)status.textContent=error;
     return error;
 }
@@ -6050,7 +6342,7 @@ svg.addEventListener('pointerdown',event=>{
         if(placementType||sandboxObjectHit(event,q)||waterSurfaceHit(q,event.pointerType)||basinAt(q.x,q.y-1e-7)||basinAt(q.x,q.y-.12))return;
     }
     const matrix=svg.getScreenCTM();if(!matrix)return;
-    cameraDrag={id:event.pointerId,y:event.clientY,start:cameraTop,scale:Math.hypot(matrix.c,matrix.d),moved:false};
+    cameraDrag={id:event.pointerId,y:event.clientY,x:event.clientX,start:cameraTop,scale:Math.hypot(matrix.c,matrix.d),moved:false,star:starAtPointer(event)};
     // Touch erhält sofort eine stabile Zeigerbindung am SVG, nicht am pro Frame ersetzten Kindknoten.
     try{svg.setPointerCapture(event.pointerId);}catch(_){}
     // Auf Wolken bleiben die bestehenden Klick-Easter-Eggs erhalten.
@@ -6067,7 +6359,7 @@ function endCameraDrag(event){
     const d=cameraDrag;if(!d||d.id!==event.pointerId)return;
     cameraDrag=null;svg.classList.remove('is-camera-dragging');
     if(d.moved){event.stopImmediatePropagation();try{svg.releasePointerCapture(event.pointerId);}catch(_){}}
-    else if(sandboxEditing&&!placementType){chooseSandboxObject(null,null);scene();}
+    else if(event.type==='pointerup'&&d.star&&Math.abs(event.clientX-d.x)<8){showStarCoordinates(d.star);}else if(sandboxEditing&&!placementType){chooseSandboxObject(null,null);scene();}
 }
 svg.addEventListener('pointerup',endCameraDrag,true);
 svg.addEventListener('pointercancel',endCameraDrag,true);
@@ -6269,6 +6561,7 @@ function endSandboxDrag(event) {
         }
         updateSandboxTools();
         scene();
+        if(event.type==='pointerup'&&committed&&completedDrag.type==='star'&&!completedDrag.isNew&&(!completedDrag.moved||Math.hypot(object.x-completedDrag.startObjectX,object.y-completedDrag.startObjectY)<.025))showStarCoordinates(object);
         persistActiveContext();
     }
 }
@@ -6501,15 +6794,21 @@ function syncModeOptionCards(selectedMode = functionMode) {
     });
 }
 function convertFunctionMode(desired){
-    if(isFreeInputMode(functionMode)===isFreeInputMode(desired))return;
-    const pair=readFunctionPair(); // erst BEIDE Eingaben prüfen, dann umwandeln
-    if(isFreeInputMode(desired))setFreeExpressions(parameterFunctionToExpression(pair.first),parameterFunctionToExpression(pair.second));
+    if(functionMode===desired)return;
+    // Erst beide Eingaben unabhängig prüfen. Ungültige Terme nur beim
+    // Moduswechsel verwerfen, niemals beim laufenden Tippen.
+    const pair=readPreviewPair();
+    const sourceFree=isFreeInputMode(functionMode),targetFree=isFreeInputMode(desired);
+    if(!pair.first){document.getElementById('fExpression').value='';formatParameterValues(null,['m','b']);}
+    if(!pair.second){document.getElementById('gExpression').value='';formatParameterValues(null,['m2','b2']);}
+    if(sourceFree===targetFree)return;
+    if(targetFree)setFreeExpressions(parameterFunctionToExpression(pair.first),parameterFunctionToExpression(pair.second));
     else{formatParameterValues(pair.first,['m','b']);formatParameterValues(pair.second,['m2','b2']);}
 }
 function applyFunctionMode(nextMode){
     const desired=VALID_FUNCTION_MODES.includes(nextMode)?nextMode:'free';
     if(desired===functionMode){syncModeOptionCards(functionMode);return true;}
-    try{convertFunctionMode(desired);}catch(e){document.getElementById('modeError').textContent=e.message+' Korrigiere zuerst die Eingabe; deine Werte bleiben erhalten.';return false;}
+    convertFunctionMode(desired);document.getElementById('modeError').textContent='';
     functionMode=desired;pendingFunctionMode=desired;updateFunctionPanels();syncModeOptionCards(functionMode);tryLiveUpdate();persistActiveContext();return true;
 }
 const helpDialog = document.getElementById('helpDialog');
@@ -6546,6 +6845,27 @@ try {
     }
 } catch (_) {}
 setIntroCollapsed(introInitiallyCollapsed,false);
+
+const parameterHintToggle = document.getElementById('parameterHintToggle');
+const parameterHintBody = document.getElementById('parameterHintBody');
+function setParameterHintCollapsed(collapsed, persist=true) {
+    parameterHintBody.classList.toggle('is-collapsed', collapsed);
+    parameterHintBody.setAttribute('aria-hidden', String(collapsed));
+    parameterHintBody.toggleAttribute('inert', collapsed);
+    parameterHintToggle.setAttribute('aria-expanded', String(!collapsed));
+    parameterHintToggle.title = collapsed ? 'Hinweise ausklappen' : 'Hinweise einklappen';
+    if(persist) try {localStorage.setItem(CONTEXT_STORAGE_KEY+':parameterHintCollapsed',String(collapsed));}catch(_){}
+}
+parameterHintToggle.addEventListener('click',()=>setParameterHintCollapsed(parameterHintToggle.getAttribute('aria-expanded')==='true'));
+let parameterHintInitiallyCollapsed=true;
+try {
+    for(let version=GAME_VERSION;version>=93;version--){
+        const value=localStorage.getItem(STORAGE_PREFIX+version+':parameterHintCollapsed');
+        if(value==='true'||value==='false'){parameterHintInitiallyCollapsed=value==='true';break;}
+    }
+}catch(_){}
+setParameterHintCollapsed(parameterHintInitiallyCollapsed,false);
+
 
 document.querySelectorAll('.modeOption').forEach(card => card.addEventListener('click', () => {
     document.getElementById('modeError').textContent='';
@@ -6599,10 +6919,10 @@ document.getElementById('confirmFactoryReset').onclick=()=>{
     if(activeContextKey&&isSandboxKey(activeContextKey))persistActiveContext();
     stop();activeContextKey=null;initialUiEdited=false;
     for(const key of Object.keys(savedContexts))if(!isSandboxKey(key)&&key!=='__schemaVersion')delete savedContexts[key];
-    solvedLevels.clear();earnedStars=0;eggBonusClaimed=false;skinSpent=0;ownedSkins.clear();ownedSkins.add('mario');
+    solvedLevels.clear();earnedStars=0;eggBonusClaimed=false;eggBonus10Claimed=false;hintFailures.clear();skinSpent=0;ownedSkins.clear();ownedSkins.add('mario');
     unlockedLevel=1;sandboxUnlocked=false;allLevelsUnlocked=false;pendingUnlockAll=false;sandboxSlot=1;
     functionMode=pendingFunctionMode='free';playerSkin=pendingSkin='mario';recentlyPurchasedSkin=null;
-    setIntroCollapsed(true);syncModeOptionCards(functionMode);syncSkinPicker();syncUnlockCard();
+    setIntroCollapsed(true);setParameterHintCollapsed(true);syncModeOptionCards(functionMode);syncSkinPicker();syncUnlockCard();
     factoryResetDialog.close();settingsDialog.close();updateLevelLocks();load(1);persistSavedContexts();
     status.textContent='Spielfortschritt zurückgesetzt. Deine Sandboxlevel bleiben erhalten.';
 };
@@ -6620,7 +6940,7 @@ document.getElementById('stop').onclick = () => {
         if(flagLowering)startFlagSound();
         playSound('resume');status.textContent='Lauf fortgesetzt.';
         scene();if(!raf)raf=requestAnimationFrame(animate);
-    }else if(running||flagLowering||celebrationMode){
+    }else if(running||flagLowering||celebrationMode||storkFlight){
         pausedAt=performance.now();pausedRunning=running;paused=true;running=false;
         stopFlagSound();
         if(cameraFollowRaf)cancelAnimationFrame(cameraFollowRaf);cameraFollowRaf=0;cameraFollowLast=0;
@@ -6648,12 +6968,12 @@ document.querySelectorAll('.stepBtn').forEach(btn=>btn.onclick=()=>{
 ['m','b','m2','b2'].forEach(id=>document.getElementById(id).oninput=tryLiveUpdate);
 ['fExpression','gExpression'].forEach(id=>document.getElementById(id).addEventListener('input',tryLiveUpdate));
 document.querySelectorAll('.clearFunctionInput').forEach(button => button.addEventListener('click', () => {
-    const input = document.getElementById(button.dataset.clearTarget);
-    if (!input)
-        return;
-    input.value = '';
-    input.dispatchEvent(new Event('input', { bubbles: true }));
-    input.focus();
+    if(storkFlight)return;
+    const inputs=button.dataset.clearTarget.split(',').map(id=>document.getElementById(id)).filter(Boolean);
+    if(!inputs.length)return;
+    inputs.forEach(input=>input.value='');
+    inputs[0].dispatchEvent(new Event('input',{bubbles:true}));
+    inputs[0].focus();
 }));
 
 /* qrcode-terminal package license (Apache-2.0):
@@ -8277,7 +8597,7 @@ async function copyShareValue(value){
 }
 sbEl('shareLinkTab').onclick=()=>setShareView('link');sbEl('shareQrTab').onclick=()=>setShareView('qr');
 sbEl('copyShareLink').onclick=()=>copyShareValue(shareUrl);
-function applySharedLevel(data,slot){
+function applySharedLevel(data,slot,source='shared'){
     persistActiveContext();
     const key=sandboxKey(slot);
     // Beim Überschreiben des aktiven Platzes darf switchFunctionContext
@@ -8285,29 +8605,34 @@ function applySharedLevel(data,slot){
     if(activeContextKey===key)activeContextKey=null;
     savedContexts[key]=data;sandboxUnlocked=true;updateLevelLocks();
     sandboxUndoStack=[];sandboxRedoStack=[];loadSandbox(slot);
-    status.textContent='Geteiltes Level in Sandbox '+slot+' geladen.';persistActiveContext();
+    status.textContent=(source==='preset'?'Vorgefertigtes Level':'Geteiltes Level')+' in Sandbox '+slot+' geladen.';persistActiveContext();
 }
 function sandboxSlotOccupied(slot){const state=savedContexts[sandboxKey(slot)];const w=state?.world;const f=state?.functions;return !!(state?.description||w&&(w.pipes?.length||w.blocks?.length||w.coins?.length||Object.keys(w.terrain||{}).length||w.water?.length)||f&&(f.fExpression||f.gExpression||Object.values(f.parameters||{}).some(Boolean)));}
 let pendingImport=null,importTarget=null;
 const importDialog=sbEl('importSlotDialog');
 function chooseImportSlot(slot){importTarget=slot;importDialog.querySelectorAll('[data-import-slot]').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.importSlot===slot)));const occupied=sandboxSlotOccupied(slot);sbEl('importSlotWarning').textContent=occupied?'Das bisherige Level in Sandbox '+slot+' wird überschrieben.':'Das Level wird in Sandbox '+slot+' gespeichert.';sbEl('confirmImportSlot').disabled=false;sbEl('confirmImportSlot').textContent=occupied?'Überschreiben':'Level laden';}
-function requestImportSlot(data){
+function requestImportSlot(data,source='shared'){
     persistActiveContext();
     if(pendingImport||importDialog.open)return Promise.resolve(false);
     importTarget=null;
+    sbEl('importSlotDescription').textContent=source==='preset'?'Wähle den Speicherplatz für das vorgefertigte Level.':'Wähle den Speicherplatz für das geteilte Level.';
     importDialog.querySelectorAll('[data-import-slot]').forEach(btn=>{const slot=+btn.dataset.importSlot;const state=savedContexts[sandboxKey(slot)];btn.setAttribute('aria-pressed','false');btn.querySelector('small').textContent=sandboxSlotOccupied(slot)?(state?.description?.trim().slice(0,90)||'Belegt'):'Leer';});
     sbEl('confirmImportSlot').disabled=true;sbEl('confirmImportSlot').textContent='Level laden';sbEl('importSlotWarning').textContent='Wähle einen Speicherplatz.';
-    return new Promise(resolve=>{pendingImport={data,resolve};importDialog.showModal();});
+    return new Promise(resolve=>{pendingImport={data,resolve,source};importDialog.showModal();});
 }
 importDialog.querySelectorAll('[data-import-slot]').forEach(btn=>btn.onclick=()=>chooseImportSlot(+btn.dataset.importSlot));
 sbEl('cancelImportSlot').onclick=()=>importDialog.close();
 importDialog.addEventListener('close',()=>{if(pendingImport){const old=pendingImport;pendingImport=null;old.resolve(false);}});
-sbEl('confirmImportSlot').onclick=()=>{if(!pendingImport||!importTarget)return;const item=pendingImport;pendingImport=null;importDialog.close();applySharedLevel(item.data,importTarget);item.resolve(true);};
+sbEl('confirmImportSlot').onclick=()=>{if(!pendingImport||!importTarget)return;const item=pendingImport;pendingImport=null;importDialog.close();applySharedLevel(item.data,importTarget,item.source);item.resolve(true);};
 async function importSharedLevel(raw){const data=await decodeSharedLevel(raw);return requestImportSlot(data);}
 let shareImportWarningTimer=0;
 function clearShareImportWarning(){clearTimeout(shareImportWarningTimer);sbEl('shareImport').classList.remove('invalid-share');sbEl('shareImport').removeAttribute('aria-invalid');}
 function flashShareImportWarning(){clearShareImportWarning();const field=sbEl('shareImport');field.classList.add('invalid-share');field.setAttribute('aria-invalid','true');shareImportWarningTimer=setTimeout(clearShareImportWarning,850);}
 sbEl('shareImport').addEventListener('input',clearShareImportWarning);
+function presetSandboxData(n){const d=LEVELS[n],terrain={},water=(d.basins||[]).map(b=>({x:(b.from+b.to)/2,surface:b.surface??DEFAULT_WATER_SURFACE}));for(let x=viewXMin;x<goalX;x++){const basin=d.basins?.find(b=>x>=b.from&&x<b.to);const h=basin?(basin.swimmable?-2:BASIN_DEATH_Y):0;const t=d.terrain?.[x]||[h,h];if(t[0]!==0||t[1]!==0)terrain[x]=[...t];}let id=1;const pipes=d.pipes.map(p=>({...p,id:id++,sandbox:true})),blocks=d.blocks.map(([x,y])=>({id:id++,x:x+.5,y:y+.5,sandbox:true})),coins=[];const add=(x,y)=>{if(!coins.some(c=>Math.hypot(c.x-x,c.y-y)<1e-7))coins.push({x,y,id:id++,hit:false,sandbox:true});};d.targets.forEach(t=>t.xs.forEach(x=>add(x,evaluateFunction(t,x))));(d.extraStars||[]).forEach(([x,y])=>add(x,y));return {description:'',functions:defaultFunctionsForContext('sandbox'),world:{terrain,water,pipes,blocks,coins,nextSandboxId:id}};}
+const presetDialog=sbEl('presetLevelDialog');
+for(let n=1;n<=MAX_LEVEL;n++){const b=document.createElement('button');b.type='button';b.textContent='Level '+n;b.title=LEVELS[n].title;b.onclick=()=>{presetDialog.close();requestImportSlot(presetSandboxData(n),'preset');};sbEl('presetChoices').append(b);}
+sbEl('openPresetLevel').onclick=()=>{if(!presetDialog.open)presetDialog.showModal();};sbEl('closePresetLevel').onclick=()=>presetDialog.close();
 sbEl('importShare').onclick=async()=>{clearShareImportWarning();sbEl('shareStatus').textContent='';try{if(await importSharedLevel(sbEl('shareImport').value)){sbEl('shareImport').value='';sbEl('shareStatus').textContent='';}}catch(e){flashShareImportWarning();}};
 let openedHash='';async function openSharedHash(){const hash=location.hash;if(!/(?:^#|&)level=/.test(hash)||hash===openedHash)return;if(helpDialog.open){helpDialog.addEventListener('close',openSharedHash,{once:true});return;}openedHash=hash;try{await importSharedLevel(hash);}catch(e){status.textContent='Geteiltes Level konnte nicht geladen werden: '+e.message;}}
 window.addEventListener('hashchange',openSharedHash);
@@ -8327,6 +8652,10 @@ const touchLayoutQuery=matchMedia('(hover:none) and (pointer:coarse)');
 const mathFields=[...document.querySelectorAll('.functionInput,.parambox')];
 const originalInputModes=new Map(mathFields.map(input=>[input,input.getAttribute('inputmode')]));
 let touchMathInput=null,touchMathBar=null;
+// Undo history is local to each field and invalidated by external edits (e.g. level changes).
+const mathEditHistory=new WeakMap();
+function mathHistory(field){let h=mathEditHistory.get(field);if(!h||h.current!==field.value){h={current:field.value,entries:[]};mathEditHistory.set(field,h);}return h;}
+
 const isAppleTouch=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function updateTouchViewport(){
     const root=document.documentElement;
@@ -8348,44 +8677,107 @@ function configureMathFields(){
     if(!touchLayoutQuery.matches&&touchMathBar)touchMathBar.hidden=true;
 }
 function editMathField(field,value){
-    let from=field.selectionStart??field.value.length,to=field.selectionEnd??from;
-    if(value==='Backspace'){if(from===to)from=Math.max(0,from-1);value='';}
-    else if(value==='Delete'){if(from===to)to=Math.min(field.value.length,to+1);value='';}
-    field.setRangeText(value,from,to,'end');field.dispatchEvent(new Event('input',{bubbles:true}));
+    const h=mathHistory(field),start=field.selectionStart??field.value.length,end=field.selectionEnd??start;
+    if(value==='Undo'){
+        const previous=h.entries.pop();if(!previous)return;
+        field.value=previous.value;field.setSelectionRange(previous.start,previous.end);
+    }else{
+        let from=start,to=end;
+        if(value==='Backspace'){if(from===to)from=Math.max(0,from-1);value='';}
+        else if(value==='Delete'){if(from===to)to=Math.min(field.value.length,to+1);value='';}
+        if(!value&&from===to)return;
+        h.entries.push({value:field.value,start,end});if(h.entries.length>100)h.entries.shift();
+        field.setRangeText(value,from,to,'end');
+    }
+    h.current=field.value;field.dispatchEvent(new Event('input',{bubbles:true}));
 }
 function showTouchMathBar(input){
     if(!touchLayoutQuery.matches)return;
     if(!touchMathBar){
         touchMathBar=document.createElement('div');touchMathBar.className='touchMathBar';touchMathBar.setAttribute('aria-label','Mathematische Eingabehilfe');
-        const keys=[['7','7'],['8','8'],['9','9'],['÷','/'],['(','('],[')',')'],['⌫','Backspace'],['4','4'],['5','5'],['6','6'],['×','*'],['x','x'],['−','-'],['+','+'],['1','1'],['2','2'],['3','3'],['0','0'],[',',','],['.','.'],['Fertig','Done']];
-        for(const [label,value] of keys){
+        const keys=[['7','7'],['8','8'],['9','9'],['×','*','Multiplizieren'],['÷','/','Dividieren'],['','Backspace','Zeichen links vom Cursor löschen'],
+            ['4','4'],['5','5'],['6','6'],['+','+','Addieren'],['−','-','Subtrahieren'],['','Delete','Zeichen rechts vom Cursor löschen'],
+            ['1','1'],['2','2'],['3','3'],['0','0'],[',',',','Dezimalkomma'],['x','x','Variable x']];
+        const icons={Backspace:'<path d="M9 5H21V19H9L2 12Z"/><path d="m12 9 6 6m0-6-6 6"/>',Delete:'<path d="M3 5H15L22 12L15 19H3Z"/><path d="m6 9 6 6m0-6-6 6"/>'};
+        for(const [label,value,description] of keys){
             const b=document.createElement('button');b.type='button';b.textContent=label;
-            if(value==='Done'){b.dataset.mathDone='';b.setAttribute('aria-label','Eingabe beenden');}
-            else{b.dataset.math=value;b.setAttribute('aria-label',value==='Backspace'?'Zeichen löschen':`${label} einfügen`);if(/^\d$/.test(value))b.dataset.mathDigit='';if(value==='Backspace')b.dataset.mathDelete='';}
+            const name=description||`${label} einfügen`;b.setAttribute('aria-label',name);b.title=name;
+            if(icons[value])b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[value]}</svg>`;
+            b.dataset.math=value;if(/^\d$/.test(value))b.dataset.mathDigit='';if(value==='Backspace'||value==='Delete')b.dataset.mathDelete='';
             touchMathBar.append(b);
         }
-        touchMathBar.addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault();});
-        touchMathBar.addEventListener('click',e=>{const b=e.target.closest('button'),field=touchMathInput;if(!b||!field)return;
-            if(b.hasAttribute('data-math-done')){field.blur();touchMathBar.hidden=true;return;}
-            editMathField(field,b.dataset.math);field.focus({preventScroll:true});
+        // Eine physische Berührung erzeugt genau eine Eingabe. Kompatibilitäts-Clicks
+        // (auch verzögerte oder doppelte Clicks unter Safari) ändern den Term nicht erneut.
+        const keyPresses=new Map();
+        function activateMathKey(button,field){
+            if(!button||button.disabled||!field||touchMathInput!==field||touchMathBar.hidden)return;
+            editMathField(field,button.dataset.math);
+            if(document.activeElement!==field)field.focus({preventScroll:true});
+        }
+        touchMathBar.addEventListener('pointerdown',e=>{
+            const button=e.target.closest('button');if(!button||button.disabled||e.button!==0)return;
+            e.preventDefault();
+            keyPresses.set(e.pointerId,{button,field:touchMathInput,x:e.clientX,y:e.clientY});
+        });
+        touchMathBar.addEventListener('pointermove',e=>{
+            const press=keyPresses.get(e.pointerId);
+            if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>14)keyPresses.delete(e.pointerId);
+        });
+        touchMathBar.addEventListener('pointerup',e=>{
+            const press=keyPresses.get(e.pointerId);keyPresses.delete(e.pointerId);
+            if(!press)return;
+            e.preventDefault();
+            const released=document.elementFromPoint(e.clientX,e.clientY)?.closest('button');
+            if(released===press.button&&Math.hypot(e.clientX-press.x,e.clientY-press.y)<=14)activateMathKey(press.button,press.field);
+        });
+        document.addEventListener('pointerup',e=>keyPresses.delete(e.pointerId));
+        document.addEventListener('pointercancel',e=>keyPresses.delete(e.pointerId));
+        touchMathBar.addEventListener('click',e=>{
+            const button=e.target.closest('button');if(!button)return;
+            e.preventDefault();
+            // Tastatur- und assistive Aktivierung bleiben möglich; physische Clicks
+            // wurden bereits bei pointerup verarbeitet.
+            if(e.detail===0&&!e.pointerType&&!e.sourceCapabilities?.firesTouchEvents)activateMathKey(button,touchMathInput);
         });
     }
     touchMathInput=input;
     touchMathBar.querySelector('[data-math="x"]').disabled=!input.matches('.functionInput');
-    input.closest('.formulaPanel').append(touchMathBar);touchMathBar.hidden=false;
+    const panel=input.closest('.formulaPanel');if(touchMathBar.parentElement!==panel)panel.append(touchMathBar);touchMathBar.hidden=false;
     requestAnimationFrame(()=>{if(!touchMathBar.hidden&&touchMathInput===input)touchMathBar.scrollIntoView({block:'nearest',inline:'nearest'});});
 }
 for(const input of mathFields){
-    input.addEventListener('focus',()=>showTouchMathBar(input));
+    input.addEventListener('focus',()=>{if(outsideMathPointer===null)showTouchMathBar(input);});
     input.addEventListener('click',()=>{if(touchLayoutQuery.matches){input.focus({preventScroll:true});showTouchMathBar(input);}});
-    input.addEventListener('keydown',e=>{if(!input.readOnly||!touchLayoutQuery.matches||e.ctrlKey||e.metaKey||e.altKey)return;
+    input.addEventListener('keydown',e=>{if(touchLayoutQuery.matches&&(e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&mathHistory(input).entries.length){e.preventDefault();e.stopPropagation();editMathField(input,'Undo');return;}if(!input.readOnly||!touchLayoutQuery.matches||e.ctrlKey||e.metaKey||e.altKey)return;
         if(/^[0-9xX+*\/(),.−-]$/.test(e.key)||['Backspace','Delete'].includes(e.key)){if(!input.matches('.functionInput')&&/^[xX]$/.test(e.key))return;e.preventDefault();e.stopPropagation();editMathField(input,e.key.toLowerCase()==='x'?'x':e.key);}
     });
     input.addEventListener('paste',e=>{if(!input.readOnly||!touchLayoutQuery.matches)return;const value=e.clipboardData?.getData('text/plain');if(value!=null){e.preventDefault();editMathField(input,value);}});
 }
 configureMathFields();
-document.addEventListener('focusin',e=>{if(touchMathBar&&!e.target.matches('.functionInput,.parambox')&&!touchMathBar.contains(e.target))touchMathBar.hidden=true;updateTouchViewport();});
-document.addEventListener('focusout',()=>requestAnimationFrame(()=>{if(touchMathBar&&!document.activeElement?.matches('.functionInput,.parambox')&&!touchMathBar.contains(document.activeElement))touchMathBar.hidden=true;updateTouchViewport();}));
+// Bei einem Tap außerhalb darf die Tastatur erst verschwinden, wenn das
+// Klickziel feststeht. Vorzeitiges Ausblenden verschiebt darunterliegende Knöpfe.
+let outsideMathPointer=null, outsideMathTimer=0;
+const inMathEditor=target=>!!target?.closest?.('.functionInput,.parambox,.touchMathBar');
+function releaseMathPointer(){clearTimeout(outsideMathTimer);outsideMathTimer=0;outsideMathPointer=null;}
+function closeTouchMathBar(){if(!touchMathBar||touchMathBar.hidden)return;touchMathBar.hidden=true;const field=touchMathInput;touchMathInput=null;if(document.activeElement===field)field.blur();}
+function closeMathIfUnfocused(){if(outsideMathPointer===null&&!inMathEditor(document.activeElement))closeTouchMathBar();}
+document.addEventListener('pointerdown',e=>{
+    if(!touchLayoutQuery.matches||e.target.closest?.('.touchMathBar'))return;
+    releaseMathPointer();outsideMathPointer=e.pointerId;
+},true);
+document.addEventListener('pointerup',e=>{
+    if(e.pointerId!==outsideMathPointer)return;
+    // Safari kann den synthetischen Klick verzögert zustellen. Nur ohne Klick
+    // (z.B. nach einer Ziehgeste) greift diese Rückfallebene.
+    outsideMathTimer=setTimeout(()=>{releaseMathPointer();const field=document.activeElement;if(field?.matches('.functionInput,.parambox'))showTouchMathBar(field);else closeMathIfUnfocused();},550);
+},true);
+document.addEventListener('pointercancel',e=>{if(e.pointerId===outsideMathPointer){releaseMathPointer();closeMathIfUnfocused();}},true);
+document.addEventListener('click',e=>{
+    releaseMathPointer();
+    if(touchLayoutQuery.matches&&!inMathEditor(e.target))closeTouchMathBar();
+},true);
+document.addEventListener('focusin',()=>{closeMathIfUnfocused();updateTouchViewport();});
+document.addEventListener('focusout',()=>requestAnimationFrame(()=>{closeMathIfUnfocused();updateTouchViewport();}));
 window.addEventListener('resize',updateTouchViewport);window.visualViewport?.addEventListener('resize',updateTouchViewport);touchLayoutQuery.addEventListener?.('change',()=>{configureMathFields();updateTouchViewport();});updateTouchViewport();
 initSkinPicker();
 updateLevelLocks();
@@ -8394,7 +8786,7 @@ updateLevelInfo();
 syncModeOptionCards(functionMode);
 pathVisible = true;
 try {
-    const pair = readFunctionPair();
+    const pair = readPreviewPair();
     p = pair.first;
     p2 = pair.second;
 }
