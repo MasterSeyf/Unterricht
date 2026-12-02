@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>M_08_LineareFunktionen_V102</title>
+<title>M_08_LineareFunktionen_V105</title>
 <style>
 :root { --ui-easing:cubic-bezier(.2,.75,.25,1); --ui-motion:.24s; --ui-fade:.18s; }
 * {
@@ -1342,7 +1342,7 @@ let despawnAnimations = [];
 let objectAppearances = [];
 const DESPAWN_DURATION = 460;
 const despawnDuration=item=>item.type==='flooded-cactus'?1000:DESPAWN_DURATION;
-const GAME_VERSION = 102;
+const GAME_VERSION = 105;
 document.title = `M_08_LineareFunktionen_V${GAME_VERSION}`;
 const STORAGE_PREFIX = 'rampenLineareFunktionenKl8V';
 const CONTEXT_STORAGE_KEY = STORAGE_PREFIX + GAME_VERSION;
@@ -1657,7 +1657,7 @@ const LEVELS = {
   3: {title:'Steigen mit Bruchsteigung', task:'Bestimme eine Gerade durch die Sterne. Überquere die Schlucht und erreiche die Blockplattform.', tip:'Nutze zwei gut ablesbare Sterne: Teile die Änderung der Höhe durch die Strecke nach rechts. Bestimme dann den y-Achsenabschnitt.', targets:[{m:1/3,b:1,xs:[6,7.5,9]}], extraStars:[[1.5,3]], pipes:[{x:8.6,w:.8,height:2.65,kind:'cactus'}], blocks:[[9,3],[10,3],[1,2],[2,2],[2,0],[2,1]], basins:[{from:5,to:8,swimmable:false}], terrain:{'-2':[2,2],'-1':[2,3],0:[3,3],1:[1,0],4:[0,-1]}},
   4: {title:'Abtauchen auf einer Geraden', task:'Die Spielfigur startet auf einer Anhöhe mit abfallenden Erdrampen. Finde die fallende Gerade bis zu den Sternen unter Wasser. Am Ende führt eine Erdrampe zur Flagge.', tip:'Die Brücke beginnt bei (2 | 2). Pro vier Einheiten nach rechts geht es eine Einheit nach unten.', targets:[{m:-.25,b:2.5,xs:[3,4,6,8,10,10.5]}], pipes:[{x:-1.5,w:.8,height:3.25,kind:"cactus"}], blocks:[], basins:[{from:7,to:10,swimmable:true,surface:0}], terrain:{'-2':[3,3],'-1':[3,3],0:[3,3],1:[3,2],2:[2,1],3:[1,0],9:[-2,-2],10:[-2,-1],11:[-1,0]}},
   5: {title:'Waagerecht unter Wasser', task:'Finde eine waagerechte Gerade durch die Sterne unter Wasser. Am Ende führt eine Erdrampe zurück zur Flagge.', tip:'Bei einer waagerechten Geraden ist die Steigung null.', targets:[{m:0,b:-1,xs:[7,9,10.5]}], pipes:[], blocks:[[3,1],[4,1]], basins:[{from:-2,to:10,swimmable:true,surface:0}], terrain:{'-2':[-2,-2],'-1':[-2,-2],0:[-2,-1],1:[-1,-1],2:[-1,-2],10:[-2,-1],11:[-1,0]}},
-  6: {title:'Zwei Geraden und ein Hügel', task:'Überquere die Schlucht, laufe die Erdrampe hinauf und falle anschließend auf den tieferen Boden. Finde eine zweite Gerade für den restlichen Weg.', tip:'Bestimme die beiden Geraden getrennt aus ihren Sternen. Nach dem Sturz beginnt die zweite Brücke bei (10 | 1).', targets:[{m:.5,b:-1.5,xs:[4,5,6,7]},{m:.5,b:-4,xs:[10,11,11.5]}], pipes:[{x:10.8,w:.6,height:1.1,kind:'cactus'}], blocks:[], basins:[{from:5,to:7,swimmable:false}], terrain:{'-2':[1,1],'-1':[1,1],0:[1,1],1:[1,0],4:[0,-1],7:[2,3],8:[1,1],9:[1,1],10:[1,0]}},
+  6: {title:'Vom Hochplateau ins Tal', task:'Starte auf dem Hochplateau und finde eine fallende Gerade über die Schlucht. Laufe den Hügel hinauf und falle auf den tieferen Boden. Finde eine steigende Gerade für den restlichen Weg.', tip:'Bestimme die beiden Geraden getrennt aus ihren Sternen. Die erste fällt, die zweite steigt. Nach dem Sturz beginnt die zweite Brücke bei (10 | 1).', targets:[{m:-.5,b:5.5,xs:[4,5,6,7]},{m:.5,b:-4,xs:[10,11,11.5]}], pipes:[{x:10.8,w:.6,height:1.1,kind:'cactus'},{"x":3.531013671875,"height":3.1456396484375,"kind":"cactus","w":0.8}], blocks:[], basins:[{from:5,to:6,swimmable:false,surface:0.5,seedX:5.588251953125}], terrain:{"0":[4,4],"1":[4,5],"2":[5,5],"3":[2,1],"4":[-2,-3],"5":[-8,-8],"6":[-1,0],"7":[2,3],"8":[3,2],"9":[1,1],"10":[1,0],"-2":[5,4],"-1":[4,4]}},
   7: {title:'Zwei steigende Geraden', task:'Die Spielfigur startet in einer trockenen Senke. Bestimme zwei steigende Geraden: Die erste führt zur Schlucht, die zweite übernimmt am Schnittpunkt und führt auf die Blockplattform.', tip:'Bestimme beide Steigungen aus je zwei Sternen. Die Geraden treffen sich bei (6 | 1,5). Die zweite Gerade trifft die Plattform bei (8 | 4).', targets:[{m:.75,b:-3,xs:[4,4.5,5,6]},{m:1.25,b:-6,xs:[6,7,8]}], pipes:[{x:8.5,w:.9,height:1.5,kind:'cactus'}], blocks:[[8,3]], basins:[{from:6,to:8,swimmable:false,surface:0}], terrain:{'-2':[-1,-1],'-1':[-1,-1],0:[-1,-1],1:[-1,-1],2:[-1,0]}},
   8: {title:'Zwei Geraden kombinieren', task:'Die Spielfigur startet auf einer Anhöhe. Finde eine steigende und eine fallende Gerade. Am Schnittpunkt wechselt die Spielfigur und taucht ins Wasser. Erdrampen führen zurück zur Flagge.', tip:'Bestimme beide Gleichungen getrennt. Die Geraden treffen sich bei (5 | 3).', targets:[{m:.4,b:1,xs:[2.5,3,4,5]},{m:-.75,b:6.75,xs:[6,7,8,9,10,10.5]}], pipes:[{x:3.5,w:.9,height:1.45}], blocks:[[7,3],[8,3]], basins:[{from:9,to:10,swimmable:true,surface:0}], terrain:{'-2':[1,1],'-1':[1,1],0:[1,1],1:[1,0],10:[-2,-1],11:[-1,0]}},
   9: {title:'Zwei Brücken mit Geländewechsel',task:'Überquere die erste Schlucht, laufe über den Hügel und falle am Ende der Rampe auf den tieferen Boden. Überbrücke danach die zweite Schlucht und sammle die restlichen Sterne.',tip:'Die erste Gerade erreicht die ansteigende Erdrampe bei (4 | 3). Die zweite beginnt erst auf dem tieferen Boden bei (9 | 2).',targets:[{m:.25,b:2,xs:[1,2,3,4]},{m:.5,b:-2.5,xs:[9.5,10,11]}],pipes:[{x:-1.15,w:.65,height:3.15,kind:"cactus"}],blocks:[],basins:[{from:2,to:4,swimmable:false},{from:9,to:11,swimmable:false}],terrain:{'-2':[2,2],'-1':[2,2],0:[2,2],1:[2,1],4:[3,4],5:[4,5],6:[5,4],7:[2,2],8:[2,2]}},
@@ -1698,7 +1698,7 @@ function terrainOnlySpans(h){
 const regularWaterSeeds=new Map();
 function waterSeeds(){
     if(level===0)return sandboxWater;
-    if(!regularWaterSeeds.has(level))regularWaterSeeds.set(level,(LEVELS[level]?.basins||[]).map(b=>({x:(b.from+b.to)/2,surface:b.surface??DEFAULT_WATER_SURFACE})));
+    if(!regularWaterSeeds.has(level))regularWaterSeeds.set(level,(LEVELS[level]?.basins||[]).map(b=>({x:b.seedX??(b.from+b.to)/2,surface:b.surface??DEFAULT_WATER_SURFACE})));
     return regularWaterSeeds.get(level);
 }
 // Wasser ist eine zusammenhängende zweidimensionale Freifläche unterhalb
@@ -2199,7 +2199,7 @@ function enforceCurveSupport(previousX,previousY,x,dt){
     const end=segments.filter(([a,b])=>a<=previousX+1e-7&&b>=previousX-1e-7&&b<x).map(s=>s[1]).sort((a,b)=>b-a)[0];
     const altitude=end===undefined?previousY:evaluateFunction(c,end);
     const floor=terrainFloor(x);
-    if(floor>=altitude-1e-7&&terrainAt(x)!=='pit'){
+    if((floor>=altitude-1e-7&&terrainAt(x)!=='pit')||(end!==undefined&&groundContinuesFromEdge(end,altitude,x))){
         playerCurveIndex=null;playerFreeY=floor;playerSupportedBlockId=null;
     }else{
         beginPlayerFall(altitude);updatePlayerBlockSupport(x,dt,altitude);
@@ -2284,6 +2284,25 @@ function fallingBridgeContact(fromX,x,fromY,toY){
     }
     return hits.sort((a,b)=>a.t-b.t||a.index-b.index)[0]||null;
 }
+// Kontakt an einer Kachelgrenze muss von der richtigen Seite ausgewertet werden.
+// Die Füße können auf eine bündig anschließende Oberfläche wechseln, auch
+// wenn der Körper wegen seiner Breite die Blockseite schon vorher berührt.
+function terrainEdgeHeight(x,side){
+    const i=side<0?Math.ceil(x)-1:Math.floor(x);
+    if(i<viewXMin||i>=viewXMax)return null;
+    const [a,b]=terrainColumn(i);return a+(b-a)*clamp(x-i,0,1);
+}
+function connectedGroundApproach(block,x,y){
+    const left=block.x-.5,top=block.y+.5,eps=1e-6;
+    if(playerFallAltitude!==null||playerCurveIndex!==null||playerSupportedBlockId!==null)return false;
+    if(x>left+eps||x<left-PLAYER_HALF_WIDTH-eps)return false;
+    const edgeY=terrainEdgeHeight(left,-1);
+    return edgeY!==null&&Math.abs(edgeY-top)<eps&&Math.abs(y-terrainFloor(Math.min(x,left-eps)))<.025;
+}
+function groundContinuesFromEdge(edge,height,x){
+    const right=terrainEdgeHeight(edge,1);
+    return right!==null&&right>viewYMin+1e-7&&Math.abs(right-height)<1e-6&&terrainAt(x)!=='pit';
+}
 function updatePlayerBlockSupport(x, dt = 0, previousBaseY = null, previousX = x) {
     if (playerSlideBlockId !== null) {
         const slideBlock = activeBlocks().find(block => String(block.id) === String(playerSlideBlockId));
@@ -2358,6 +2377,12 @@ function updatePlayerBlockSupport(x, dt = 0, previousBaseY = null, previousX = x
                 return;
             }
         }
+        // Eine bündige Erdrampe oder ebene Erde beginnt an der Kante,
+        // nicht erst wenn der gesamte Körper den Block verlassen hat.
+        if(x>active.x+.5&&groundContinuesFromEdge(active.x+.5,top,x)){
+            playerSupportedBlockId=null;playerSlideBlockId=active.id;playerFreeY=terrainFloor(x);
+            playerFallVelocity=0;playerLastFunctionProbeX=x;return;
+        }
         if (blockOverlapsPlayerX(active, x))
             return;
         beginPlayerFall(active.y + .5);
@@ -2365,6 +2390,13 @@ function updatePlayerBlockSupport(x, dt = 0, previousBaseY = null, previousX = x
         return;
     }
     if(playerCurveIndex===null){
+        // Beim Überqueren der linken Blockkante zählt die ankommende
+        // Erdoberfläche, nicht der Boden unter dem Block.
+        const contact=activeBlocks().find(block=>{
+            const edge=block.x-.5;
+            return previousX<=edge+1e-8&&x>=edge-1e-8&&connectedGroundApproach(block,previousX,previousBaseY??playerFreeY);
+        });
+        if(contact){playerSupportedBlockId=contact.id;playerFallVelocity=0;playerLastFunctionProbeX=x;return;}
         const floor=terrainFloor(x);
         // Eine Schräge trägt die Figur kontinuierlich. Eine echte Stufe nach unten löst einen Fall aus.
         const change=floor-playerFreeY;
@@ -5355,6 +5387,7 @@ function collidedWithBlockSide() {
         const curve=playerCurveIndex===1?p:playerCurveIndex===2?p2:null;
         const left=block.x-.5;
         if(curve && curve.m>0 && playerX<=left+1e-7 && playerX>=left-PLAYER_HALF_WIDTH-1e-7 && Math.abs(evaluateFunction(curve,left)-(block.y+.5))<1e-6)return false;
+        if(connectedGroundApproach(block,playerX,baseY))return false;
         const overlapsX = playerX + PLAYER_HALF_WIDTH > block.x - .5 && playerX - PLAYER_HALF_WIDTH < block.x + .5;
         const overlapsY = baseY < block.y + .5 - .02 && headY > block.y - .5 + .02;
         return overlapsX && overlapsY;
@@ -5789,7 +5822,7 @@ const ADAPTIVE_HINTS={
 3:['Den Stern auf der linken Plattform erreichst du ohne Brücke. Suche zwei Sterne rechts davon.','Nutze (6 | 3) und (9 | 4). Setze anschließend einen Punkt in y = m · x + b ein.'],
 4:['Die Gerade fällt. Welches Vorzeichen muss m haben?','Vergleiche die Sterne bei x = 4 und x = 8. Bestimme b aus einem dieser Punkte.'],
 5:['Vergleiche die y-Koordinaten der Sterne. Ändert sich die Höhe?','Bei x = 7 und x = 9 liegen beide Sterne bei y = −1. Was folgt daraus für m und b?'],
-6:['Die beiden Sterngruppen liegen auf verschiedenen Geraden. Betrachte sie nacheinander.','Nutze für die erste Gerade x = 4 und x = 6, für die zweite x = 10 und x = 11.'],
+6:['Die erste Gerade führt nach unten, die zweite nach oben. Welches Vorzeichen hat jeweils m?','Nutze (4 | 3,5) und (6 | 2,5) für die erste Gerade sowie (10 | 1) und (11 | 1,5) für die zweite.'],
 7:['Die zweite Gerade ist steiler. Beide müssen am gemeinsamen Stern zusammentreffen.','Vergleiche (4 | 0) mit (6 | 1,5), danach (6 | 1,5) mit (8 | 4).'],
 8:['Die erste Gerade steigt, die zweite fällt. Beide führen durch den gemeinsamen Stern.','Für die erste Gerade eignen sich (2,5 | 2) und (5 | 3), für die zweite (5 | 3) und (9 | 0).'],
 9:['Die beiden Brücken sind voneinander getrennt. Nutze jeweils die Sterne auf einer Brücke.','Vergleiche die Punkte bei x = 2 und x = 4 bzw. x = 10 und x = 11.'],
@@ -8629,7 +8662,7 @@ let shareImportWarningTimer=0;
 function clearShareImportWarning(){clearTimeout(shareImportWarningTimer);sbEl('shareImport').classList.remove('invalid-share');sbEl('shareImport').removeAttribute('aria-invalid');}
 function flashShareImportWarning(){clearShareImportWarning();const field=sbEl('shareImport');field.classList.add('invalid-share');field.setAttribute('aria-invalid','true');shareImportWarningTimer=setTimeout(clearShareImportWarning,850);}
 sbEl('shareImport').addEventListener('input',clearShareImportWarning);
-function presetSandboxData(n){const d=LEVELS[n],terrain={},water=(d.basins||[]).map(b=>({x:(b.from+b.to)/2,surface:b.surface??DEFAULT_WATER_SURFACE}));for(let x=viewXMin;x<goalX;x++){const basin=d.basins?.find(b=>x>=b.from&&x<b.to);const h=basin?(basin.swimmable?-2:BASIN_DEATH_Y):0;const t=d.terrain?.[x]||[h,h];if(t[0]!==0||t[1]!==0)terrain[x]=[...t];}let id=1;const pipes=d.pipes.map(p=>({...p,id:id++,sandbox:true})),blocks=d.blocks.map(([x,y])=>({id:id++,x:x+.5,y:y+.5,sandbox:true})),coins=[];const add=(x,y)=>{if(!coins.some(c=>Math.hypot(c.x-x,c.y-y)<1e-7))coins.push({x,y,id:id++,hit:false,sandbox:true});};d.targets.forEach(t=>t.xs.forEach(x=>add(x,evaluateFunction(t,x))));(d.extraStars||[]).forEach(([x,y])=>add(x,y));return {description:'',functions:defaultFunctionsForContext('sandbox'),world:{terrain,water,pipes,blocks,coins,nextSandboxId:id}};}
+function presetSandboxData(n){const d=LEVELS[n],terrain={},water=(d.basins||[]).map(b=>({x:b.seedX??(b.from+b.to)/2,surface:b.surface??DEFAULT_WATER_SURFACE}));for(let x=viewXMin;x<goalX;x++){const basin=d.basins?.find(b=>x>=b.from&&x<b.to);const h=basin?(basin.swimmable?-2:BASIN_DEATH_Y):0;const t=d.terrain?.[x]||[h,h];if(t[0]!==0||t[1]!==0)terrain[x]=[...t];}let id=1;const pipes=d.pipes.map(p=>({...p,id:id++,sandbox:true})),blocks=d.blocks.map(([x,y])=>({id:id++,x:x+.5,y:y+.5,sandbox:true})),coins=[];const add=(x,y)=>{if(!coins.some(c=>Math.hypot(c.x-x,c.y-y)<1e-7))coins.push({x,y,id:id++,hit:false,sandbox:true});};d.targets.forEach(t=>t.xs.forEach(x=>add(x,evaluateFunction(t,x))));(d.extraStars||[]).forEach(([x,y])=>add(x,y));return {description:'',functions:defaultFunctionsForContext('sandbox'),world:{terrain,water,pipes,blocks,coins,nextSandboxId:id}};}
 const presetDialog=sbEl('presetLevelDialog');
 for(let n=1;n<=MAX_LEVEL;n++){const b=document.createElement('button');b.type='button';b.textContent='Level '+n;b.title=LEVELS[n].title;b.onclick=()=>{presetDialog.close();requestImportSlot(presetSandboxData(n),'preset');};sbEl('presetChoices').append(b);}
 sbEl('openPresetLevel').onclick=()=>{if(!presetDialog.open)presetDialog.showModal();};sbEl('closePresetLevel').onclick=()=>presetDialog.close();
