@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>M_08_LineareFunktionen_V105</title>
+<title>M_08_LineareFunktionen_V106</title>
 <style>
 :root { --ui-easing:cubic-bezier(.2,.75,.25,1); --ui-motion:.24s; --ui-fade:.18s; }
 * {
@@ -1342,7 +1342,7 @@ let despawnAnimations = [];
 let objectAppearances = [];
 const DESPAWN_DURATION = 460;
 const despawnDuration=item=>item.type==='flooded-cactus'?1000:DESPAWN_DURATION;
-const GAME_VERSION = 105;
+const GAME_VERSION = 106;
 document.title = `M_08_LineareFunktionen_V${GAME_VERSION}`;
 const STORAGE_PREFIX = 'rampenLineareFunktionenKl8V';
 const CONTEXT_STORAGE_KEY = STORAGE_PREFIX + GAME_VERSION;
@@ -4780,9 +4780,11 @@ function player() {
     // Spielfigur: gemeinsame Bewegung, Pose und Skin-Zeichnung.
     const celebratoryJump = celebrationMode === 'jump';
     const dancing = celebrationMode === 'dance';
-    const dancePhase = performance.now() / 185;
-    const hipSway = 0;
-    const danceTilt = 0;
+    // Siegestanz wie in den Sprungkurven: seitlicher Hüftschwung, sanfte Neigung
+    // und abwechselnde Fußhebung. Spielzeit statt Echtzeit hält die Pose in der Pause fest.
+    const dancePhase = dancing ? celebrationElapsed / 185 : 0;
+    const hipSway = dancing ? Math.sin(dancePhase) * 2.3 : 0;
+    const danceTilt = dancing ? Math.sin(dancePhase) * 4 : 0;
     const stationaryGroundPose = !running && !flagLowering && !celebratoryJump && !dancing && !attemptEnded && !deathLocked && playerMood === 'normal' &&
         playerFallAltitude === null && playerArrivalAltitude === null;
     const displayMood = deathLocked || playerMood==='hurt' ? 'dead' : dancing ? 'dancing' : playerMood;
@@ -4799,20 +4801,21 @@ function player() {
     const water=basinAt(playerX,altitude+1e-7);
     const underwater = !!water && altitude < water.surface;
     const walking = running && playerMood === 'normal' && !airborne && !dancing;
-    const step = walking ? Math.sin(playerX * 8) : 0;
-    const leftLift = Math.max(0, step) * 4;
-    const rightLift = Math.max(0, -step) * 4;
-    const stride=walking?-Math.cos(dancing?dancePhase*1.65:playerX*8)*8:0;
+    const step = dancing ? Math.sin(dancePhase * 1.65) : walking ? Math.sin(playerX * 8) : 0;
+    const liftHeight = dancing ? 3.2 : 4;
+    const leftLift = Math.max(0, step) * liftHeight;
+    const rightLift = Math.max(0, -step) * liftHeight;
+    const stride=walking?-Math.cos(playerX*8)*8:0;
     const lean=walking&&!dancing?clamp(6+Math.atan(slope)*180/Math.PI*.10,2,12):0;
     const baseY = sy(dancing ? 0 : altitude);
-    const x = Math.round(sx(playerX) - 20 + hipSway);
+    const x = dancing ? sx(playerX) - 20 + hipSway : Math.round(sx(playerX) - 20);
     const y = Math.round(baseY - 60);
     if (airborne && altitude >= 0) {
         const shadowWidth = Math.max(9, 28 - altitude * 4);
         el('ellipse', { cx: sx(playerX), cy: sy(0) + 7, rx: shadowWidth, ry: 4, fill: '#172033', opacity: .18 });
     }
     const deathY=clamp(y,23,H-60);
-    const g = el('g', { transform: `translate(${x},${dead?deathY:y})${dancing ? ` rotate(${danceTilt} 20 42)` : ''}`, 'aria-label': dead?'Spielfigur ausgeschieden':sad ? 'Die Spielfigur ist traurig, weil Sterne fehlen' : dancing ? 'Die Spielfigur tanzt zum Levelabschluss' : (airborne ? 'Spielfigur fällt oder springt' : 'Spielfigur läuft oder steht'), 'data-mood':displayMood,'data-pose':dead?'dead':sad?'sad':airborne?'airborne':walking?'walking':'standing','data-slope':slope });
+    const g = el('g', { transform: `translate(${x},${dead?deathY:y})${dancing ? ` rotate(${danceTilt} 20 42)` : ''}`, 'aria-label': dead?'Spielfigur ausgeschieden':sad ? 'Die Spielfigur ist traurig, weil Sterne fehlen' : dancing ? 'Die Spielfigur tanzt zum Levelabschluss' : (airborne ? 'Spielfigur fällt oder springt' : 'Spielfigur läuft oder steht'), 'data-mood':displayMood,'data-pose':dead?'dead':sad?'sad':airborne?'airborne':dancing?'dancing':walking?'walking':'standing','data-slope':slope });
     g.setAttribute('data-player-skin',playerSkin);
     const tipped=dead&&deathCause==='collision';
     const art=el('g',{transform:tipped?'translate(0,11) rotate(-68 20 43) scale(.92)':'', 'data-death-cause':dead?(deathCause||'boundary'):'none','data-death-posture':dead?(tipped?'tipped':'upright'):'none'},g);
@@ -4862,10 +4865,9 @@ function drawSkinArt(g,id,pose={}){
         shoe(3, 57.5);
         shoe(38, 57.5);
     } else if (dancing) {
-        const bob=Math.sin(dancePhase*1.3)*1.8;
-        limb(`M14 47 L16 ${54+bob}`, blue, 5.6);
-        limb(`M27 47 L24 ${54+bob}`, blue, 5.6);
-        shoe(16,57+bob);shoe(24,57+bob);
+        limb(`M14 47 L12 ${53-leftLift}`, blue, 5.6);
+        limb(`M27 47 L28 ${53-rightLift}`, blue, 5.6);
+        shoe(11,56-leftLift);shoe(29,56-rightLift);
     } else {
         const lx=16+stride,rx=24-stride,ly=footOffset(lx,leftLift),ry=footOffset(rx,rightLift);
         limb(`M14 47 L${lx} ${53+ly}`, blue, 5.6);
@@ -4956,10 +4958,10 @@ function drawSkinArt(g,id,pose={}){
         el('ellipse', { cx: 35, cy: 54.5, rx: 4.5, ry: 2.4, fill: skin, stroke: dark, 'stroke-width': 1.3 }, g);
     }
     else if (dancing) {
-        const bob=Math.sin(dancePhase*1.3)*1.7;
-        limb(`M13 45 L15 ${52+bob}`,5.5);limb(`M25 45 L23 ${52+bob}`,5.5);
-        el('ellipse',{cx:15,cy:54+bob,rx:6.5,ry:3,fill:skin,stroke:dark,'stroke-width':1.5},g);
-        el('ellipse',{cx:23,cy:54+bob,rx:6.5,ry:3,fill:skin,stroke:dark,'stroke-width':1.5},g);
+        // Originale Fußbewegung von Flo aus dem Sprungkurven-Spiel.
+        limb(`M13 45 L11 ${51-leftLift}`,5.5);limb(`M25 45 L27 ${51-rightLift}`,5.5);
+        el('ellipse',{cx:10,cy:53-leftLift,rx:6.5,ry:3,fill:skin,stroke:dark,'stroke-width':1.5},g);
+        el('ellipse',{cx:28,cy:53-rightLift,rx:6.5,ry:3,fill:skin,stroke:dark,'stroke-width':1.5},g);
     }
     else {
         const lx=15+stride,rx=23-stride,ly=footOffset(lx,leftLift),ry=footOffset(rx,rightLift);
@@ -5040,18 +5042,19 @@ function drawExtraSkin(g,id,{airborne=false,dancing=false,sad=false,dead=false,d
     const rect=(x,y,width,height,rx,fill)=>shape('rect',{x,y,width,height,rx,fill,stroke:dark,'stroke-width':1.5});
     const limb=(d,c,w=5)=>{path(d,'none',dark,w+2);path(d,'none',c,w);};
     if(fox){path('M15.7 42.5 Q6.6 41.8 -0.6 34.2 Q-6 42.1 0.8 49.8 Q7.8 54.4 16.1 46.9 Z','#d67a3f');path('M0.2 34.7 Q-4 41.6 1 48.4 L5.1 45.4 Q1.8 40.7 0.2 34.7 Z','#fff1d1');}
-    const legPairs=dancing?[[16,0,-1],[24,0,1]]:[[16,leftLift,-1],[24,rightLift,1]];
-    const danceBob=dancing?Math.sin(dancePhase*1.3)*1.8:0;
+    const legPairs=[[16,leftLift,-1],[24,rightLift,1]];
     for(const [x,lift,side] of legPairs){
-        const foot=dancing?x+(side<0?-1:1):x+(airborne?side*5:-side*stride),y=(dancing?56+danceBob:56-lift-clamp(slope*(foot-20),-12,12));
+        // Etwas breiterer Stand; bei der Prinzessin bleiben die Schuhe neben dem Kleid sichtbar.
+        const foot=dancing?20+side*(id==='princess'?10:9):x+(airborne?side*5:-side*stride),y=(dancing?56-lift:56-lift-clamp(slope*(foot-20),-12,12));
         limb(`M${x} 45 L${foot} ${y-2}`,robot?'#7f9eb1':fox?'#b65830':'#a65c99');oval(foot,y,6,3,robot?'#526a80':fox?'#75432d':'#794366');
     }
     g=el('g',{transform:`rotate(${lean} 20 46)`},g);
     const checking=displayMood==='checking';
-    const armY=bad?47:dancing?25+Math.sin(dancePhase)*4:airborne?28:43;
+    const armY=bad?47:dancing?26+Math.sin(dancePhase*1.15)*3:airborne?28:43;
     const rightY=checking?15:dancing?52-armY:armY;
     const swing=walking&&!dancing?stride*.58:0;
-    limb(`M10 34 Q4 35 ${4-swing} ${armY}`,body,4.5);limb(checking?`M30 34 Q39 27 34 15`:`M30 34 Q36 35 ${36+swing} ${rightY}`,body,4.5);
+    const elbowY=dancing?32:35;
+    limb(`M10 34 Q4 ${elbowY} ${4-swing} ${armY}`,body,4.5);limb(checking?`M30 34 Q39 27 34 15`:`M30 34 Q36 ${elbowY} ${36+swing} ${rightY}`,body,4.5);
     oval(4-swing,armY,3,3,face);oval(checking?34:36+swing,rightY,3,3,face);
     if(robot){rect(9,29,22,20,4,body);rect(14,35,12,9,2,'#436077');shape('circle',{cx:20,cy:39.5,r:2.6,fill:'#8df0b5'});rect(6,7,28,24,6,body);rect(9,11,22,15,4,'#243c4c');path('M20 7 V2','none',dark,2);oval(20,2,2.5,2.5,'#f6ce6b');}
     else if(fox){oval(20,39,11,11,body);oval(20,41,7,7,'#fff1d1','none');path('M6 19 L7 3 L18 13 M22 13 L33 3 L34 19',face);path('M9 13 L10 7 L15 14 M25 14 L30 7 L31 13','#f7d0b6','none');oval(20,22,15,12,face);path('M7 24 Q15 20 20 27 Q25 20 33 24 Q29 34 20 34 Q11 34 7 24 Z','#fff1d1','none');}
