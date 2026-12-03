@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light"><title>Faltspiel – Ganzrationale Funktionen</title>
+<style>
+:root{--ink:#172b3b;--muted:#60717e;--accent:#176c78;--accent2:#e8f4f4;--line:#dce4e8;--bg:#f4f7f8;--paper:#fff;--warn:#94600d;--warnbg:#fff8e9;--bad:#a73d38;--good:#24734c;--radius:15px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:16px}*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);padding:.62rem .85rem;font-weight:600;min-height:42px;transition:background .12s,border-color .12s}button:hover:not(:disabled){background:#edf4f5;border-color:#94b4b8}button:disabled{opacity:.42;cursor:not-allowed}button.primary{background:var(--accent);border-color:var(--accent);color:white}button.primary:hover:not(:disabled){background:#125762}button.danger{color:var(--bad)}button.small{font-size:.87rem;min-height:36px;padding:.4rem .65rem}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,svg:focus-visible{outline:3px solid #e1ab50;outline-offset:3px}input,select{min-width:0;padding:.58rem .65rem;background:white;color:var(--ink);border:1px solid #bfcdd2;border-radius:8px}input[aria-invalid=true]{border:2px solid var(--bad)}header{background:#fff;border-bottom:1px solid var(--line)}.head{max-width:1280px;margin:auto;padding:17px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;display:grid;place-items:center;background:var(--accent2);color:var(--accent);border-radius:12px;flex-shrink:0}.brand h1{font-size:1.13rem;margin:0;letter-spacing:-.025em}.brand p{margin:3px 0 0;color:var(--muted);font-size:.83rem}.head-actions{display:flex;gap:8px;align-items:center}.save{font-size:.76rem;color:var(--muted);text-align:right}main{max-width:1280px;margin:auto;padding:24px 24px 40px}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:26px}.step{display:flex;gap:9px;align-items:center;padding:11px 9px;border-radius:10px;color:var(--muted);font-size:.85rem;font-weight:600;border:1px solid transparent}.step .num{border-radius:50%;width:28px;height:28px;display:grid;place-items:center;background:#e6ecef;flex-shrink:0;font-size:.81rem}.step.active{background:white;border-color:#a8cdcf;color:var(--accent)}.step.active .num{background:var(--accent);color:white}.step.done .num{background:#dcebe6;color:#316c52}.intro{margin-bottom:20px}.eyebrow{font-size:.77rem;letter-spacing:.07em;color:var(--accent);font-weight:750;text-transform:uppercase;margin:0 0 7px}.intro h2{font-size:clamp(1.55rem,3vw,2.1rem);letter-spacing:-.04em;margin:0 0 8px;line-height:1.15}.intro p{max-width:850px;margin:0;line-height:1.55;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);gap:18px;align-items:start}.layout.equal{grid-template-columns:1fr 1fr}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0;box-shadow:0 2px 6px #18344206}.panel h3{margin:0 0 10px;font-size:1.02rem}.panel p{line-height:1.5}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.panel-head h3{margin:0}.muted{color:var(--muted);font-size:.87rem}.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.tools label{display:flex;gap:6px;align-items:center;font-size:.83rem;color:var(--muted)}.tools select{padding:.37rem;font-size:.85rem}.graph{display:block;width:100%;height:auto;overflow:visible;background:#fff;border:1px solid var(--line);border-radius:10px;user-select:none;-webkit-user-select:none;touch-action:pan-y}.graph.editable{touch-action:none;cursor:crosshair}.graph text{font-family:system-ui,sans-serif;fill:#536775;font-size:15px;pointer-events:none}.graph .curve{fill:none;stroke:var(--accent);stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round}.graph .empty-text{fill:#81919c;font-size:20px}.graph-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;min-height:22px;margin-top:8px;font-size:.81rem;color:var(--muted)}.hint{background:var(--accent2);border-radius:10px;padding:12px 14px;line-height:1.5;font-size:.9rem}.warning{background:var(--warnbg);color:#745015;border-radius:9px;padding:10px 12px;font-size:.88rem;line-height:1.5}.warning:empty{display:none}.error{color:var(--bad);font-size:.85rem;margin:6px 0;line-height:1.4}.error:empty{display:none}.guide{margin:0;padding-left:1.25rem;line-height:1.65;font-size:.93rem}.guide li+li{margin-top:7px}.tasknote{margin:12px 0 0}.divider{height:1px;background:var(--line);margin:16px 0}.footer-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}.footer-actions p{margin:0;color:var(--muted);font-size:.85rem;max-width:650px}.footer-actions button{padding:.8rem 1.15rem}.answer-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer-card{border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}.answer-card.invalid{border-color:var(--bad)}.answer-title{font-size:.88rem;font-weight:700;line-height:1.25;margin:0 0 9px}.answer-card .sub{font-size:.75rem;color:var(--muted);margin:0 0 8px}.entry-row{display:flex;align-items:center;gap:5px;margin:5px 0}.entry-row input{width:100%;min-width:0;padding:.48rem .45rem;font-size:.9rem}.entry-row .pair{display:flex;align-items:center;gap:4px;flex:1;min-width:0;color:var(--muted)}.entry-row .pair input{flex:1}.entry-row button{padding:.25rem .4rem;min-height:32px;min-width:30px;font-weight:500}.entry-row .single{flex:1;min-width:0}.entry-row .axis{font-size:.84rem;color:var(--muted);white-space:nowrap}.entry-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.entry-actions label{font-size:.82rem;display:flex;align-items:center;gap:5px;cursor:pointer}.entry-actions input{accent-color:var(--accent);width:17px;height:17px}.answer-read{display:grid;grid-template-columns:1fr 1fr;gap:10px}.read-cell{background:#f5f8f9;border-radius:9px;padding:10px 12px;min-width:0}.read-cell .name{display:block;font-size:.79rem;color:var(--muted);margin-bottom:5px}.read-cell strong{display:block;overflow-wrap:anywhere;font-size:.94rem;font-weight:650}.handoff{max-width:570px;text-align:center;margin:48px auto;padding:36px 26px}.handoff .fold{width:76px;height:76px;display:grid;place-items:center;background:var(--accent2);border-radius:22px;margin:0 auto 20px;color:var(--accent)}.handoff h2{font-size:1.65rem;letter-spacing:-.035em;margin:0 0 10px}.handoff p{color:var(--muted);line-height:1.6;margin:0 0 18px}.handoff .primary{margin-top:7px}.handoff .eyebrow{color:var(--accent);margin-bottom:7px}.compare-wrap{margin-top:18px}.compare{border-collapse:collapse;width:100%;font-size:.9rem}.compare th,.compare td{padding:10px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}.compare th{font-size:.79rem;color:var(--muted);font-weight:650}.compare td:first-child{font-weight:650}.match{color:var(--good);font-weight:650}.diff{color:var(--warn);font-weight:650}.status{display:inline-block;font-size:.78rem;white-space:nowrap}.score{font-size:1.35rem;font-weight:700;color:var(--accent);letter-spacing:-.03em}.result-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.table-scroll{overflow:auto}.details{margin-top:16px}.details summary{cursor:pointer;font-weight:650;color:var(--accent)}.details p{font-size:.86rem;color:var(--muted)}.legend{font-size:.8rem;color:var(--muted);margin:4px 0 10px}.overlay{position:fixed;inset:0;background:#112c3b66;z-index:10;display:grid;place-items:center;padding:20px}.dialog{width:min(100%,480px);background:white;border-radius:15px;padding:24px;box-shadow:0 12px 50px #122b3b33}.dialog h2{margin:0 0 10px;font-size:1.25rem}.dialog p{line-height:1.55;color:var(--muted);margin:0 0 18px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.welcome{max-width:740px;margin:32px auto}.welcome h2{font-size:2rem;letter-spacing:-.04em;margin:6px 0 12px}.welcome p{color:var(--muted);line-height:1.6}.welcome .how{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.how div{background:#f5f8f9;border-radius:10px;padding:12px;font-size:.9rem;line-height:1.45}.how b{display:block;margin-bottom:4px}.welcome .primary{width:100%;margin-top:8px}.notice{font-size:.8rem;color:var(--muted);margin-top:12px;text-align:center}.sticky{position:sticky;top:12px}.hidden{display:none!important}@media(max-width:1000px){.layout,.layout.equal{grid-template-columns:1fr}.sticky{position:static}.answer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.step{font-size:.77rem;padding:8px 5px}.step .num{width:25px;height:25px}}@media(max-width:600px){main{padding:16px 12px 28px}.head{padding:12px}.brand h1{font-size:.99rem}.brand p{font-size:.72rem}.logo{width:35px;height:35px}.save{display:none}.save.failed{display:block;font-size:.63rem;max-width:65px;color:var(--warn)}.head-actions button{font-size:.78rem;padding:.4rem .55rem}.steps{gap:4px;margin-bottom:18px}.step{flex-direction:column;gap:4px;text-align:center;font-size:.67rem;padding:6px 2px;line-height:1.2}.step .num{width:23px;height:23px}.panel{padding:12px}.answer-grid{grid-template-columns:1fr}.answer-read{grid-template-columns:1fr 1fr}.footer-actions button{width:100%}.handoff{margin:20px auto;padding:24px 16px}.welcome .how{grid-template-columns:1fr}.compare{min-width:530px}.tools button{font-size:.79rem}.graph text{font-size:22px}.graph .empty-text{font-size:25px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media print{header,.steps,.footer-actions,.tools,.coord,.notice,.head-actions{display:none!important}body,main{background:white;padding:0}.panel{break-inside:avoid;box-shadow:none}.layout.equal{grid-template-columns:1fr 1fr}.compare{min-width:0}.details{display:none}}
+/* UI-Familie: Lineare Funktionen modellieren V109. The exercise-specific
+   layout is retained; no game-world decorations are used. */
+:root{--ink:#172033;--muted:#536078;--accent:#1d4ed8;--accent2:#eff6ff;--line:#cbd5e1;--bg:#eef5ff;--paper:#fff;--radius:14px;--warn:#92400e;--warnbg:#fffbeb;--bad:#dc2626;--good:#166534;--ui-easing:cubic-bezier(.2,.75,.25,1);font-family:Arial,sans-serif}
+body{font-family:Arial,sans-serif;background:var(--bg)}header{background:transparent;border:0}.head{max-width:1400px;padding:18px 18px 0;align-items:flex-start}.brand h1{font-size:clamp(1.35rem,2.4vw,2rem);letter-spacing:normal;line-height:1.15}.head-actions{align-items:flex-start;flex-shrink:0;gap:7px}.head-actions button{padding:9px 12px;min-height:0;font-size:16px;line-height:1.2;white-space:nowrap;color:#fff;background:#1d4ed8;border-color:transparent}.head-actions #help-button,.secondary{background:#64748b;color:#fff;border-color:transparent}.head-actions #help-button:hover,.secondary:hover:not(:disabled){background:#475569;color:#fff}.head-actions #reset-button:hover{background:#1e40af}.save{align-self:center;font-size:12px}main{max-width:1400px;padding:16px 18px 32px}.layout{grid-template-columns:minmax(0,1.7fr) minmax(320px,.8fr);gap:16px}.layout.equal{grid-template-columns:repeat(2,minmax(0,1fr))}.read-layout{grid-template-columns:minmax(0,1.35fr) minmax(370px,1fr)}.panel{padding:14px;box-shadow:0 5px 18px #1e325014}.panel h3{font-size:1.05rem}.intro{margin-bottom:14px}.intro h2{font-size:clamp(1.3rem,2.3vw,1.65rem);letter-spacing:normal;margin-bottom:5px}.intro p{line-height:1.4}.eyebrow{font-size:13px;font-weight:bold;text-transform:none;letter-spacing:normal}.steps{gap:7px;margin-bottom:16px}.step{padding:9px 10px;border:1px solid #cbd5e1;background:#f8fafc;border-radius:9px}.step.active{background:#eff6ff;color:#1e3a8a;border-color:#2563eb;box-shadow:0 0 0 2px #bfdbfe}.step.done .num{background:#dcfce7;color:#166534}.step .num{background:#e2e8f0}.step.active .num{background:#1d4ed8}.hint{border:1px solid #93c5fd;background:#eff6ff;padding:10px 12px}.hint strong{color:#1e3a8a;display:inline-block;margin-bottom:2px}.answer-card{background:#f8fafc}.read-cell,.how div{background:#f8fafc;border:1px solid #e2e8f0}.welcome h2,.handoff h2{letter-spacing:normal}.score{letter-spacing:normal}.graph{border-color:#cbd5e1;border-radius:10px;background:#fff}.graph text{font-family:Arial,sans-serif;fill:#536078}.graph .curve{stroke:#7c3aed;stroke-width:3.7}.ink-preview{fill:none;stroke:#7c3aed;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.graph .empty-text{fill:#64748b}.graph-head-actions{display:flex;align-items:center;gap:10px}.drawing-tools{gap:7px;display:flex;align-items:center;margin-bottom:9px}.tool-modes,.history-tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.drawing-tools button{margin:0;min-height:42px;padding:8px 9px;font-size:13px;font-weight:bold;white-space:nowrap}.tool-choice{display:flex;align-items:center;justify-content:center;gap:6px;border:2px solid #cbd5e1;background:white;color:#172033}.tool-choice svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tool-choice.active{border-color:#2563eb;background:#eff6ff;box-shadow:0 0 0 2px #bfdbfe;color:#1e3a8a}.tool-choice:hover:not(:disabled){background:#f1f5f9}.history-button{background:#e2e8f0;color:#334155;border:1px solid #cbd5e1}.history-button:hover:not(:disabled){background:#cbd5e1}.delete-button{background:#dc2626;color:white!important;border-color:#dc2626}.delete-button:hover:not(:disabled){background:#b91c1c;border-color:#b91c1c}.delete-button:disabled{background:#94a3b8;border-color:#94a3b8;opacity:.75}.graph-foot{font-size:13px;line-height:1.35;min-height:20px}.graph-foot #cursor-position{font-variant-numeric:tabular-nums;white-space:nowrap}.guide-panel p{font-size:15px}.dialog{border:1px solid #cbd5e1;box-shadow:0 20px 60px #0f172a40}.overlay{background:#0f172a80}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}.graph.editable:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}button.primary:hover:not(:disabled){background:#1e40af}.graph.editable{touch-action:none;overscroll-behavior:contain}.read-layout>.sticky{position:sticky;top:8px}.layout.equal>.sticky{position:static}
+@media(min-width:901px){.draw-layout>.editor-panel{position:sticky;top:8px}.drawing-tools{align-items:flex-start}.tool-modes{flex:0 0 auto}.history-tools{flex:0 0 auto}}
+@media(max-width:1100px){.save{display:none}.save.failed{display:block;color:#92400e}}
+@media(max-width:900px){.layout,.layout.equal,.read-layout{grid-template-columns:minmax(0,1fr)}.read-layout>.sticky{top:0;z-index:3;padding:8px}.read-layout>.sticky .graph{max-height:37dvh}.read-layout>.sticky>p{margin-top:6px}.head{padding:12px 12px 0}.head-actions button{font-size:13px;padding:9px 10px}main{padding:12px 12px 24px}.step{font-size:12px;padding:7px 5px}}
+@media(max-width:600px){.head{flex-wrap:wrap;align-items:center;gap:8px}.brand{min-width:0}.brand h1{font-size:1.28rem}.head-actions{margin-left:auto}.head-actions button{font-size:12px;padding:7px 9px}.steps{margin-bottom:13px;gap:4px}.step{font-size:10px;padding:6px 2px}.panel{padding:10px}.drawing-tools{gap:6px}.tool-modes{display:grid;grid-template-columns:1fr 1.25fr;width:100%}.history-tools{flex:1;gap:4px}.drawing-tools button{font-size:11px;padding:6px 5px;min-height:40px}.tool-choice svg{width:17px;height:17px}.graph-foot{font-size:11px}.graph-head-actions{gap:6px}.graph-head-actions button{font-size:11px;padding:5px 7px;min-height:32px}.read-layout>.sticky .graph{max-height:33dvh}.read-layout>.sticky .panel-head{margin-bottom:6px}.read-layout>.sticky>p{font-size:11px}}
+@media(hover:none) and (pointer:coarse){.drawing-tools button{min-height:44px}.entry-row input{font-size:16px;min-height:44px}.entry-row button{min-height:40px;min-width:36px}.graph.editable{cursor:default}}
+@media(max-height:500px){.read-layout>.sticky,.draw-layout>.editor-panel{position:static}}
+@media print{.read-layout>.sticky,.draw-layout>.editor-panel{position:static}.graph-head-actions button{display:none}.layout.equal{grid-template-columns:1fr 1fr}.panel{box-shadow:none}}
+
+
+@media(max-width:600px){.drawing-tools .history-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;flex:0 0 100%;gap:5px}.history-tools button{width:100%;white-space:normal;line-height:1.15;min-height:40px}.graph-foot{min-height:18px}.graph.editable{border-color:#cbd5e1}}
+@media(max-height:500px) and (orientation:landscape){}
+
+:root{--ui-motion:.24s;--ui-fade:.18s}
+.sidebarIntroHeader {display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0;padding:9px 10px;border:1px solid #dbe4f0;border-radius:10px;background:#f8fafc;color:#172033;font:inherit;font-weight:700;text-align:left;cursor:pointer;transition:background .15s,border-color .15s;}
+.sidebarIntroHeader:hover {background:#eff6ff;border-color:#93c5fd;}
+.sidebarIntroHeading {margin:0;font-size:22px;}
+.sidebarIntroToggle {flex:0 0 21px;width:21px;height:21px;color:#475569;transition:transform var(--ui-motion) var(--ui-easing);pointer-events:none;}
+.sidebarIntroHeader[aria-expanded="false"] .sidebarIntroToggle {transform:rotate(-90deg);}
+.sidebarIntroBody {display:grid;grid-template-rows:1fr;min-height:0;opacity:1;transform:translateY(0);transition:grid-template-rows var(--ui-motion) var(--ui-easing),opacity var(--ui-fade) ease,transform var(--ui-motion) var(--ui-easing);}
+.sidebarIntroBody.is-collapsed {grid-template-rows:0fr;opacity:0;transform:translateY(-3px);pointer-events:none;}
+.sidebarIntroInner {min-height:0;overflow:hidden;}
+.sidebarIntroText {padding:8px 0 10px;}
+
+/* Matching blue accordion cards, with the V109 transition mechanics. */
+.fold-section{margin-top:10px;border:1px solid #93c5fd;border-radius:10px;background:#eff6ff;overflow:hidden}
+.fold-section .sidebarIntroHeading{font-size:15px}
+.fold-section .sidebarIntroHeader{color:#1e3a8a;background:transparent;border:0;border-radius:0;padding:10px 12px;min-height:42px}
+.fold-section .sidebarIntroHeader:hover{background:#dbeafe}
+.fold-section .sidebarIntroHeader:focus-visible{outline-offset:-3px}
+.fold-section .sidebarIntroText{padding:0 12px 12px;font-size:14px;line-height:1.55}
+.fold-section .guide{margin:0}
+.fold-section .sidebarIntroText>p:first-child{margin-top:0}
+.steps{grid-template-columns:repeat(var(--step-count,5),minmax(0,1fr))}
+.result-graphs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px;align-items:start}
+.result-graphs .sticky{position:static}
+.player-picker{border:0;padding:0;margin:20px 0 8px;min-width:0}.player-picker legend{font-weight:700;margin-bottom:8px}.player-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.player-option{position:relative;cursor:pointer}.player-option input{position:absolute;opacity:0;width:1px;height:1px}.player-option span{display:block;text-align:center;border:1px solid #cbd5e1;background:#f8fafc;border-radius:9px;padding:12px 6px;font-weight:700}.player-option input:checked+span{background:#dbeafe;border-color:#1d4ed8;color:#1d4ed8}.player-option input:focus-visible+span{outline:3px solid #f59e0b;outline-offset:2px}
+@media(max-width:600px){.steps{grid-template-columns:repeat(var(--step-count,5),minmax(0,1fr))}.step span:last-child{font-size:9px;overflow-wrap:anywhere}.answer-grid,.answer-read{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.answer-card{padding:7px}.answer-card .entry-row{gap:2px}.answer-card .entry-row .pair{gap:2px}.answer-card .entry-row input{padding:6px 3px}.answer-card .entry-row button{min-width:25px;padding:4px}.answer-card .entry-actions{gap:5px}.answer-title{font-size:12px}.answer-card .sub{font-size:11px}}
+@media(max-width:360px){.answer-card .entry-row .pair input{font-size:12px}.answer-card .entry-row button{min-width:22px}.step span:last-child{font-size:8px}}
+
+/* V4: auxiliary ink and unified result accordions. */
+.helper-ink{fill:none;stroke:#64748b;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;opacity:.85}
+.helper-dot{fill:#64748b;pointer-events:none;opacity:.85}
+.unequal{color:#b91c1c;font-weight:650}.diff{color:#b45309;font-weight:650}.match{color:#166534}
+.result-sections{margin-top:16px}.result-sections .fold-section{margin-top:12px}.result-sections .sidebarIntroText{padding:10px 12px 14px;background:white}.result-sections .sidebarIntroHeader{font-size:16px}.result-sections .compare{font-size:14px}.result-sections .score{font-size:16px}.result-sections .legend{line-height:1.5}.result-sections .result-graphs{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+@media(min-width:901px){.tool-modes,.history-tools{flex:0 1 auto;min-width:0}}
+@media(max-width:600px){.tool-modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.tool-modes button{white-space:normal;line-height:1.15;min-width:0;gap:3px}.tool-modes svg{flex-shrink:0;width:15px;height:15px}.drawing-tools .history-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.result-sections .sidebarIntroBody.is-collapsed{grid-template-rows:1fr;opacity:1;transform:none}.result-sections .sidebarIntroInner{overflow:visible}.result-sections .sidebarIntroToggle{display:none}.result-sections .fold-section{break-inside:auto}}
+
+/* V6: consistent compact graph controls and justified prose. */
+body{ text-align:justify; text-justify:inter-word; }
+p,li,.hint,.warning,.error,.how div,.sidebarIntroText,.dialog p,.footer-actions p,.graph-foot #draw-hint,.compare td,.compare th,.read-cell .name,.read-cell strong,.answer-title,.answer-card .sub,.intro p,.handoff p,.notice,.sidebarIntroHeader{ text-align:justify;hyphens:auto;overflow-wrap:break-word; }
+/* Numeric labels, form entries and controls retain their functional alignment. */
+button,.step,.player-option span{text-align:center}
+input,select{text-align:left}
+.sidebarIntroHeader{text-align:justify}
+.drawing-tools{--tool-size:36px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.drawing-tools .tool-modes,.drawing-tools .history-tools{display:flex;flex:0 0 auto;align-items:center;gap:5px;width:auto;flex-wrap:nowrap;min-width:0}
+.drawing-tools button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 var(--tool-size);width:var(--tool-size);min-width:var(--tool-size);max-width:var(--tool-size);height:var(--tool-size);min-height:var(--tool-size);padding:0;gap:0;line-height:1;border-radius:8px}
+.drawing-tools button svg{display:block;width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+@media(max-width:600px){.drawing-tools{gap:7px}.drawing-tools .tool-modes,.drawing-tools .history-tools{gap:4px}}
+@media(hover:none) and (pointer:coarse){.drawing-tools{--tool-size:44px}.drawing-tools button svg{width:21px;height:21px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><div><h1>Faltspiel – Ganzrationale Funktionen</h1></div></div><div class="head-actions"><button id="reset-button" class="small" type="button">Neues Spiel</button><button id="help-button" class="small" type="button">Hilfe ⓘ</button></div></div></header>
+<main id="app"></main><div id="modal-root"></div><div class="sr-only" id="announcer" aria-live="polite"></div>
+<script>
+'use strict';
+/* ===============================================================
+   Faltspiel V6 – offline, ohne Bibliotheken.
+   1. Konstanten, Datenmodell, Persistenz
+   2. Mathematisches Skizzenmodell (monotone Hermite-Interpolation)
+   3. Freihandmodell und Grapheneditor (SVG, Pointer Events, Undo/Redo)
+   4. Strukturierte Antworten und Vergleich
+   5. Spielablauf, Dialoge und Rendering
+   =============================================================== */
+const VERSION=6, STORAGE='M_EF_FaltspielGanzrationaleFunktionen_V6', MAX_POINTS=600, MAX_ROWS=20, MAX_MARKS=200, MAX_MARK_POINTS=600;
+const XMIN=-10,XMAX=10,YMIN=-5,YMAX=5, EPS=1e-8;
+const FIELDS=[
+ {key:'roots',label:'Schnittpunkte mit der x-Achse',kind:'x',multi:true},
+ {key:'yIntercept',label:'Schnittpunkt mit der y-Achse',kind:'y',multi:false},
+ {key:'highs',label:'Hochpunkte',kind:'pair',multi:true},
+ {key:'lows',label:'Tiefpunkte',kind:'pair',multi:true},
+ {key:'minima',label:'Lokale Minima',kind:'value',multi:true},
+ {key:'maxima',label:'Lokale Maxima',kind:'value',multi:true},
+ {key:'globalMin',label:'Globales Minimum',kind:'value',multi:false},
+ {key:'globalMax',label:'Globales Maximum',kind:'value',multi:false}
+];
+// One alternating work step per player; the final review is a separate step.
+function phasePlan(count){return Array.from({length:count},(_,i)=>({number:i+1,index:Math.floor(i/2),kind:i===0?'initial':i%2?'describe':'reconstruct',label:i===0?'Zeichnen':i%2?'Beschreiben':'Rekonstruieren'}));}
+const reviewPhase=()=>state.players+1;
+const currentTask=()=>phasePlan(state.players)[state.phase-1];
+const $=(id)=>document.getElementById(id), clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), copy=(v)=>JSON.parse(JSON.stringify(v));
+const escapeHTML=(v)=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,d=2)=>{const a=Math.round((n+Number.EPSILON)*10**d)/10**d;return (Object.is(a,-0)?0:a).toLocaleString('de-DE',{maximumFractionDigits:d,useGrouping:false});};
+function blankRow(f){return f.kind==='pair'?['','']:[''];}
+function blankAnswers(){return Object.fromEntries(FIELDS.map(f=>[f.key,{none:false,rows:[blankRow(f)]}]));}
+function fresh(players=4){return {version:VERSION,players,phase:0,handoff:false,graphs:Array.from({length:Math.ceil(players/2)},()=>[]),marks:Array.from({length:Math.ceil(players/2)},()=>[]),answers:Array.from({length:Math.floor(players/2)},blankAnswers)};}
+function validPoint(p){return p&&typeof p.x==='number'&&typeof p.y==='number'&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=XMIN&&p.x<=XMAX&&p.y>=YMIN&&p.y<=YMAX;}
+function validMarks(marks){return Array.isArray(marks)&&marks.length<=MAX_MARKS&&marks.every(stroke=>Array.isArray(stroke)&&stroke.length>=1&&stroke.length<=MAX_MARK_POINTS&&stroke.every(validPoint));}
+function isState(s){return s&&s.version===VERSION&&[4,5,6].includes(s.players)&&Number.isInteger(s.phase)&&s.phase>=0&&s.phase<=s.players+1&&typeof s.handoff==='boolean'&&(!s.handoff||s.phase>=2)&&Array.isArray(s.graphs)&&s.graphs.length===Math.ceil(s.players/2)&&s.graphs.every(g=>Array.isArray(g)&&g.length<=MAX_POINTS&&g.every((p,i)=>validPoint(p)&&(!i||p.x-g[i-1].x>EPS)))&&Array.isArray(s.marks)&&s.marks.length===s.graphs.length&&s.marks.every(validMarks)&&Array.isArray(s.answers)&&s.answers.length===Math.floor(s.players/2)&&s.answers.every(a=>a&&FIELDS.every(f=>{let b=a[f.key];return b&&typeof b.none==='boolean'&&Array.isArray(b.rows)&&b.rows.length>=1&&b.rows.length<=MAX_ROWS&& (f.multi||b.rows.length===1)&&b.rows.every(r=>Array.isArray(r)&&r.length===blankRow(f).length&&r.every(v=>typeof v==='string'&&v.length<=60));}));}
+let storageOK=true, state=fresh(), loadNotice='';
+try{let raw=localStorage.getItem(STORAGE);if(raw){try{let s=JSON.parse(raw);if(isState(s))state=s;else loadNotice='Ein alter oder beschädigter Spielstand wurde verworfen.';}catch{loadNotice='Ein beschädigter Spielstand wurde verworfen.';}}}catch{storageOK=false;}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify(state));storageOK=true;}catch{storageOK=false;}}
+function announce(t){$('announcer').textContent=t;}
+function parseNumber(s){s=String(s).trim().replace(/−/g,'-').replace(/,/g,'.');if(!s)return null;const re=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;let a=s.split('/');if(a.length>2||!a.every(x=>re.test(x.trim())))return NaN;let n=a.length===2?Number(a[0])/Number(a[1]):Number(a[0]);return Number.isFinite(n)&&Math.abs(n)<=1e9?n:NaN;}
+/* Mathematisches Modell: monotone kubische Hermite-Segmente. Die
+   linearen Endfortsetzungen kodieren nur die qualitative Skizze. */
+function model(points){const n=points.length;if(n<2)return null;const h=[],d=[],m=[];for(let i=0;i<n-1;i++){h[i]=points[i+1].x-points[i].x;d[i]=(points[i+1].y-points[i].y)/h[i];}m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++){if(d[i-1]*d[i]<=0)m[i]=0;else{let w1=2*h[i]+h[i-1],w2=h[i]+2*h[i-1];m[i]=(w1+w2)/(w1/d[i-1]+w2/d[i]);}}
+ // Fritsch-Carlson limiter, including extreme spacing ratios.
+ for(let i=0;i<n-1;i++){if(Math.abs(d[i])<EPS){m[i]=m[i+1]=0;continue;}let a=m[i]/d[i],b=m[i+1]/d[i],r=Math.hypot(a,b);if(r>3){let t=3/r;m[i]=t*a*d[i];m[i+1]=t*b*d[i];}}
+ function at(x){if(x<=points[0].x)return points[0].y+(x-points[0].x)*m[0];if(x>=points[n-1].x)return points[n-1].y+(x-points[n-1].x)*m[n-1];let i=0;while(i<n-2&&points[i+1].x<x)i++;return segment(i,x);}
+ function segment(i,x){let t=(x-points[i].x)/h[i],t2=t*t,t3=t2*t;return (2*t3-3*t2+1)*points[i].y+(t3-2*t2+t)*h[i]*m[i]+(-2*t3+3*t2)*points[i+1].y+(t3-t2)*h[i]*m[i+1];}
+ return {points,h,d,m,at,segment};}
+function uniqueNumbers(a,tol=EPS){return a.slice().sort((x,y)=>x-y).filter((v,i,s)=>!i||Math.abs(v-s[i-1])>tol);}
+function characteristics(points){const f=model(points);if(!f)return null;const {d,m}=f, n=points.length, highs=[],lows=[],roots=[];let flat=d.some(v=>Math.abs(v)<EPS);for(let i=1;i<n-1;i++){if(d[i-1]>EPS&&d[i]<-EPS)highs.push([points[i].x,points[i].y]);if(d[i-1]<-EPS&&d[i]>EPS)lows.push([points[i].x,points[i].y]);}
+ for(let i=0;i<n;i++)if(Math.abs(points[i].y)<EPS)roots.push(points[i].x);
+ for(let i=0;i<n-1;i++){let p=points[i],q=points[i+1];if(p.y*q.y<0){let a=p.x,b=q.x;for(let k=0;k<55;k++){let c=(a+b)/2;if(f.segment(i,c)*p.y>0)a=c;else b=c;}roots.push((a+b)/2);}}
+ if(Math.abs(m[0])>EPS){let x=points[0].x-points[0].y/m[0];if(x<points[0].x-EPS)roots.push(x);}if(Math.abs(m[n-1])>EPS){let x=points[n-1].x-points[n-1].y/m[n-1];if(x>points[n-1].x+EPS)roots.push(x);}
+ let leftUp=d[0]<-EPS,rightUp=d[n-2]>EPS,leftDown=d[0]>EPS,rightDown=d[n-2]<-EPS;
+ let allRoots=uniqueNumbers(roots),outside=allRoots.filter(x=>x<XMIN-EPS||x>XMAX+EPS);
+ return {flat,ends:[leftUp?'up':leftDown?'down':'flat',rightUp?'up':rightDown?'down':'flat'],outside,extrema:highs.length+lows.length,values:{roots:allRoots.map(x=>[x]),yIntercept:[[f.at(0)]],highs,lows,maxima:uniqueNumbers(highs.map(p=>p[1])).map(v=>[v]),minima:uniqueNumbers(lows.map(p=>p[1])).map(v=>[v]),globalMax:leftDown&&rightDown&&highs.length?[[Math.max(...highs.map(p=>p[1]))]]:[],globalMin:leftUp&&rightUp&&lows.length?[[Math.min(...lows.map(p=>p[1]))]]:[]}};
+}
+function graphIssues(points,first){let hard=[],soft=[];let c=characteristics(points);if(!c){hard.push('Zeichne zuerst einen zusammenhängenden Graphen.');return {hard,soft};}if(c.flat)hard.push('Die Skizze enthält ein waagerechtes Teilstück. Zeichne es leicht gekrümmt oder steigend bzw. fallend.');if(c.outside.length)(first?hard:soft).push('Die Endfortsetzung würde außerhalb des Rasters die x-Achse schneiden. Korrigiere den Verlauf an den Enden.');if(first&&![3,4].includes(c.extrema))hard.push('Die Skizze muss genau drei oder vier Extrempunkte besitzen.');if(!first&&![3,4].includes(c.extrema))soft.push('Diese Skizze besitzt nicht drei oder vier Extrempunkte. Überprüfe, ob sie zu den Angaben passt.');if(c.values.yIntercept[0][0]<YMIN-EPS||c.values.yIntercept[0][0]>YMAX+EPS)(first?hard:soft).push('Der Schnittpunkt mit der y-Achse liegt außerhalb des sichtbaren Rasters.');return {hard,soft};}
+/* SVG: coordinates in mathematical units, identical grid in all phases. */
+const G={x:56,y:25,w:880,h:440,W:992,H:500,s:44};
+const sx=x=>G.x+(x-XMIN)*G.s,sy=y=>G.y+(YMAX-y)*G.s;
+const loc=p=>`${sx(p.x).toFixed(3)},${sy(p.y).toFixed(3)}`;
+let svgSeq=0;
+function graphMarkup(points,editable=false,id=''){let uid='g'+(++svgSeq),grid='';for(let x=XMIN;x<=XMAX;x++){grid+=`<line x1="${sx(x)}" y1="${sy(YMAX)}" x2="${sx(x)}" y2="${sy(YMIN)}" stroke="${x===0?'#687d88':'#e0e6e9'}" stroke-width="${x===0?1.6:1}"/>`;if(x%2===0&&x!==0)grid+=`<text x="${sx(x)}" y="${sy(0)+18}" text-anchor="middle" style="paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round">${x}</text>`;}for(let y=YMIN;y<=YMAX;y++){grid+=`<line x1="${sx(XMIN)}" y1="${sy(y)}" x2="${sx(XMAX)}" y2="${sy(y)}" stroke="${y===0?'#687d88':'#e0e6e9'}" stroke-width="${y===0?1.6:1}"/>`;if(y%2===0&&y!==0)grid+=`<text x="${sx(0)-9}" y="${sy(y)+5}" text-anchor="end" style="paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round">${y}</text>`;}
+return `<svg ${id?`id="${id}"`:''} class="graph ${editable?'editable':''}" viewBox="0 0 ${G.W} ${G.H}" ${editable?'tabindex="0" role="group" aria-label="Grapheneditor. Zeichne mit gedrückter Maustaste, Finger oder Stift von links nach rechts oder umgekehrt."':'role="img" aria-label="Skizzierter Funktionsgraph"'}><defs><clipPath id="${uid}"><rect x="${G.x}" y="${G.y}" width="${G.w}" height="${G.h}"/></clipPath></defs><rect x="${G.x}" y="${G.y}" width="${G.w}" height="${G.h}" fill="#fff"/>${grid}<path d="M${sx(XMAX)},${sy(0)}h15l-7,-4m7,4l-7,4M${sx(0)},${sy(YMAX)}v-15l-4,7m4,-7l4,7" fill="none" stroke="#687d88" stroke-width="1.7"/><text x="${sx(XMAX)+25}" y="${sy(0)+5}">x</text><text x="${sx(0)+10}" y="${sy(YMAX)-11}">y</text><text x="${sx(0)-9}" y="${sy(0)+18}" text-anchor="end">0</text><g data-layer="curve" clip-path="url(#${uid})">${curveMarkup(points,editable,-1)}</g></svg>`;}
+function exitPoint(p,slope,side){let x=side<0?XMIN:XMAX,y=p.y+(x-p.x)*slope;if(y>YMAX&&Math.abs(slope)>EPS){y=YMAX;x=p.x+(y-p.y)/slope;}if(y<YMIN&&Math.abs(slope)>EPS){y=YMIN;x=p.x+(y-p.y)/slope;}return {x:clamp(x,XMIN,XMAX),y:clamp(y,YMIN,YMAX)};}
+function curveMarkup(points,editable,selected){let out='',f=model(points);if(f){let n=points.length,a=exitPoint(points[0],f.m[0],-1),b=exitPoint(points[n-1],f.m[n-1],1);let path=`M${loc(a)} L${loc(points[0])}`;for(let i=0;i<n-1;i++){let p=points[i],q=points[i+1],h=f.h[i]/3;path+=` C${loc({x:p.x+h,y:p.y+h*f.m[i]})} ${loc({x:q.x-h,y:q.y-h*f.m[i+1]})} ${loc(q)}`;}path+=` L${loc(b)}`;out+=`<path class="curve" d="${path}"/>`;}if(editable&&!points.length)out+=`<text class="empty-text" x="${sx(0)}" y="${sy(-1)}" text-anchor="middle">Zeichne deinen Graphen hier.</text>`;return out;}
+/* Freihandmodell: pointer samples → x-monotone stroke → gentle smoothing →
+   prominent extrema → monotone cubic interpolation. All math stays in graph
+   coordinates; the preview and final curve use the same SVG transformation. */
+const INK={sampleStep:.07,turnThreshold:.10,shapeTolerance:.035,minWidth:.65,markSize:3,minSample:.012,maxRaw:2400};
+/* Decide stroke type and direction only after sampling the gesture. */
+function strokeBounds(raw){let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;for(const p of raw){minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);minY=Math.min(minY,p.y);maxY=Math.max(maxY,p.y);}return {width:maxX-minX,height:maxY-minY};}
+// Gesture classification must not depend on existing graph/mark/history state.
+// Drawing mode: small strokes (including dots and crosses) are planning marks.
+// Explicit correction mode: permit short, usable graph sections; a tap or an
+// almost vertical stroke remains a mark. Explicit mark mode has no size limit.
+// EPS protects inclusive boundaries against coordinate-transform roundoff.
+function isMarkStroke(raw,mode='draw'){
+ if(!raw.length)return false;
+ if(mode==='mark')return true;
+ const {width,height}=strokeBounds(raw);
+ if(width<INK.minWidth)return true;
+ return mode!=='edit'&&width<=INK.markSize+EPS&&height<=INK.markSize+EPS;
+}
+
+function monotoneStroke(raw){
+ if(raw.length<2)return [];
+ // Select direction from the full horizontal extent, not the initial jitter.
+ let left=0,right=0;for(let i=1;i<raw.length;i++){if(raw[i].x<raw[left].x)left=i;if(raw[i].x>raw[right].x)right=i;}
+ const traversal=left<=right?raw.slice(left,right+1):raw.slice(right,left+1).reverse();
+ const out=[];for(const p of traversal){const last=out.at(-1);if(!last||p.x-last.x>EPS)out.push({...p});}
+ return out;
+}
+function markSamples(raw){if(raw.length<=MAX_MARK_POINTS)return copy(raw);return Array.from({length:MAX_MARK_POINTS},(_,i)=>({...raw[Math.round(i*(raw.length-1)/(MAX_MARK_POINTS-1))]}));}
+function markMarkup(strokes){return strokes.map(stroke=>stroke.length===1?`<circle class="helper-dot" cx="${sx(stroke[0].x)}" cy="${sy(stroke[0].y)}" r="2.7"/>`:`<path class="helper-ink" d="M${stroke.map(loc).join(' L')}"/>`).join('');}
+function interpolateSamples(points,x){
+ if(x<=points[0].x)return points[0].y;
+ if(x>=points.at(-1).x)return points.at(-1).y;
+ let lo=0,hi=points.length-1;
+ while(hi-lo>1){let mid=(lo+hi)>>1;if(points[mid].x<=x)lo=mid;else hi=mid;}
+ const a=points[lo],b=points[hi];return a.y+(b.y-a.y)*(x-a.x)/(b.x-a.x);
+}
+function resampleStroke(raw){
+ const count=Math.max(2,Math.ceil((raw.at(-1).x-raw[0].x)/INK.sampleStep));
+ const samples=Array.from({length:count+1},(_,i)=>{const x=raw[0].x+(raw.at(-1).x-raw[0].x)*i/count;return {x,y:interpolateSamples(raw,x)};});
+ return samples.map((p,i)=>({x:p.x,y:!i||i===count?p.y:(samples[i-1].y+6*p.y+samples[i+1].y)/8}));
+}
+/* Hysteresis ignores tiny accidental wobbles, but retains real changes of direction. */
+function turningPoints(samples){
+ let direction=0,hi=0,lo=0,turns=[0],h=INK.turnThreshold;
+ for(let i=1;i<samples.length;i++){
+  const y=samples[i].y;
+  if(!direction){if(y>samples[hi].y)hi=i;if(y<samples[lo].y)lo=i;if(samples[hi].y-samples[lo].y>=h){direction=hi>lo?1:-1; if(direction===1&&lo>0&&samples[0].y-samples[lo].y>=h)turns.push(lo);if(direction===-1&&hi>0&&samples[hi].y-samples[0].y>=h)turns.push(hi);}continue;}
+  if(direction===1){if(y>=samples[hi].y)hi=i;else if(samples[hi].y-y>=h){if(hi>turns.at(-1))turns.push(hi);direction=-1;lo=i;}}
+  else{if(y<=samples[lo].y)lo=i;else if(y-samples[lo].y>=h){if(lo>turns.at(-1))turns.push(lo);direction=1;hi=i;}}
+ }
+ turns.push(samples.length-1);return [...new Set(turns)].sort((a,b)=>a-b);
+}
+function simplifySegment(samples,start,end,out){
+ if(end-start<=1){out.push({...samples[end]});return;}
+ const a=samples[start],b=samples[end];let far=-1,dist=INK.shapeTolerance;
+ for(let i=start+1;i<end;i++){let p=samples[i],d=Math.abs(p.y-(a.y+(b.y-a.y)*(p.x-a.x)/(b.x-a.x)));if(d>dist){far=i;dist=d;}}
+ if(far<0){out.push({...b});return;}simplifySegment(samples,start,far,out);simplifySegment(samples,far,end,out);
+}
+function flattenNoise(samples,turns){
+ for(let k=1;k<turns.length;k++){
+  const a=turns[k-1],b=turns[k],first=samples[a].y,last=samples[b].y,up=last>=first;let previous=first;
+  for(let i=a+1;i<b;i++){let y=clamp(samples[i].y,Math.min(first,last),Math.max(first,last));samples[i].y=previous=up?Math.max(previous,y):Math.min(previous,y);}
+ }
+}
+function removeFlats(points){
+ const out=[];for(let i=0;i<points.length;){let j=i;while(j+1<points.length&&Math.abs(points[j+1].y-points[i].y)<1e-5)j++;
+ // A flat-looking extremum is represented by its midpoint; on a boundary
+ // keep the outer endpoint. No constant intervals are introduced.
+ let p=i===0?points[0]:j===points.length-1?points[j]:{x:(points[i].x+points[j].x)/2,y:points[i].y};out.push({...p});i=j+1;}
+ return out;
+}
+function shapeStroke(raw){
+ if(raw.length<2||raw.at(-1).x-raw[0].x<INK.minWidth)return [];
+ const samples=resampleStroke(raw),turns=turningPoints(samples);flattenNoise(samples,turns);
+ let result=[{...samples[0]}];for(let i=1;i<turns.length;i++)simplifySegment(samples,turns[i-1],turns[i],result);
+ result=removeFlats(result);if(result.length<2)return [copy(raw[0]),copy(raw.at(-1))];
+ return result;
+}
+function editSection(original,raw){
+ const old=model(original);if(!old)return shapeStroke(raw);
+ const a=raw[0].x,b=raw.at(-1).x,left=original[0].x,right=original.at(-1).x;
+ if(b<left-.1||a>right+.1)return null;
+ const blend=Math.min(.38,(b-a)/4), corrected=raw.map(p=>{
+  let t=1;if(a>left+.02)t=Math.min(t,clamp((p.x-a)/blend,0,1));if(b<right-.02)t=Math.min(t,clamp((b-p.x)/blend,0,1));
+  return {x:p.x,y:clamp(old.at(p.x)*(1-t)+p.y*t,YMIN,YMAX)};
+ });
+ // Keep unchanged anchors outside the correction, not just a newly drawn
+ // stroke. Reuse the old curve on either side of the edited interval.
+ let inside=shapeStroke(corrected);if(inside.length<2)return [];
+ const before=original.filter(p=>p.x<inside[0].x-EPS),after=original.filter(p=>p.x>inside.at(-1).x+EPS);
+ return removeFlats([...before,...inside,...after]);
+}
+let editor=null;
+class GraphEditor{
+ constructor(index){this.index=index;this.svg=$('editor-svg');this.layer=this.svg.querySelector('[data-layer=curve]');this.undoStack=[];this.redoStack=[];this.drag=null;this.mode='draw';this.bind();this.refresh();}
+ get points(){return state.graphs[this.index];}
+ get marks(){return state.marks[this.index];}
+ snapshot(){return copy({points:this.points,marks:this.marks});}
+ restore(next){state.graphs[this.index]=next.points;state.marks[this.index]=next.marks;save();}
+ position(e){const m=this.svg.getScreenCTM();if(!m)return null;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());return {x:(p.x-G.x)/G.s+XMIN,y:YMAX-(p.y-G.y)/G.s};}
+ inBounds(p,pad=.12){return p&&p.x>=XMIN-pad&&p.x<=XMAX+pad&&p.y>=YMIN-pad&&p.y<=YMAX+pad;}
+ bound(p){return {x:clamp(p.x,XMIN,XMAX),y:clamp(p.y,YMIN,YMAX)};}
+ message(text=''){$('graph-message').textContent=text;}
+ commit(next){const {points,marks}=next;if(!Array.isArray(points)||points.length>MAX_POINTS||!points.every((p,i)=>validPoint(p)&&(!i||p.x-points[i-1].x>EPS))||!validMarks(marks))return false;
+  const before=this.snapshot();if(JSON.stringify(before)!==JSON.stringify(next)){this.undoStack.push(before);if(this.undoStack.length>100)this.undoStack.shift();this.redoStack=[];this.restore(copy(next));}this.refresh();return true;
+ }
+ undo(){this.cancel();if(!this.undoStack.length)return;this.redoStack.push(this.snapshot());this.restore(this.undoStack.pop());this.refresh();}
+ redo(){this.cancel();if(!this.redoStack.length)return;this.undoStack.push(this.snapshot());this.restore(this.redoStack.pop());this.refresh();}
+ setMode(mode){this.cancel();this.mode=mode==='edit'&&!this.points.length?'draw':mode;this.refresh();}
+ refresh(){if(!this.svg.isConnected)return;if(this.mode==='edit'&&!this.points.length)this.mode='draw';
+  this.layer.innerHTML=markMarkup(this.marks)+curveMarkup(this.points,!this.marks.length,-1);
+  $('undo').disabled=!this.undoStack.length;$('redo').disabled=!this.redoStack.length;$('clear-graph').disabled=!this.points.length&&!this.marks.length;$('clear-marks').disabled=!this.marks.length;$('edit-mode').disabled=!this.points.length;
+  for(const mode of ['draw','edit','mark']){const button=$(mode+'-mode');button.setAttribute('aria-pressed',String(this.mode===mode));button.classList.toggle('active',this.mode===mode);}
+  $('draw-hint').textContent=this.mode==='mark'?'Zeichne beliebige Hilfsmarkierungen.':this.mode==='edit'?'Zeichne den gewünschten Abschnitt neu.':'Zeichne deinen Graphen. Kurze Striche werden zu Hilfsmarkierungen.';
+  $('graph-validation').textContent='';this.message();
+ }
+ preview(){const d=this.drag;if(!d)return;const marking=isMarkStroke(d.raw,this.mode);const old=curveMarkup(d.before.points,false,-1);const background=`<g opacity="${marking?1:this.mode==='edit'?.35:.15}">${old}</g>`;
+  const ink=marking?markMarkup([d.raw]):`<path class="ink-preview" d="M${d.raw.map(loc).join(' L')}"/>`;this.layer.innerHTML=markMarkup(d.before.marks)+background+ink;
+ }
+ start(e){if(this.drag||e.button!==0||e.isPrimary===false)return;const pos=this.position(e);if(!this.inBounds(pos))return;e.preventDefault();this.svg.focus({preventScroll:true});this.message();$('graph-validation').textContent='';this.drag={id:e.pointerId,before:this.snapshot(),raw:[this.bound(pos)],outside:false};try{this.svg.setPointerCapture(e.pointerId);}catch{}this.preview();}
+ append(pos){const d=this.drag;if(!d||!pos)return;const outside=!this.inBounds(pos,0);if(outside&&d.outside)return;d.outside=outside;const p=this.bound(pos),last=d.raw.at(-1);if(Math.hypot(p.x-last.x,p.y-last.y)<INK.minSample)return;d.raw.push(p);if(d.raw.length>INK.maxRaw)d.raw=[d.raw[0],...d.raw.slice(1,-1).filter((_,i)=>i%2===0),d.raw.at(-1)];}
+ move(e){const pos=this.position(e);if(!pos)return;const q=this.bound(pos);$('cursor-position').textContent=this.inBounds(pos)?`x = ${fmt(q.x,1)} · y = ${fmt(q.y,1)}`:'';if(!this.drag||e.pointerId!==this.drag.id)return;const events=typeof e.getCoalescedEvents==='function'?e.getCoalescedEvents():[];for(const sample of events)this.append(this.position(sample));this.append(pos);this.preview();}
+ cancel(){if(!this.drag)return;const id=this.drag.id;this.drag=null;try{if(this.svg.hasPointerCapture(id))this.svg.releasePointerCapture(id);}catch{}this.refresh();}
+ finish(e){const d=this.drag;if(!d||d.id!==e.pointerId)return;this.append(this.position(e));this.drag=null;try{if(this.svg.hasPointerCapture(e.pointerId))this.svg.releasePointerCapture(e.pointerId);}catch{}
+  if(isMarkStroke(d.raw,this.mode)){
+   if(d.before.marks.length>=MAX_MARKS){this.refresh();this.message('Bitte lösche einige Hilfsmarkierungen, bevor du weitere zeichnest.');return;}
+   this.commit({points:d.before.points,marks:[...d.before.marks,markSamples(d.raw)]});announce('Hilfsmarkierung hinzugefügt.');return;
+  }
+  const raw=monotoneStroke(d.raw);if(raw.length<2){this.refresh();this.message('Zeichne einen durchgehenden Graphen in x-Richtung.');return;}
+  const next=this.mode==='edit'?editSection(d.before.points,raw):shapeStroke(raw);
+  if(next===null){this.refresh();this.message('Der neue Abschnitt muss sich mit dem vorhandenen Graphen überlappen.');return;}
+  if(!next||next.length<2||!this.commit({points:next,marks:d.before.marks})){this.refresh();this.message('Die Skizze konnte nicht übernommen werden. Der bisherige Graph bleibt erhalten.');return;}
+  announce('Graph aktualisiert.');
+ }
+ bind(){const svg=this.svg;svg.addEventListener('pointerdown',e=>this.start(e));svg.addEventListener('pointermove',e=>this.move(e));svg.addEventListener('pointerup',e=>this.finish(e));svg.addEventListener('pointercancel',e=>{if(this.drag?.id===e.pointerId)this.cancel();});svg.addEventListener('lostpointercapture',e=>{if(this.drag?.id===e.pointerId)this.cancel();});svg.addEventListener('pointerleave',()=>{$('cursor-position').textContent='';});
+  for(const mode of ['draw','edit','mark'])$(mode+'-mode').onclick=()=>this.setMode(mode);$('undo').onclick=()=>this.undo();$('redo').onclick=()=>this.redo();
+  $('clear-marks').onclick=()=>{this.cancel();if(this.marks.length)this.commit({points:copy(this.points),marks:[]});};
+  $('clear-graph').onclick=()=>{this.cancel();if(!this.points.length&&!this.marks.length)return;showDialog('Zeichnung löschen?','Der Graph und alle Hilfsmarkierungen werden gelöscht. Mit „Rückgängig“ kannst du sie wiederherstellen.','Alles löschen',()=>{this.commit({points:[],marks:[]});this.setMode('draw');});};
+ }
+}
+// Consistent icon-only editor tools. Accessible names and tooltips remain available.
+const EDITOR_ICONS={
+ draw:'<path d="m4 20 4-1 12-12-3-3L5 16zM15 6l3 3"/>',
+ edit:'<path d="M3 16c3-8 5-8 8-2s5 5 10-5M14 5l4-2 3 3-2 4"/>',
+ mark:'<path d="m5 5 14 14M19 5 5 19"/>',
+ undo:'<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/>',
+ redo:'<path d="m15 14 5-5-5-5m5 5H10a6 6 0 0 0 0 12h2"/>',
+ clearMarks:'<path d="m4 14 9-9a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3l-7 7H9l-5-5a2 2 0 0 1 0-3M8 10l8 8M13 19h8"/>',
+ clearAll:'<path d="M3 6h18M9 6V3h6v3m4 0-1 15H6L5 6m5 4v7m4-7v7"/>'
+};
+function editorTool(id,icon,label,classes,extra=''){
+ return `<button type="button" id="${id}" class="${classes}" title="${label}" aria-label="${label}" ${extra}><svg viewBox="0 0 24 24" aria-hidden="true">${EDITOR_ICONS[icon]}</svg></button>`;
+}
+function editorPanel(index){
+ return `<section class="panel editor-panel" id="editor-panel"><div class="panel-head"><h3>Dein Graph</h3><div class="graph-head-actions"><span class="muted">D = ℝ</span></div></div><div class="tools drawing-tools"><div class="tool-modes" role="group" aria-label="Zeichenmodus">${editorTool('draw-mode','draw','Neu zeichnen','tool-choice active','aria-pressed="true"')}${editorTool('edit-mode','edit','Abschnitt korrigieren','tool-choice','aria-pressed="false"')}${editorTool('mark-mode','mark','Markieren','tool-choice','aria-pressed="false"')}</div><div class="history-tools" role="group" aria-label="Bearbeitung">${editorTool('undo','undo','Rückgängig (Strg+Z)','history-button','aria-keyshortcuts="Control+Z Meta+Z"')}${editorTool('redo','redo','Wiederherstellen (Strg+Y)','history-button','aria-keyshortcuts="Control+Y Control+Shift+Z Meta+Shift+Z"')}${editorTool('clear-marks','clearMarks','Markierungen löschen','history-button')}${editorTool('clear-graph','clearAll','Alles löschen','danger delete-button')}</div></div>${graphMarkup(state.graphs[index],true,'editor-svg')}<div class="graph-foot"><span id="draw-hint"></span><span id="cursor-position"></span></div><p class="error" id="graph-message" role="status"></p><div class="warning" id="graph-validation" role="status"></div></section>`;
+}
+
+function staticGraph(index,title){return `<section class="panel sticky"><div class="panel-head"><h3>${title}</h3><span class="muted">D = ℝ</span></div>${graphMarkup(state.graphs[index])}</section>`;}
+/* Answers: explicit empty sets, numerical input, duplicate handling. */
+function fieldHint(f){return f.kind==='pair'?'Koordinaten (x | y)':f.kind==='x'?'Nur x eingeben; y = 0':f.kind==='y'?'Nur y eingeben; x = 0':'Nur den Funktionswert (y) eingeben';}
+function rowMarkup(f,r,i){let name=escapeHTML(f.label),inp=(v,j,axis)=>`<input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="60" aria-label="${name}, ${i+1}. Eintrag${axis?', '+axis:''}" data-field="${f.key}" data-row="${i}" data-col="${j}" placeholder="${axis||'Wert'}" value="${escapeHTML(v)}">`;let content=f.kind==='pair'?`<div class="pair">(${inp(r[0],0,'x')}<span>|</span>${inp(r[1],1,'y')})</div>`:f.kind==='x'?`<div class="pair">(${inp(r[0],0,'x')}<span class="axis">| 0)</span></div>`:f.kind==='y'?`<div class="pair"><span class="axis">(0 |</span>${inp(r[0],0,'y')})</div>`:`<div class="single">${inp(r[0],0,'')}</div>`;return `<div class="entry-row">${content}${f.multi?`<button type="button" data-action="remove" data-key="${f.key}" data-index="${i}" aria-label="${name}, ${i+1}. Eintrag entfernen" title="Eintrag entfernen">×</button>`:''}</div>`;}
+function fieldMarkup(f,a){return `<div class="answer-card" id="field-${f.key}"><p class="answer-title">${f.label}</p><p class="sub">${fieldHint(f)}</p><div data-rows ${a.none?'hidden':''}>${a.rows.map((r,i)=>rowMarkup(f,r,i)).join('')}</div><div class="entry-actions">${f.multi?`<button type="button" class="small" data-action="add" data-key="${f.key}" ${a.none||a.rows.length>=MAX_ROWS?'disabled':''}>+ Eintrag</button>`:''}<label><input type="checkbox" data-none="${f.key}" ${a.none?'checked':''}> keines</label></div><div class="error" data-field-error aria-live="polite"></div></div>`;}
+function answerPanel(index){return `<section class="panel"><div class="panel-head"><h3>Angaben zum Graphen</h3></div><p class="muted" style="margin-top:0">Trage die abgelesenen Werte ein. Existiert kein Wert, wähle „keines“. Dezimalkomma oder Dezimalpunkt sind möglich.</p><div id="answer-form" class="answer-grid">${FIELDS.map(f=>fieldMarkup(f,state.answers[index][f.key])).join('')}</div><p class="error" id="answer-error" role="status"></p></section>`;}
+function bindAnswers(index){let form=$('answer-form'),a=state.answers[index];const changeField=(f,focusIndex)=>{let card=$('field-'+f.key);card.outerHTML=fieldMarkup(f,a[f.key]);if(focusIndex!==undefined){let inp=$('field-'+f.key).querySelector(`input[data-row="${focusIndex}"]`);if(inp)inp.focus();}save();};form.addEventListener('input',e=>{let t=e.target;if(!t.matches('[data-field]'))return;a[t.dataset.field].rows[Number(t.dataset.row)][Number(t.dataset.col)]=t.value;let card=$('field-'+t.dataset.field);card.classList.remove('invalid');card.querySelector('[data-field-error]').textContent='';t.removeAttribute('aria-invalid');$('answer-error').textContent='';save();});form.addEventListener('change',e=>{let t=e.target;if(!t.matches('[data-none]'))return;let f=FIELDS.find(f=>f.key===t.dataset.none);a[f.key].none=t.checked;changeField(f);let check=$('field-'+f.key).querySelector('[data-none]');check.focus();});form.addEventListener('click',e=>{let t=e.target.closest('[data-action]');if(!t)return;let f=FIELDS.find(f=>f.key===t.dataset.key),b=a[f.key];if(t.dataset.action==='add'&&f.multi&&!b.none&&b.rows.length<MAX_ROWS){b.rows.push(blankRow(f));changeField(f,b.rows.length-1);}else if(t.dataset.action==='remove'&&!b.none){b.rows.splice(Number(t.dataset.index),1);if(!b.rows.length)b.rows.push(blankRow(f));changeField(f,Math.max(0,Number(t.dataset.index)-1));}});}
+function readField(f,a){if(a.none)return {values:[],error:''};let values=[];for(let r of a.rows){let vals=r.map(parseNumber);if(vals.every(v=>v===null))continue;if(vals.some(v=>v===null))return {error:'Bitte beide Koordinaten vollständig eintragen.'};if(vals.some(v=>!Number.isFinite(v)))return {error:'Bitte gültige Zahlen eingeben (z. B. −2, 1,5 oder 1/2).'};values.push(vals);}if(!values.length)return {error:'Trage einen Wert ein oder wähle „keines“.'};return {values:dedupRows(values),error:''};}
+function dedupRows(rows){return rows.filter((r,i)=>!rows.slice(0,i).some(q=>r.length===q.length&&r.every((v,j)=>Math.abs(v-q[j])<=EPS))).sort((a,b)=>a[0]-b[0]||(a[1]||0)-(b[1]||0));}
+function readAnswers(a){let result={},errors={};for(let f of FIELDS){let r=readField(f,a[f.key]);if(r.error)errors[f.key]=r.error;else result[f.key]=r.values;}return {result,errors};}
+function validateAnswers(index){let {errors}=readAnswers(state.answers[index]);let first=null;for(let f of FIELDS){let card=$('field-'+f.key),error=errors[f.key]||'';card.classList.toggle('invalid',!!error);card.querySelector('[data-field-error]').textContent=error;card.querySelectorAll('input[data-field]').forEach(t=>{if(error)t.setAttribute('aria-invalid','true');else t.removeAttribute('aria-invalid');});if(error&&!first)first=card;}if(first){$('answer-error').textContent='Bitte vervollständige die markierten Angaben.';first.querySelector('input:not([type=checkbox])')?.focus();first.scrollIntoView({block:'nearest'});return false;}return true;}
+function displayValue(f,rows){if(!rows||!rows.length)return 'keines';return rows.map(r=>f.kind==='pair'?`(${fmt(r[0],6)} | ${fmt(r[1],6)})`:f.kind==='x'?`(${fmt(r[0],6)} | 0)`:f.kind==='y'?`(0 | ${fmt(r[0],6)})`:fmt(r[0],6)).join('; ');}
+function readPanel(index){let {result}=readAnswers(state.answers[index]);return `<section class="panel"><h3>Übermittelte Angaben</h3><div class="answer-read">${FIELDS.map(f=>`<div class="read-cell"><span class="name">${f.label}</span><strong>${escapeHTML(displayValue(f,result[f.key]))}</strong></div>`).join('')}</div><p class="muted" style="margin-bottom:0">Du siehst nur die Beschreibung, nicht den ursprünglichen Graphen.</p></section>`;}
+/* Unordered set comparison with bipartite matching (handles close values). */
+function sameRows(a,b,tol=1e-6){if(!a||!b||a.length!==b.length)return false;let match=Array(b.length).fill(-1);function visit(i,seen){for(let j=0;j<b.length;j++){if(seen[j]||a[i].length!==b[j].length||!a[i].every((v,k)=>Math.abs(v-b[j][k])<=tol))continue;seen[j]=true;if(match[j]===-1||visit(match[j],seen)){match[j]=i;return true;}}return false;}return a.every((r,i)=>visit(i,Array(b.length).fill(false)));}
+const COMPARISON={plausible:.25,unequal:1};
+function comparisonLevel(a,b){
+ if(sameRows(a,b,1e-6))return 0;
+ if(sameRows(a,b,COMPARISON.plausible+EPS))return 1;
+ // At exactly 1 unit the difference is already unequal.
+ if(sameRows(a,b,COMPARISON.unequal-EPS))return 2;
+ return 3;
+}
+function comparisonStatus(level){const styles=['match','match','diff','unequal'],labels=['✓ Gleich','✓ Plausibel','≈ Ungenau','≠ Ungleich'];return `<span class="status ${styles[level]}">${labels[level]}</span>`;}
+function comparisonLegend(){return '<p class="legend"><span class="match">Plausibel:</span> bis 0,25 Einheiten · <span class="diff">Ungenau:</span> über 0,25 und unter 1 Einheit · <span class="unequal">Ungleich:</span> ab 1 Einheit oder unterschiedliche Anzahl von Angaben. Maßgeblich ist die Abweichung pro Koordinate.</p>';}
+function graphTitle(i){return i===0?'Ursprünglicher Graph':`Rekonstruierter Graph ${i}`;}
+function resultPanel(){
+ const descriptions=state.answers.map(a=>readAnswers(a).result),refs=state.graphs.map(characteristics);
+ const levels=Object.fromEntries(FIELDS.map(f=>{let level=0;for(let i=0;i<descriptions.length;i++)for(let j=i+1;j<descriptions.length;j++)level=Math.max(level,comparisonLevel(descriptions[i][f.key],descriptions[j][f.key]));return [f.key,level];}));
+ const n=FIELDS.filter(f=>levels[f.key]<=1).length;
+ const row=f=>`<tr><td>${f.label}</td>${descriptions.map(a=>`<td>${escapeHTML(displayValue(f,a[f.key]))}</td>`).join('')}<td>${comparisonStatus(levels[f.key])}</td></tr>`;
+ const reference=(c,i)=>{const desc=descriptions[i]||null,previous=descriptions[i-1]||null,target=desc||previous;return `<section class="panel"><h3>${graphTitle(i)} · Person ${2*i+1}</h3><div class="table-scroll"><table class="compare"><thead><tr><th>Merkmal</th><th>Skizze (ca.)</th>${target?`<th>${desc?'Beschreibung':'Übermittelte Angaben'}</th>`:''}</tr></thead><tbody>${FIELDS.map(f=>{const vals=c?.values[f.key]||[],values=target?.[f.key];return `<tr><td>${f.label}</td><td>${escapeHTML(displayValue(f,vals.map(r=>r.map(v=>Math.round(v*100)/100))))}</td>${target?`<td>${comparisonStatus(comparisonLevel(vals,values))}</td>`:''}</tr>`;}).join('')}</tbody></table></div></section>`;};
+ const compareContent=`<div class="result-top"><div class="score">${n} von 8 stimmen überein oder sind plausibel</div></div><p class="muted">Die Reihenfolge der Angaben spielt keine Rolle. Unterschiedliche Schreibweisen derselben Zahl gelten als gleich.${state.players%2?' Der letzte Graph wurde nicht erneut beschrieben. Vergleicht ihn gemeinsam mit den übermittelten Angaben.':''}</p>${comparisonLegend()}<div class="table-scroll"><table class="compare"><thead><tr><th>Merkmal</th>${descriptions.map((_,i)=>`<th>Person ${2*i+2}</th>`).join('')}<th>Vergleich</th></tr></thead><tbody>${FIELDS.map(row).join('')}</tbody></table></div><div class="hint tasknote">Besprecht gemeinsam: Wo ging eine Information verloren? Sind unterschiedliche Graphen möglich, obwohl alle Angaben übereinstimmen? Sind die Beschreibungen mathematisch korrekt?</div>`;
+ const helpContent=`<p>Die Werte werden näherungsweise aus den Skizzen ermittelt.</p>${comparisonLegend()}<div class="result-graphs">${refs.map(reference).join('')}</div>`;
+ return `<div class="result-graphs">${state.graphs.map((_,i)=>staticGraph(i,graphTitle(i)+' · Person '+(2*i+1))).join('')}</div><div class="result-sections">${collapsible('result-compare','Vergleich der Beschreibungen',compareContent,true)}${collapsible('result-help','Zusätzliche Ablesehilfe zu den Skizzen',helpContent,false)}</div><div class="footer-actions"><p>Eine neue Runde ersetzt den bisherigen Spielstand auf diesem Gerät.</p><button id="print-result" type="button">Ergebnis drucken</button><button id="again" class="primary" type="button">Neue Runde</button></div>`;
+}
+/* State machine: phase 0 = welcome; phase 1…players = work; final phase = review.
+   Handoff never includes earlier work in the DOM. */
+function steps(){const plan=[...phasePlan(state.players),{number:reviewPhase(),label:'Vergleichen'}];return `<nav class="steps" style="--step-count:${plan.length}" aria-label="Spielverlauf">${plan.map(t=>`<div class="step ${state.phase===t.number?'active':state.phase>t.number?'done':''}" ${state.phase===t.number?'aria-current="step"':''}><span class="num">${t.number===reviewPhase()?'✓':t.number}</span><span>${t.label}</span></div>`).join('')}</nav>`;}
+function intro(title,desc,phase){return `<div class="intro"><p class="eyebrow">${phase===reviewPhase()?'Alle gemeinsam':'Person '+phase}</p><h2 tabindex="-1" id="screen-title">${title}</h2><p>${desc}</p></div>`;}
+function footer(text,button='Weitergeben'){return `<div class="footer-actions"><p>${text}</p><button id="advance" class="primary" type="button">${button} →</button></div>`;}
+function welcome(){return `<section class="panel welcome"><p class="eyebrow">Mathematik · Einführungsphase</p><h2 id="screen-title" tabindex="-1">Stille Post mit Funktionsgraphen</h2><p>Ähnlich wie bei der stillen Post werden hier ganzrationale Funktionen beschrieben und anschließend rekonstruiert. Nach jeder Übergabe ist nur der benötigte Abschnitt sichtbar.</p><fieldset class="player-picker"><legend>Spieleranzahl</legend><div class="player-options">${[4,5,6].map(n=>`<label class="player-option"><input type="radio" name="players" value="${n}" ${state.players===n?'checked':''}><span>${n} Spieler</span></label>`).join('')}</div></fieldset><div class="how">${phasePlan(state.players).map(t=>`<div><b>${t.number} · ${t.label}</b>${t.kind==='initial'?'Entwerfe einen Graphen mit drei oder vier Extrempunkten.':t.kind==='describe'?'Lies die charakteristischen Punkte und Werte ab.':'Zeichne einen neuen Graphen nur anhand der Angaben.'}</div>`).join('')}<div><b>Gemeinsam vergleichen</b>Öffnet das Faltspiel und vergleicht eure Ergebnisse.</div></div><div class="hint">Spielt an einem Gerät und gebt es nach jedem Abschnitt weiter. Schaut nicht bei den anderen ab.</div><button id="start" class="primary" type="button">Spiel beginnen →</button>${loadNotice?`<p class="warning">${escapeHTML(loadNotice)}</p>`:''}</section>`;}
+function handoff(){let review=state.phase===reviewPhase();return `<section class="panel handoff"><div class="fold" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 48 48" fill="none"><path d="M8 7h24l8 9v25H8z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 7v10h8M14 24h20M14 30h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div><p class="eyebrow">Abschnitt ${state.phase-1} abgeschlossen</p><h2 id="screen-title" tabindex="-1">${review?'Zurück zur ersten Person':'Gerät weitergeben'}</h2><p>${review?'Gebt das Gerät an die erste Person zurück. Öffnet anschließend gemeinsam das Faltspiel.':`Reiche das Gerät an Person ${state.phase} weiter. Die bisherigen, nicht benötigten Ergebnisse sind jetzt verdeckt.`}</p><button id="accept" class="primary" type="button">${review?'Faltspiel öffnen':'Ich bin Person '+state.phase+' · weiter'} →</button></section>`;}
+// Same grid-track animation, right-hand chevron and accessibility state as V109.
+function collapsible(id,title,content,open=true){return `<div class="fold-section"><h4 class="sidebarIntroHeading"><button type="button" class="sidebarIntroHeader" aria-expanded="${open}" aria-controls="${id}"><span>${title}</span><svg class="sidebarIntroToggle" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h4><div id="${id}" class="sidebarIntroBody ${open?'':'is-collapsed'}" aria-hidden="${!open}" ${open?'':'inert'}><div class="sidebarIntroInner"><div class="sidebarIntroText">${content}</div></div></div></div>`;}
+function bindCollapsibles(){document.querySelectorAll('.sidebarIntroHeader').forEach(button=>{button.onclick=()=>{const body=$(button.getAttribute('aria-controls')),collapsed=button.getAttribute('aria-expanded')==='true';body.classList.toggle('is-collapsed',collapsed);body.setAttribute('aria-hidden',String(collapsed));body.toggleAttribute('inert',collapsed);button.setAttribute('aria-expanded',String(!collapsed));};});}
+function drawingGuide(first){return `<section class="panel guide-panel"><h3>${first?'Deine Aufgabe':'So zeichnest du'}</h3>${first?'<p style="margin-top:0">Skizziere einen möglichen Graphen einer ganzrationalen Funktion mit <strong>3 oder 4 Extrempunkten</strong>. Wähle gut ablesbare Koordinaten für Extrem- und Achsenschnittpunkte.</p>':'<p style="margin-top:0">Skizziere einen Graphen, der zu möglichst allen übermittelten Angaben passt.</p>'}${collapsible('drawing-help','Zeichnen','Ziehe mit gedrückter Maustaste, Finger oder Stift durch das Raster. Zeichne möglichst gleichmäßig in eine x-Richtung. Punkte und kleinere Striche werden automatisch als graue Hilfsmarkierungen gespeichert.')}${collapsible('further-help','Weitere Hinweise',`<ul class="guide"><li>Deute an beiden Enden den weiteren Verlauf an.</li><li>Mit dem Werkzeug „Abschnitt korrigieren“ kannst du einzelne Teile des Graphen neu zeichnen.</li><li>${first?'Außerhalb des Rasters sollen keine weiteren Extrempunkte oder Achsenschnittpunkte liegen.':'Falls die Angaben nicht gleichzeitig erfüllbar erscheinen, zeichne eine möglichst passende Skizze.'}</li></ul>`,false)}</section>`;}
+function render(focus=true){
+ editor=null;let html='';const task=currentTask(),last=state.phase===state.players;
+ if(state.phase===0)html=welcome();
+ else if(state.handoff)html=steps()+handoff();
+ else if(state.phase===reviewPhase())html=steps()+intro('Gemeinsam vergleichen','Öffnet das Faltspiel und überprüft, ob alle Informationen korrekt übertragen wurden.',state.phase)+resultPanel();
+ else if(task.kind==='initial')html=steps()+intro('Einen Graphen zeichnen','Erfinde einen eigenen Funktionsgraphen. Die nächste Person soll später daraus möglichst viele Informationen ablesen.',state.phase)+`<div class="layout draw-layout">${editorPanel(task.index)}${drawingGuide(true)}</div>`+footer('Nach der Übergabe kann dein Graph nicht mehr geändert werden.');
+ else if(task.kind==='describe')html=steps()+intro(task.index?'Den neuen Graphen beschreiben':'Den Graphen beschreiben','Beschreibe den Graphen anhand der acht Merkmale. Unterscheide zwischen Punkten und Funktionswerten.',state.phase)+`<div class="layout read-layout">${staticGraph(task.index,'Übermittelter Graph')}${answerPanel(task.index)}</div>`+footer(last?'Gebt das Gerät danach zurück an Person 1.':'Der Graph wird für die nächste Person verdeckt.',last?'Abschließen':'Weitergeben');
+ else html=steps()+intro('Den Graphen rekonstruieren','Du erhältst nur die Beschreibung. Versuche daraus einen passenden Graphen zu zeichnen.',state.phase)+`<div class="layout draw-layout">${editorPanel(task.index)}<div>${readPanel(task.index-1)}<div style="margin-top:12px">${drawingGuide(false)}</div></div></div>`+footer(last?'Gebt das Gerät danach zurück an Person 1.':'Die übermittelte Beschreibung wird für die nächste Person verdeckt.',last?'Abschließen':'Weitergeben');
+ $('app').innerHTML=html;bindCollapsibles();
+ if(state.phase===0){document.querySelectorAll('input[name=players]').forEach(input=>input.onchange=()=>{state=fresh(Number(input.value));save();render(false);document.querySelector('input[name=players]:checked')?.focus();});$('start').onclick=()=>{state.phase=1;save();render();};}
+ else if(state.handoff)$('accept').onclick=()=>{state.handoff=false;save();render();};
+ else if(state.phase===reviewPhase()){$('again').onclick=reset;$('print-result').onclick=()=>window.print();}
+ else if(task.kind==='describe'){bindAnswers(task.index);$('advance').onclick=advance;}
+ else{editor=new GraphEditor(task.index);$('advance').onclick=advance;}
+ if(focus){window.scrollTo(0,0);$('screen-title')?.focus({preventScroll:true});}save();
+}
+function pass(){const task=currentTask();if(task&&task.kind!=='describe')state.marks[task.index]=[];state.phase++;state.handoff=true;save();render();}
+function advance(){if(editor?.drag)return;const task=currentTask();if(!task)return;if(task.kind==='describe'){if(!validateAnswers(task.index))return;}else{const issues=graphIssues(state.graphs[task.index],task.kind==='initial');if(issues.hard.length){$('graph-validation').textContent=issues.hard.join(' ');$('graph-validation').scrollIntoView({block:'nearest'});return;}if(issues.soft.length){showDialog('Skizze weitergeben?',issues.soft.join(' ')+' Du kannst sie noch bearbeiten oder trotzdem weitergeben.','Trotzdem weitergeben',pass);return;}}pass();}
+let modalPrevious=null;
+function closeDialog(){if(!$('modal-root').firstElementChild)return;$('modal-root').innerHTML='';$('app').inert=false;document.querySelector('header').inert=false;modalPrevious?.focus();modalPrevious=null;}
+function showDialog(title,text,confirm,fn){closeDialog();modalPrevious=document.activeElement;$('app').inert=true;document.querySelector('header').inert=true;$('modal-root').innerHTML=`<div class="overlay"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><h2 id="dialog-title">${escapeHTML(title)}</h2><p>${escapeHTML(text)}</p><div class="dialog-actions">${fn?'<button id="cancel-dialog" type="button">Abbrechen</button>':''}<button id="confirm-dialog" type="button" class="primary">${escapeHTML(confirm)}</button></div></section></div>`;let root=$('modal-root');root.querySelector('#cancel-dialog')?.addEventListener('click',closeDialog);$('confirm-dialog').onclick=()=>{closeDialog();if(fn)fn();};root.firstElementChild.onclick=e=>{if(e.target===root.firstElementChild)closeDialog();};($('cancel-dialog')||$('confirm-dialog')).focus();}
+function reset(){editor?.cancel();if(state.phase===0){state=fresh(state.players);save();render();return;}showDialog('Neues Spiel beginnen?','Der bisherige Spielstand auf diesem Gerät wird gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.','Neues Spiel',()=>{state=fresh(state.players);loadNotice='';save();render();});}
+$('reset-button').onclick=reset;$('help-button').onclick=()=>showDialog('So funktioniert das Faltspiel','Vier bis sechs Personen arbeiten nacheinander am selben Gerät. Nach jeder Übergabe bleibt nur der benötigte Abschnitt sichtbar. Am Ende vergleicht ihr gemeinsam eure Ergebnisse.','Verstanden');
+document.addEventListener('keydown',e=>{if($('modal-root').firstElementChild){if(e.key==='Escape'){e.preventDefault();closeDialog();}else if(e.key==='Tab'){let nodes=[...$('modal-root').querySelectorAll('button')];let i=nodes.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();nodes.at(-1).focus();}else if(!e.shiftKey&&i===nodes.length-1){e.preventDefault();nodes[0].focus();}}return;}if(editor&&e.key==='Escape'){if(editor.drag)editor.cancel();return;}if(editor&&(e.ctrlKey||e.metaKey)&&!e.altKey&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){if(e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?editor.redo():editor.undo();}else if(e.key.toLowerCase()==='y'){e.preventDefault();editor.redo();}}});
+// Save during actual changes; recover a working phase after a reload.
+window.addEventListener('pagehide',()=>{editor?.cancel();save();});render(false);
+</script>
+</body>
+</html>
