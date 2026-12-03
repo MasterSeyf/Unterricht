@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>M_08_LineareFunktionen_V106</title>
+<title>M_08_LineareFunktionen_V109</title>
 <style>
 :root { --ui-easing:cubic-bezier(.2,.75,.25,1); --ui-motion:.24s; --ui-fade:.18s; }
 * {
@@ -1141,6 +1141,18 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
  .formulaPanel .functionInput{padding-right:calc((100% + 29px) / 6 + 9px);}
  .parameterModeFields .formula-boxes{padding-right:calc((100% - 24px) / 6 + 9px);}
 }
+
+/* Einheitliche vertikale Ausrichtung der Funktionsbezeichner in beiden Modi. */
+.formulaPanel .expressionPrefix,.formulaPanel .formula-boxes > .formulaPrefix {
+  display:flex;align-items:center;height:45px;padding:0;
+  font:normal 20px/1.2 Georgia,serif;color:#172033;
+}
+@media(max-width:900px){
+ .formulaPanel .expressionPrefix,.formulaPanel .formula-boxes > .formulaPrefix{font-size:18px;}
+}
+@media(hover:none) and (pointer:coarse){
+ .formulaPanel .expressionPrefix,.formulaPanel .formula-boxes > .formulaPrefix{height:48px;}
+}
 </style>
 </head>
 <body>
@@ -1278,7 +1290,7 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
   <h3>Ziel und Spielprinzip</h3>
   <p id="helpDescription">Sammle alle Sterne ein und erreiche die Zielflagge. Allerdings musst du so einigen Hindernissen ausweichen! Hierfür stehen bis zu zwei lineare Funktionen zur Verfügung. Mit ihnen können Brücken gespannt werden, auf denen deine Spielfigur laufen kann.</p>
   <h3>Eingabe</h3>
-  <p>Die Funktionsgleichungen der lineare Funktionen müssen rechts eingegeben werden. In den Einstellungen können verschiedene Schwierigkeitsstufen ausgewählt werden.</p>
+  <p>Die Funktionsgleichungen der lineare Funktionen müssen rechts eingegeben werden. Danach können die Brücken simuliert und die Spielfigur losgeschickt werden. Probier einfach mal aus eine passende lineare Funktion anzugeben!</p>
   <div class="dialogActions"><button type="button" id="confirmHelp">Bestätigen</button></div>
 </dialog>
 <dialog id="settingsDialog" aria-labelledby="settingsTitle">
@@ -1342,7 +1354,7 @@ let despawnAnimations = [];
 let objectAppearances = [];
 const DESPAWN_DURATION = 460;
 const despawnDuration=item=>item.type==='flooded-cactus'?1000:DESPAWN_DURATION;
-const GAME_VERSION = 106;
+const GAME_VERSION = 109;
 document.title = `M_08_LineareFunktionen_V${GAME_VERSION}`;
 const STORAGE_PREFIX = 'rampenLineareFunktionenKl8V';
 const CONTEXT_STORAGE_KEY = STORAGE_PREFIX + GAME_VERSION;
@@ -1656,10 +1668,10 @@ const LEVELS = {
   2: {title:'Flache Rampe über die Schlucht', task:'Sammle die Sterne und überquere die Schlucht, ohne ins Wasser zu fallen.', tip:'Bei x = 2 liegt der Stern bei y = 1. Berechne m = y/x.', terrain:{'-2':[0,1],'-1':[1,1],0:[1,1],1:[1,1],2:[1,0]}, targets:[{m:.5,b:0,xs:[2,4,6,8,10]}], pipes:[{x:3.5,w:.8,height:1.1,kind:"cactus"},{x:9,w:.9,height:3.2}], blocks:[], basins:[{from:5,to:7,swimmable:false}]},
   3: {title:'Steigen mit Bruchsteigung', task:'Bestimme eine Gerade durch die Sterne. Überquere die Schlucht und erreiche die Blockplattform.', tip:'Nutze zwei gut ablesbare Sterne: Teile die Änderung der Höhe durch die Strecke nach rechts. Bestimme dann den y-Achsenabschnitt.', targets:[{m:1/3,b:1,xs:[6,7.5,9]}], extraStars:[[1.5,3]], pipes:[{x:8.6,w:.8,height:2.65,kind:'cactus'}], blocks:[[9,3],[10,3],[1,2],[2,2],[2,0],[2,1]], basins:[{from:5,to:8,swimmable:false}], terrain:{'-2':[2,2],'-1':[2,3],0:[3,3],1:[1,0],4:[0,-1]}},
   4: {title:'Abtauchen auf einer Geraden', task:'Die Spielfigur startet auf einer Anhöhe mit abfallenden Erdrampen. Finde die fallende Gerade bis zu den Sternen unter Wasser. Am Ende führt eine Erdrampe zur Flagge.', tip:'Die Brücke beginnt bei (2 | 2). Pro vier Einheiten nach rechts geht es eine Einheit nach unten.', targets:[{m:-.25,b:2.5,xs:[3,4,6,8,10,10.5]}], pipes:[{x:-1.5,w:.8,height:3.25,kind:"cactus"}], blocks:[], basins:[{from:7,to:10,swimmable:true,surface:0}], terrain:{'-2':[3,3],'-1':[3,3],0:[3,3],1:[3,2],2:[2,1],3:[1,0],9:[-2,-2],10:[-2,-1],11:[-1,0]}},
-  5: {title:'Waagerecht unter Wasser', task:'Finde eine waagerechte Gerade durch die Sterne unter Wasser. Am Ende führt eine Erdrampe zurück zur Flagge.', tip:'Bei einer waagerechten Geraden ist die Steigung null.', targets:[{m:0,b:-1,xs:[7,9,10.5]}], pipes:[], blocks:[[3,1],[4,1]], basins:[{from:-2,to:10,swimmable:true,surface:0}], terrain:{'-2':[-2,-2],'-1':[-2,-2],0:[-2,-1],1:[-1,-1],2:[-1,-2],10:[-2,-1],11:[-1,0]}},
+  5: {title:'Waagerecht unter Wasser', task:'Finde eine waagerechte Gerade durch die Sterne unter Wasser. Am Ende führt eine Erdrampe zurück zur Flagge.', tip:'Bei einer waagerechten Geraden ist die Steigung null.', targets:[{m:0,b:-1,xs:[7,9,10.5]}], pipes:[], blocks:[[3,1],[4,1]], basins:[{from:-2,to:12,swimmable:true,surface:0,seedX:4}], terrain:{"0":[-2,-1],"1":[-1,-1],"2":[-1,-2],"3":[-2,-2],"4":[-2,-2],"5":[-2,-3],"6":[-3,-3],"7":[-3,-3],"8":[-3,-2],"9":[-2,-2],"10":[-2,-1],"11":[-1,0],"-1":[-2,-2],"-2":[-1,-2]}},
   6: {title:'Vom Hochplateau ins Tal', task:'Starte auf dem Hochplateau und finde eine fallende Gerade über die Schlucht. Laufe den Hügel hinauf und falle auf den tieferen Boden. Finde eine steigende Gerade für den restlichen Weg.', tip:'Bestimme die beiden Geraden getrennt aus ihren Sternen. Die erste fällt, die zweite steigt. Nach dem Sturz beginnt die zweite Brücke bei (10 | 1).', targets:[{m:-.5,b:5.5,xs:[4,5,6,7]},{m:.5,b:-4,xs:[10,11,11.5]}], pipes:[{x:10.8,w:.6,height:1.1,kind:'cactus'},{"x":3.531013671875,"height":3.1456396484375,"kind":"cactus","w":0.8}], blocks:[], basins:[{from:5,to:6,swimmable:false,surface:0.5,seedX:5.588251953125}], terrain:{"0":[4,4],"1":[4,5],"2":[5,5],"3":[2,1],"4":[-2,-3],"5":[-8,-8],"6":[-1,0],"7":[2,3],"8":[3,2],"9":[1,1],"10":[1,0],"-2":[5,4],"-1":[4,4]}},
-  7: {title:'Zwei steigende Geraden', task:'Die Spielfigur startet in einer trockenen Senke. Bestimme zwei steigende Geraden: Die erste führt zur Schlucht, die zweite übernimmt am Schnittpunkt und führt auf die Blockplattform.', tip:'Bestimme beide Steigungen aus je zwei Sternen. Die Geraden treffen sich bei (6 | 1,5). Die zweite Gerade trifft die Plattform bei (8 | 4).', targets:[{m:.75,b:-3,xs:[4,4.5,5,6]},{m:1.25,b:-6,xs:[6,7,8]}], pipes:[{x:8.5,w:.9,height:1.5,kind:'cactus'}], blocks:[[8,3]], basins:[{from:6,to:8,swimmable:false,surface:0}], terrain:{'-2':[-1,-1],'-1':[-1,-1],0:[-1,-1],1:[-1,-1],2:[-1,0]}},
-  8: {title:'Zwei Geraden kombinieren', task:'Die Spielfigur startet auf einer Anhöhe. Finde eine steigende und eine fallende Gerade. Am Schnittpunkt wechselt die Spielfigur und taucht ins Wasser. Erdrampen führen zurück zur Flagge.', tip:'Bestimme beide Gleichungen getrennt. Die Geraden treffen sich bei (5 | 3).', targets:[{m:.4,b:1,xs:[2.5,3,4,5]},{m:-.75,b:6.75,xs:[6,7,8,9,10,10.5]}], pipes:[{x:3.5,w:.9,height:1.45}], blocks:[[7,3],[8,3]], basins:[{from:9,to:10,swimmable:true,surface:0}], terrain:{'-2':[1,1],'-1':[1,1],0:[1,1],1:[1,0],10:[-2,-1],11:[-1,0]}},
+  7: {title:'Zwei steigende Geraden', task:'Die Spielfigur startet in einer trockenen Senke. Bestimme zwei steigende Geraden: Die erste führt zur Schlucht, die zweite übernimmt am Schnittpunkt und führt auf die Blockplattform.', tip:'Bestimme beide Steigungen aus je zwei Sternen. Die Geraden treffen sich bei (6 | 1,5). Die zweite Gerade trifft die Plattform bei (8 | 4).', targets:[{m:.75,b:-3,xs:[4,4.5,5,6]},{m:1.25,b:-6,xs:[6,7,8]}], pipes:[{"x":9.468130859375,"height":2.6223076171875004,"kind":"cactus","w":0.8}], blocks:[[8.0,3.0]], basins:[{from:5,to:8,swimmable:false,surface:0,seedX:7}], terrain:{"0":[-1,-1],"1":[-1,-1],"2":[-1,0],"5":[-2,-3],"6":[-8,-8],"7":[-8,-8],"8":[-1,0],"-2":[-1,-1],"-1":[-1,-1]}},
+  8: {title:'Zwei Geraden kombinieren', task:'Die Spielfigur startet auf einer Anhöhe. Finde eine steigende und eine fallende Gerade. Am Schnittpunkt wechselt die Spielfigur und taucht ins Wasser. Erdrampen führen zurück zur Flagge.', tip:'Bestimme beide Gleichungen getrennt. Die Geraden treffen sich bei (5 | 3).', targets:[{m:.4,b:1,xs:[2.5,3,4,5]},{m:-.75,b:6.75,xs:[6,7,8,9,10,10.5]}], pipes:[{"x":4.510572753906248,"height":1.8109189453125,"kind":"plant","w":0.9}], blocks:[[7.0,3.0],[8.0,3.0]], basins:[{"to":11,"swimmable":true,"surface":0,"seedX":9.5,"from":8}], terrain:{"0":[2,2],"1":[1,0],"2":[0,-1],"3":[-1,-1],"4":[-1,-1],"8":[-2,-3],"9":[-6,-6],"10":[-2,-1],"11":[-1,0],"-2":[3,2],"-1":[2,2]}},
   9: {title:'Zwei Brücken mit Geländewechsel',task:'Überquere die erste Schlucht, laufe über den Hügel und falle am Ende der Rampe auf den tieferen Boden. Überbrücke danach die zweite Schlucht und sammle die restlichen Sterne.',tip:'Die erste Gerade erreicht die ansteigende Erdrampe bei (4 | 3). Die zweite beginnt erst auf dem tieferen Boden bei (9 | 2).',targets:[{m:.25,b:2,xs:[1,2,3,4]},{m:.5,b:-2.5,xs:[9.5,10,11]}],pipes:[{x:-1.15,w:.65,height:3.15,kind:"cactus"}],blocks:[],basins:[{from:2,to:4,swimmable:false},{from:9,to:11,swimmable:false}],terrain:{'-2':[2,2],'-1':[2,2],0:[2,2],1:[2,1],4:[3,4],5:[4,5],6:[5,4],7:[2,2],8:[2,2]}},
   10: {title:'Absteigen und wieder aufsteigen',task:'Starte auf der Anhöhe, falle auf den tieferen Absatz und überquere die erste Schlucht auf einer fallenden Gerade und erreiche das Tal. Laufe ein Stück auf dem Boden, bevor du die zweite, steigende Brücke betrittst. Sammle alle Sterne.',tip:'Bestimme beide Geraden getrennt. Die erste erreicht den Talboden bei (6 | 0). Nutze für die zweite Gerade die gut ablesbaren Sterne bei x = 8 und x = 10.',targets:[{m:-.75,b:4.5,xs:[3.5,4,4.5,5,6]},{m:1.5,b:-11.5,xs:[8,26/3,28/3,10,32/3,34/3]}],pipes:[],blocks:[[5,4],[6,4],[7,4],[6,3]],basins:[{from:3,to:6,swimmable:false},{from:8,to:11,swimmable:true,surface:0}],terrain:{'-2':[5,4],'-1':[4,4],0:[4,4],1:[4,4],2:[2,1],8:[-1,-2]}}
 };
@@ -4776,6 +4788,33 @@ function drawGoal(scale = 1) {
     const axisLetterY = sy(yMax) + 5 - (H / (viewYMax - viewYMin)) * .5;
     addText({ x: x - 9, y: axisLetterY, 'font-size': 11, 'font-weight': 'bold', fill: '#fff', stroke: '#166534', 'stroke-width': 2, 'paint-order': 'stroke' }, 'Ziel', g);
 }
+// Der Fallschatten liegt auf der obersten tatsächlich vorhandenen Fläche
+// unter der Figur, niemals auf dem Boden unter einer konstruierten Brücke.
+function drawAirborneShadow(x, altitude){
+    const eps=1e-6;
+    let surface=null;
+    const consider=(y,m,kind,visible=true)=>{
+        if(Number.isFinite(y)&&y<=altitude+eps&&(!surface||y>surface.y+eps))surface={y,m,kind,visible};
+    };
+    const floor=terrainFloor(x), col=terrainColumn(Math.floor(x));
+    if(terrainAt(x)!=='pit')consider(floor,col[1]-col[0],'terrain');
+    for(const block of activeBlocks()){
+        if(x>=block.x-.5-eps&&x<=block.x+.5+eps)consider(block.y+.5,0,'block');
+    }
+    if(bridgesPrepared&&pathVisible){
+        const plan=currentBridgePlan();
+        [p,p2].forEach((curve,i)=>{
+            if(!curve||!plan[i]?.some(([a,b])=>x>=a-eps&&x<=b+eps))return;
+            const visible=!isHiddenPreviewMode()||traversedCurveSegments.some(s=>s.index===i+1&&x>=s.fromX-eps&&x<=s.toX+eps);
+            consider(evaluateFunction(curve,x),curve.m,'bridge',visible);
+        });
+    }
+    if(!surface||!surface.visible)return;
+    const distance=Math.max(0,altitude-surface.y), angle=-Math.atan(surface.m)*180/Math.PI;
+    const rx=Math.max(7,25-distance*4), opacity=Math.max(.035,.18-distance*.025);
+    const cx=sx(x),cy=sy(surface.y);
+    el('ellipse',{cx,cy,rx,ry:3.3,fill:'#172033',opacity,transform:`rotate(${angle} ${cx} ${cy})`,'data-player-shadow':surface.kind,'pointer-events':'none'});
+}
 function player() {
     // Spielfigur: gemeinsame Bewegung, Pose und Skin-Zeichnung.
     const celebratoryJump = celebrationMode === 'jump';
@@ -4810,10 +4849,7 @@ function player() {
     const baseY = sy(dancing ? 0 : altitude);
     const x = dancing ? sx(playerX) - 20 + hipSway : Math.round(sx(playerX) - 20);
     const y = Math.round(baseY - 60);
-    if (airborne && altitude >= 0) {
-        const shadowWidth = Math.max(9, 28 - altitude * 4);
-        el('ellipse', { cx: sx(playerX), cy: sy(0) + 7, rx: shadowWidth, ry: 4, fill: '#172033', opacity: .18 });
-    }
+    if (airborne) drawAirborneShadow(playerX, altitude);
     const deathY=clamp(y,23,H-60);
     const g = el('g', { transform: `translate(${x},${dead?deathY:y})${dancing ? ` rotate(${danceTilt} 20 42)` : ''}`, 'aria-label': dead?'Spielfigur ausgeschieden':sad ? 'Die Spielfigur ist traurig, weil Sterne fehlen' : dancing ? 'Die Spielfigur tanzt zum Levelabschluss' : (airborne ? 'Spielfigur fällt oder springt' : 'Spielfigur läuft oder steht'), 'data-mood':displayMood,'data-pose':dead?'dead':sad?'sad':airborne?'airborne':dancing?'dancing':walking?'walking':'standing','data-slope':slope });
     g.setAttribute('data-player-skin',playerSkin);
