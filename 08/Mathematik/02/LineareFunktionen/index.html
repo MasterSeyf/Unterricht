@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>M_08_LineareFunktionen_V109</title>
+<title>M_08_LineareFunktionen_V113</title>
 <style>
 :root { --ui-easing:cubic-bezier(.2,.75,.25,1); --ui-motion:.24s; --ui-fade:.18s; }
 * {
@@ -1153,6 +1153,11 @@ html { overflow-y: scroll; scrollbar-gutter: stable; }
 @media(hover:none) and (pointer:coarse){
  .formulaPanel .expressionPrefix,.formulaPanel .formula-boxes > .formulaPrefix{height:48px;}
 }
+/* iOS: readonly hält die Systemtastatur geschlossen, zeigt aber keinen nativen Cursor. */
+.mathTouchCaret{position:fixed;z-index:25;width:1.5px;background:#172033;pointer-events:none;animation:mathCaretBlink 1.06s step-end infinite;}
+.mathTouchCaret[hidden]{display:none!important;}
+@keyframes mathCaretBlink{0%,49%{opacity:1}50%,99%{opacity:0}100%{opacity:1}}
+.mathCaretMeasure{position:fixed;left:-100000px;top:0;visibility:hidden;white-space:pre;pointer-events:none;}
 </style>
 </head>
 <body>
@@ -1354,7 +1359,7 @@ let despawnAnimations = [];
 let objectAppearances = [];
 const DESPAWN_DURATION = 460;
 const despawnDuration=item=>item.type==='flooded-cactus'?1000:DESPAWN_DURATION;
-const GAME_VERSION = 109;
+const GAME_VERSION = 113;
 document.title = `M_08_LineareFunktionen_V${GAME_VERSION}`;
 const STORAGE_PREFIX = 'rampenLineareFunktionenKl8V';
 const CONTEXT_STORAGE_KEY = STORAGE_PREFIX + GAME_VERSION;
@@ -1667,12 +1672,12 @@ const LEVELS = {
   1: {title:'Ursprungsgerade mit Steigung 1', task:'Finde die Ursprungsgerade durch die ersten drei Sterne. Die Spielfigur läuft die Rampe hinauf, über die Blöcke und fällt am Ende wieder auf den Boden.', tip:'Eine Ursprungsgerade hat b = 0. Vergleiche x- und y-Koordinate eines Sterns.', targets:[{m:1,b:0,xs:[1,2,3]}], extraStars:[[10.5,1]], pipes:[], blocks:[[3,2],[4,2],[5,2],[6,2]], terrain:{2:[0,-1],3:[-1,-1],4:[-1,-1],5:[-1,-1],6:[-1,0],9:[0,1],10:[1,1],11:[1,0]}},
   2: {title:'Flache Rampe über die Schlucht', task:'Sammle die Sterne und überquere die Schlucht, ohne ins Wasser zu fallen.', tip:'Bei x = 2 liegt der Stern bei y = 1. Berechne m = y/x.', terrain:{'-2':[0,1],'-1':[1,1],0:[1,1],1:[1,1],2:[1,0]}, targets:[{m:.5,b:0,xs:[2,4,6,8,10]}], pipes:[{x:3.5,w:.8,height:1.1,kind:"cactus"},{x:9,w:.9,height:3.2}], blocks:[], basins:[{from:5,to:7,swimmable:false}]},
   3: {title:'Steigen mit Bruchsteigung', task:'Bestimme eine Gerade durch die Sterne. Überquere die Schlucht und erreiche die Blockplattform.', tip:'Nutze zwei gut ablesbare Sterne: Teile die Änderung der Höhe durch die Strecke nach rechts. Bestimme dann den y-Achsenabschnitt.', targets:[{m:1/3,b:1,xs:[6,7.5,9]}], extraStars:[[1.5,3]], pipes:[{x:8.6,w:.8,height:2.65,kind:'cactus'}], blocks:[[9,3],[10,3],[1,2],[2,2],[2,0],[2,1]], basins:[{from:5,to:8,swimmable:false}], terrain:{'-2':[2,2],'-1':[2,3],0:[3,3],1:[1,0],4:[0,-1]}},
-  4: {title:'Abtauchen auf einer Geraden', task:'Die Spielfigur startet auf einer Anhöhe mit abfallenden Erdrampen. Finde die fallende Gerade bis zu den Sternen unter Wasser. Am Ende führt eine Erdrampe zur Flagge.', tip:'Die Brücke beginnt bei (2 | 2). Pro vier Einheiten nach rechts geht es eine Einheit nach unten.', targets:[{m:-.25,b:2.5,xs:[3,4,6,8,10,10.5]}], pipes:[{x:-1.5,w:.8,height:3.25,kind:"cactus"}], blocks:[], basins:[{from:7,to:10,swimmable:true,surface:0}], terrain:{'-2':[3,3],'-1':[3,3],0:[3,3],1:[3,2],2:[2,1],3:[1,0],9:[-2,-2],10:[-2,-1],11:[-1,0]}},
+  4: {title:'Abtauchen auf einer Geraden', task:'Die Spielfigur startet auf einer Anhöhe mit abfallenden Erdrampen. Finde die fallende Gerade bis zu den Sternen unter Wasser. Am Ende führt eine Erdrampe zur Flagge.', tip:'Der Stern bei x = 4 liegt bei y = 1. Pro vier Einheiten nach rechts geht es eine Einheit nach unten.', targets:[{m:-.25,b:2,xs:[3,4,6,8,10,10.5]}], pipes:[{x:-1.5,w:.8,height:3.25,kind:"cactus"}], blocks:[], basins:[{from:7,to:10,swimmable:true,surface:0}], terrain:{'-2':[3,3],'-1':[3,3],0:[3,3],1:[3,2],2:[2,1],3:[1,0],9:[-2,-2],10:[-2,-1],11:[-1,0]}},
   5: {title:'Waagerecht unter Wasser', task:'Finde eine waagerechte Gerade durch die Sterne unter Wasser. Am Ende führt eine Erdrampe zurück zur Flagge.', tip:'Bei einer waagerechten Geraden ist die Steigung null.', targets:[{m:0,b:-1,xs:[7,9,10.5]}], pipes:[], blocks:[[3,1],[4,1]], basins:[{from:-2,to:12,swimmable:true,surface:0,seedX:4}], terrain:{"0":[-2,-1],"1":[-1,-1],"2":[-1,-2],"3":[-2,-2],"4":[-2,-2],"5":[-2,-3],"6":[-3,-3],"7":[-3,-3],"8":[-3,-2],"9":[-2,-2],"10":[-2,-1],"11":[-1,0],"-1":[-2,-2],"-2":[-1,-2]}},
   6: {title:'Vom Hochplateau ins Tal', task:'Starte auf dem Hochplateau und finde eine fallende Gerade über die Schlucht. Laufe den Hügel hinauf und falle auf den tieferen Boden. Finde eine steigende Gerade für den restlichen Weg.', tip:'Bestimme die beiden Geraden getrennt aus ihren Sternen. Die erste fällt, die zweite steigt. Nach dem Sturz beginnt die zweite Brücke bei (10 | 1).', targets:[{m:-.5,b:5.5,xs:[4,5,6,7]},{m:.5,b:-4,xs:[10,11,11.5]}], pipes:[{x:10.8,w:.6,height:1.1,kind:'cactus'},{"x":3.531013671875,"height":3.1456396484375,"kind":"cactus","w":0.8}], blocks:[], basins:[{from:5,to:6,swimmable:false,surface:0.5,seedX:5.588251953125}], terrain:{"0":[4,4],"1":[4,5],"2":[5,5],"3":[2,1],"4":[-2,-3],"5":[-8,-8],"6":[-1,0],"7":[2,3],"8":[3,2],"9":[1,1],"10":[1,0],"-2":[5,4],"-1":[4,4]}},
   7: {title:'Zwei steigende Geraden', task:'Die Spielfigur startet in einer trockenen Senke. Bestimme zwei steigende Geraden: Die erste führt zur Schlucht, die zweite übernimmt am Schnittpunkt und führt auf die Blockplattform.', tip:'Bestimme beide Steigungen aus je zwei Sternen. Die Geraden treffen sich bei (6 | 1,5). Die zweite Gerade trifft die Plattform bei (8 | 4).', targets:[{m:.75,b:-3,xs:[4,4.5,5,6]},{m:1.25,b:-6,xs:[6,7,8]}], pipes:[{"x":9.468130859375,"height":2.6223076171875004,"kind":"cactus","w":0.8}], blocks:[[8.0,3.0]], basins:[{from:5,to:8,swimmable:false,surface:0,seedX:7}], terrain:{"0":[-1,-1],"1":[-1,-1],"2":[-1,0],"5":[-2,-3],"6":[-8,-8],"7":[-8,-8],"8":[-1,0],"-2":[-1,-1],"-1":[-1,-1]}},
   8: {title:'Zwei Geraden kombinieren', task:'Die Spielfigur startet auf einer Anhöhe. Finde eine steigende und eine fallende Gerade. Am Schnittpunkt wechselt die Spielfigur und taucht ins Wasser. Erdrampen führen zurück zur Flagge.', tip:'Bestimme beide Gleichungen getrennt. Die Geraden treffen sich bei (5 | 3).', targets:[{m:.4,b:1,xs:[2.5,3,4,5]},{m:-.75,b:6.75,xs:[6,7,8,9,10,10.5]}], pipes:[{"x":4.510572753906248,"height":1.8109189453125,"kind":"plant","w":0.9}], blocks:[[7.0,3.0],[8.0,3.0]], basins:[{"to":11,"swimmable":true,"surface":0,"seedX":9.5,"from":8}], terrain:{"0":[2,2],"1":[1,0],"2":[0,-1],"3":[-1,-1],"4":[-1,-1],"8":[-2,-3],"9":[-6,-6],"10":[-2,-1],"11":[-1,0],"-2":[3,2],"-1":[2,2]}},
-  9: {title:'Zwei Brücken mit Geländewechsel',task:'Überquere die erste Schlucht, laufe über den Hügel und falle am Ende der Rampe auf den tieferen Boden. Überbrücke danach die zweite Schlucht und sammle die restlichen Sterne.',tip:'Die erste Gerade erreicht die ansteigende Erdrampe bei (4 | 3). Die zweite beginnt erst auf dem tieferen Boden bei (9 | 2).',targets:[{m:.25,b:2,xs:[1,2,3,4]},{m:.5,b:-2.5,xs:[9.5,10,11]}],pipes:[{x:-1.15,w:.65,height:3.15,kind:"cactus"}],blocks:[],basins:[{from:2,to:4,swimmable:false},{from:9,to:11,swimmable:false}],terrain:{'-2':[2,2],'-1':[2,2],0:[2,2],1:[2,1],4:[3,4],5:[4,5],6:[5,4],7:[2,2],8:[2,2]}},
+  9: {title:'Zwei Brücken mit Geländewechsel',task:'Überquere die erste wassergefüllte Schlucht, laufe über das Gelände und finde eine zweite Gerade über das nächste Becken. Sammle alle Sterne.',tip:'Die erste Gerade trifft die Erdkante bei (4 | 3). Bestimme die zweite Gerade aus den Sternen bei x = 10 und x = 11.',targets:[{m:.25,b:2,xs:[1,2,3,4]},{m:.5,b:-2.5,xs:[9.5,10,11]}],pipes:[{x:-1.15,w:.65,height:3.15,kind:"cactus"}],blocks:[],basins:[{from:9,to:11,swimmable:false,surface:0,seedX:9.774912109375},{from:2,to:4,swimmable:false,surface:-1,seedX:3.00768115234375}],terrain:{"0":[2,2],"1":[2,1],"2":[-8,-8],"3":[-8,-8],"4":[3,3],"5":[3,2],"6":[2,2],"7":[2,1],"8":[-1,-2],"9":[-8,-8],"10":[-3,-2],"11":[-1,0],"-2":[2,2],"-1":[2,2]}},
   10: {title:'Absteigen und wieder aufsteigen',task:'Starte auf der Anhöhe, falle auf den tieferen Absatz und überquere die erste Schlucht auf einer fallenden Gerade und erreiche das Tal. Laufe ein Stück auf dem Boden, bevor du die zweite, steigende Brücke betrittst. Sammle alle Sterne.',tip:'Bestimme beide Geraden getrennt. Die erste erreicht den Talboden bei (6 | 0). Nutze für die zweite Gerade die gut ablesbaren Sterne bei x = 8 und x = 10.',targets:[{m:-.75,b:4.5,xs:[3.5,4,4.5,5,6]},{m:1.5,b:-11.5,xs:[8,26/3,28/3,10,32/3,34/3]}],pipes:[],blocks:[[5,4],[6,4],[7,4],[6,3]],basins:[{from:3,to:6,swimmable:false},{from:8,to:11,swimmable:true,surface:0}],terrain:{'-2':[5,4],'-1':[4,4],0:[4,4],1:[4,4],2:[2,1],8:[-1,-2]}}
 };
 earnedStars=Number.isInteger(savedContexts.__earnedStars)&&savedContexts.__earnedStars>=0?Math.min(savedContexts.__earnedStars,10000):[...solvedLevels].reduce((sum,n)=>sum+levelStarTotal(n),0);
@@ -1980,10 +1985,14 @@ const BLOCK_TILE_COLORS = ['#e9b45d', '#d99b45', '#f0c475', '#dba04c', '#f4cb80'
 // Die Kollisionsbreite ist bewusst etwas kleiner als die sichtbare Figur.
 const PLAYER_HALF_WIDTH = .24;
 const PLAYER_HEADROOM = 58 / (H / (viewYMax - viewYMin)); // Figurhöhe in Koordinateneinheiten
+// Die tatsächliche Kopfoberkante, nicht ein zusätzlicher Sicherheitsabstand, begrenzt den Lauf.
+function hitsUpperBoundary(feetY){return feetY+PLAYER_HEADROOM>=viewYMax-1e-8;}
 const goalX = 12;
 // Die Flagge ist 0,4 Koordinateneinheiten hoch; ihr Mittelpunkt startet exakt bei y=6,5.
 const FLAG_TOP = 6.5, FLAG_HALF_HEIGHT = .2, FLAG_BOTTOM = FLAG_HALF_HEIGHT;
-let flagY = FLAG_TOP, flagLowering = false, flagElapsed = 0, flagDuration = 1600, attemptEnded = false, deathLocked = false;
+// Referenz: bisherige Abstiegslänge bei Ankunft auf y=3 (max(1600, 3*520)).
+const FLAG_SLIDE_DURATION = 1600;
+let flagY = FLAG_TOP, flagLowering = false, flagElapsed = 0, flagDuration = FLAG_SLIDE_DURATION, attemptEnded = false, deathLocked = false;
 let playerArrivalAltitude = null, playerArrivalStartAltitude = 0;
 // Nach einem erfolgreichen Levelabschluss springt die Spielfigur einmal zum Zielpunkt und tanzt dort weiter.
 let celebrationMode = null; // null, 'jump' oder 'dance'
@@ -1991,7 +2000,7 @@ let celebrationElapsed = 0, celebrationAltitude = 0;
 const CELEBRATION_JUMP_DURATION = 920;
 const CELEBRATION_JUMP_HEIGHT = 0.78;
 const CELEBRATION_END_X = 13;
-let deathCause = null; // collision oder boundary
+let deathCause = null; // collision, upper-collision oder boundary
 let playerMood = 'normal'; // normal, checking, sad (Sterne fehlen), hurt
 let appearanceAnimating = false, appearanceStartedAt = 0;
 const APPEAR_DURATION = 520, APPEAR_STAGGER = 95;
@@ -2228,6 +2237,20 @@ function beginPlayerFall(altitude) {
     playerFallVelocity = 0;
     playerLastFunctionProbeX = playerX;
 }
+// An einer von links erreichten oberen Erdkante endet eine Brücke ebenso
+// wie an einer Blockoberseite. Ein Abfahrtsrand (Gelände nur links) ist
+// dagegen weiterhin ein möglicher Beginn einer Brücke.
+function incomingTerrainCorner(c,edge){
+    const eps=1e-6;
+    if(!c||edge<=viewXMin||edge>=viewXMax||Math.abs(edge-Math.round(edge))>eps)return false;
+    edge=Math.round(edge);
+    const [la,lb]=terrainColumn(edge-1),[ra,rb]=terrainColumn(edge);
+    if(ra<=viewYMin+eps||Math.abs(evaluateFunction(c,edge)-ra)>eps)return false;
+    if(lb>ra+eps)return false;
+    if(Math.abs(lb-ra)<=eps&&Math.abs((lb-la)-(rb-ra))<=eps)return false;
+    // Der Graph muss vor der Kante tatsächlich frei über dem Gelände liegen.
+    return evaluateFunction(c,edge-.01)>terrainFloor(edge-.01)+1e-8;
+}
 function updateCurveRideState(previousX, currentX) {
     if (playerFallAltitude !== null) return;
     const curves = [[1,p],[2,p2]].filter(([i,c])=>c);
@@ -2235,6 +2258,13 @@ function updateCurveRideState(previousX, currentX) {
     if (playerCurveIndex !== null) {
         const active = playerCurveIndex === 1 ? p : p2;
         const other = playerCurveIndex === 1 ? p2 : p;
+        for(let edge=Math.ceil(previousX-1e-8);edge<=currentX;edge++){
+            if(incomingTerrainCorner(active,edge)){
+                playerCurveIndex=null;playerSupportedBlockId=null;
+                playerFreeY=terrainFloor(currentX);playerLastFunctionProbeX=currentX;
+                return;
+            }
+        }
         if (active && other && Math.abs(active.m-other.m)>eps) {
             const cross=(other.b-active.b)/(active.m-other.m);
             if (cross>previousX+eps && cross<=currentX+eps && evaluateFunction(active,cross) > viewYMin - .2) {
@@ -2262,6 +2292,9 @@ function updateCurveRideState(previousX, currentX) {
         const d0=evaluateFunction(c,previousX)-height, d1=evaluateFunction(c,currentX)-nextHeight;
         const end=evaluateFunction(c,currentX), floor=terrainFloor(currentX);
         if(end < floor-1e-7)continue;
+        // Am exakten Kontakt nicht im nächsten Schritt erneut auf dieselbe
+        // Fortsetzung aufspringen; der Lauf bleibt auf der Erdoberfläche.
+        if(!support && Math.abs(d0)<eps && incomingTerrainCorner(c,previousX))continue;
         // Auf gleicher Höhe ist eine waagerechte Gerade insbesondere an einer Beckenkante nutzbar.
         const crossing=Math.abs(d0)<eps || (d0*d1<=0 && Math.abs(d0-d1)>eps);
         if(!crossing)continue;
@@ -2523,7 +2556,7 @@ function drawCurve(params, fromX, toX, color, attrs={}) {
 // Der Mast ist ein Endanker, kein Ausgangspunkt für einen weiteren Abschnitt.
 function bridgeHitsGoal(c){
     const y=evaluateFunction(c,goalX);
-    return y>=terrainFloor(goalX)-1e-7 && y<=FLAG_TOP+1e-7;
+    return y>=terrainFloor(goalX)-1e-7 && y<=yMax+1e-7;
 }
 function bridgeSegments(c,other){
     const eps=1e-7, anchors=[], cuts=[viewXMin,0,goalX,viewXMax];
@@ -2626,7 +2659,7 @@ function predictedBridgeRuns(){
     bridgePredictionGeometry=[p?bridgeSegments(p,p2).filter(s=>!bridgeRoofedDeadEnd(p,s,solids)):[],p2?bridgeSegments(p2,p).filter(s=>!bridgeRoofedDeadEnd(p2,s,solids)):[]];
     try{
         playerX=0;playerFreeY=terrainFloor(0);playerCurveIndex=null;playerSlideBlockId=null;playerFallAltitude=null;playerFallVelocity=0;playerLastFunctionProbeX=0;playerArrivalAltitude=null;
-        playerSupportedBlockId=((level&&LEVELS[level].start)||(level===0&&sandboxEditing))?activeBlocks().filter(b=>b.x===-.5&&b.y+.5>=terrainFloor(0)-1e-8&&b.y+.5+PLAYER_HEADROOM<yMax).sort((a,b)=>b.y-a.y)[0]?.id||null:null;
+        playerSupportedBlockId=((level&&LEVELS[level].start)||(level===0&&sandboxEditing))?activeBlocks().filter(b=>b.x===-.5&&b.y+.5>=terrainFloor(0)-1e-8&&!hitsUpperBoundary(b.y+.5)).sort((a,b)=>b.y-a.y)[0]?.id||null:null;
         const dt=10;
         for(let k=0;k<Math.ceil(goalX/(dt*PLAYER_WALK_SPEED*PLAYER_WATER_SPEED_FACTOR))+2&&playerX<goalX-1e-8;k++){
             const old=playerX,prevY=trajectoryY(old),prevIndex=playerCurveIndex;
@@ -2642,7 +2675,7 @@ function predictedBridgeRuns(){
                 if(run&&run.index===idx&&Math.abs(run.to-old)<1e-6)run.to=playerX;
                 else{run={index:idx,from:old,to:playerX};runs.push(run);}
             }else run=null;
-            if((terrainAt(playerX)==='pit'&&trajectoryY(playerX)<=BASIN_DEATH_Y)||trajectoryY(playerX)+PLAYER_HEADROOM>=viewYMax-.10||collidedWithBlockSide())break;
+            if((terrainAt(playerX)==='pit'&&trajectoryY(playerX)<=BASIN_DEATH_Y)||hitsUpperBoundary(trajectoryY(playerX))||collidedWithBlockSide())break;
         }
     }finally{bridgePredictionGeometry=previousPrediction;[playerX,playerFreeY,playerCurveIndex,playerSupportedBlockId,playerSlideBlockId,playerFallAltitude,playerFallVelocity,playerLastFunctionProbeX,playerArrivalAltitude]=saved;}
     bridgeRouteCache={key,runs};return runs;
@@ -4850,11 +4883,13 @@ function player() {
     const x = dancing ? sx(playerX) - 20 + hipSway : Math.round(sx(playerX) - 20);
     const y = Math.round(baseY - 60);
     if (airborne) drawAirborneShadow(playerX, altitude);
-    const deathY=clamp(y,23,H-60);
+    // Beim Deckenkontakt bleibt der Fußpunkt an seiner Weltposition.
+    const upperDeath=dead&&deathCause==='upper-collision';
+    const deathY=upperDeath?y:clamp(y,23,H-60);
     const g = el('g', { transform: `translate(${x},${dead?deathY:y})${dancing ? ` rotate(${danceTilt} 20 42)` : ''}`, 'aria-label': dead?'Spielfigur ausgeschieden':sad ? 'Die Spielfigur ist traurig, weil Sterne fehlen' : dancing ? 'Die Spielfigur tanzt zum Levelabschluss' : (airborne ? 'Spielfigur fällt oder springt' : 'Spielfigur läuft oder steht'), 'data-mood':displayMood,'data-pose':dead?'dead':sad?'sad':airborne?'airborne':dancing?'dancing':walking?'walking':'standing','data-slope':slope });
     g.setAttribute('data-player-skin',playerSkin);
-    const tipped=dead&&deathCause==='collision';
-    const art=el('g',{transform:tipped?'translate(0,11) rotate(-68 20 43) scale(.92)':'', 'data-death-cause':dead?(deathCause||'boundary'):'none','data-death-posture':dead?(tipped?'tipped':'upright'):'none'},g);
+    const tipped=dead&&(deathCause==='collision'||upperDeath);
+    const art=el('g',{transform:upperDeath?'rotate(-68 20 60)':tipped?'translate(0,11) rotate(-68 20 43) scale(.92)':'', 'data-death-cause':dead?(deathCause||'boundary'):'none','data-death-posture':dead?(tipped?'tipped':'upright'):'none'},g);
     drawSkinArt(art,playerSkin,{airborne,dancing,displayMood,sad,dead,altitude,leftLift,rightLift,dancePhase,stride,slope,lean,walking});
     if(dead){
         const head=svg.createSVGPoint();head.x=20;head.y=5;
@@ -5476,6 +5511,12 @@ function openLevelQuiz(n){
     quizDialog.showModal();positionLevelQuiz();document.getElementById('levelQuizTitle').focus({preventScroll:true});
 }
 quizDialog.addEventListener('cancel',e=>e.preventDefault());
+// Enter prüft die gewählte Antwort unabhängig vom fokussierten Knopf.
+document.addEventListener('keydown',e=>{
+    if(!quizDialog.open||e.key!=='Enter'||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
+    e.preventDefault();e.stopPropagation();
+    if(!e.repeat&&!quizCheck.disabled)quizCheck.click();
+},true);
 quizRetry.onclick=()=>{closeLevelQuiz();resetRunState();status.textContent='Lauf zurückgesetzt.';scene();persistActiveContext();};
 quizCheck.onclick=()=>{
     if(quizLevel!==level||quizSelection===null)return;
@@ -5568,6 +5609,7 @@ function animate(t) {
         playerArrivalAltitude = 0;
     }
     if(storkFlight)advanceStorkTransport(dt);
+    const flagWasLowering=flagLowering;
     if (running) {
         const previousX = playerX;
         const previousBaseY = trajectoryY(previousX);
@@ -5626,10 +5668,26 @@ function animate(t) {
             scene();raf=0;return;
         }
         // Die Figur hat eine sichtbare Höhe. Stoppe vor dem oberen Rand, statt sie aus dem Bild fliegen zu lassen.
-        if (shownY + PLAYER_HEADROOM >= viewYMax - .10 || playerX - PLAYER_HALF_WIDTH < xMin) {
+        if (hitsUpperBoundary(shownY) || playerX - PLAYER_HALF_WIDTH < xMin) {
             running = false;
             playerMood = 'hurt';
-            deathLocked = true;deathCause='boundary';playSound('death');
+            deathLocked = true;
+            const upperHit=hitsUpperBoundary(shownY);
+            deathCause=upperHit?'upper-collision':'boundary';
+            if(upperHit){
+                // Kontakt innerhalb des letzten Bewegungsschritts bestimmen, statt
+                // den bereits über die Decke hinausgelaufenen Zustand darzustellen.
+                const limit=viewYMax-PLAYER_HEADROOM;
+                const contactY=previousBaseY<limit?Math.min(shownY,limit):previousBaseY;
+                if(previousBaseY<limit&&shownY>previousBaseY){
+                    const fraction=clamp((contactY-previousBaseY)/(shownY-previousBaseY),0,1);
+                    playerX=previousX+(playerX-previousX)*fraction;
+                }else if(previousBaseY>=limit){playerX=previousX;}
+                playerArrivalAltitude=contactY;
+                playerFallAltitude=null;playerFallVelocity=0;
+                updateCameraFollow(contactY,previousBaseY);
+            }
+            playSound('death');
             status.innerHTML = '<strong style="color:#b91c1c">Die Spielfigur ist zu hoch gelaufen und hat den oberen Rand berührt. Drücke Reset für einen neuen Versuch. ⚠️</strong>';
             scene();
             if (appearanceAnimating || blockDebris.length || despawnAnimations.length || objectAppearances.length)
@@ -5674,7 +5732,7 @@ function animate(t) {
             flagY = FLAG_TOP;
             playerArrivalStartAltitude = trajectoryY(playerX);
             playerArrivalAltitude = playerArrivalStartAltitude;
-            flagDuration = Math.max(1600, Math.abs(playerArrivalStartAltitude) * 520);
+            flagDuration = FLAG_SLIDE_DURATION;
             startFlagSound();
             playerMood = 'checking';
 
@@ -5688,7 +5746,7 @@ function animate(t) {
             return;
         }
     }
-    if (flagLowering) {
+    if (flagLowering && flagWasLowering) {
         flagElapsed += dt;
         const progress = Math.min(1, flagElapsed / flagDuration);
         updateFlagSound(progress);
@@ -5763,7 +5821,7 @@ function startRun() {
     }
     if(!applyFunctionInputs()) return;
     if (!running) {
-        if(playerX===0 && sandboxEditing && !playerCurveIndex) playerSupportedBlockId=blocks.filter(b=>b.x===-.5 && b.y+.5>=terrainFloor(0)-1e-8 && b.y+.5+PLAYER_HEADROOM<yMax).sort((a,b)=>b.y-a.y)[0]?.id||null;
+        if(playerX===0 && sandboxEditing && !playerCurveIndex) playerSupportedBlockId=blocks.filter(b=>b.x===-.5 && b.y+.5>=terrainFloor(0)-1e-8 && !hitsUpperBoundary(b.y+.5)).sort((a,b)=>b.y-a.y)[0]?.id||null;
         attemptStarted=true;
         playSound('start');running = true;
         updateMainControlState();
@@ -5920,7 +5978,7 @@ function resetFlagState() {
     flagY = FLAG_TOP;
     flagLowering = false;
     flagElapsed = 0;
-    flagDuration = 1600;
+    flagDuration = FLAG_SLIDE_DURATION;
     playerArrivalAltitude = null;
     playerArrivalStartAltitude = 0;
     playerCurveIndex = null;
@@ -5931,7 +5989,7 @@ function resetFlagState() {
     attemptEnded = false;
     appearanceAnimating = false;
     playerMood = 'normal';
-    if ((level && LEVELS[level].start) || (level===0 && sandboxEditing)) playerSupportedBlockId = blocks.filter(b=>b.x===-.5 && b.y+.5>=terrainFloor(0)-1e-8 && b.y+.5+PLAYER_HEADROOM<yMax).sort((a,b)=>b.y-a.y)[0]?.id || null;
+    if ((level && LEVELS[level].start) || (level===0 && sandboxEditing)) playerSupportedBlockId = blocks.filter(b=>b.x===-.5 && b.y+.5>=terrainFloor(0)-1e-8 && !hitsUpperBoundary(b.y+.5)).sort((a,b)=>b.y-a.y)[0]?.id || null;
 }
 function readUiFunctionState() {
     const value = id => document.getElementById(id).value;
@@ -8724,6 +8782,58 @@ const touchLayoutQuery=matchMedia('(hover:none) and (pointer:coarse)');
 const mathFields=[...document.querySelectorAll('.functionInput,.parambox')];
 const originalInputModes=new Map(mathFields.map(input=>[input,input.getAttribute('inputmode')]));
 let touchMathInput=null,touchMathBar=null;
+// Auf iOS bleiben die Felder readonly, damit keine Systemtastatur erscheint.
+// Der Cursor folgt der echten selectionStart/End-Position und der Textverschiebung.
+let mathTouchCaret=null,mathCaretMeasure=null,mathCaretFrame=0;
+function mathCaretMetrics(field){
+    const style=getComputedStyle(field),r=field.getBoundingClientRect();
+    if(!mathCaretMeasure){mathCaretMeasure=document.createElement('span');mathCaretMeasure.className='mathCaretMeasure';mathCaretMeasure.setAttribute('aria-hidden','true');document.body.append(mathCaretMeasure);}
+    for(const prop of ['fontFamily','fontSize','fontWeight','fontStyle','fontStretch','fontVariantNumeric','fontFeatureSettings','letterSpacing','wordSpacing','textTransform'])mathCaretMeasure.style[prop]=style[prop];
+    const width=text=>{mathCaretMeasure.textContent=text;return mathCaretMeasure.getBoundingClientRect().width;};
+    const left=r.left+parseFloat(style.borderLeftWidth)+parseFloat(style.paddingLeft),right=r.right-parseFloat(style.borderRightWidth)-parseFloat(style.paddingRight);
+    const available=Math.max(0,right-left),total=width(field.value);
+    const centered=style.textAlign==='center'&&total<available;
+    const start=left+(centered?(available-total)/2:0)-field.scrollLeft;
+    return {r,style,width,left,right,start};
+}
+function hideMathTouchCaret(){if(mathTouchCaret)mathTouchCaret.hidden=true;}
+function updateMathTouchCaret(){
+    mathCaretFrame=0;
+    const field=touchMathInput;
+    if(!touchLayoutQuery.matches||!field?.readOnly||document.activeElement!==field||!touchMathBar||touchMathBar.hidden||field.selectionStart!==field.selectionEnd||field.getClientRects().length===0){hideMathTouchCaret();return;}
+    const {r,style,width,left,right,start}=mathCaretMetrics(field);
+    const pos=field.selectionStart??field.value.length;
+    const x=start+width(field.value.slice(0,pos));
+    const clip=field.closest('aside.card')?.getBoundingClientRect();
+    if(x<left-1||x>right+1||r.bottom<=0||r.top>=innerHeight||(clip&&(r.top<clip.top-1||r.bottom>clip.bottom+1))){hideMathTouchCaret();return;}
+    if(!mathTouchCaret){mathTouchCaret=document.createElement('span');mathTouchCaret.className='mathTouchCaret';mathTouchCaret.setAttribute('aria-hidden','true');document.body.append(mathTouchCaret);}
+    const height=parseFloat(style.fontSize)*1.12;
+    mathTouchCaret.style.left=`${Math.min(right-1,Math.max(left,x))}px`;
+    mathTouchCaret.style.top=`${r.top+(r.height-height)/2}px`;
+    mathTouchCaret.style.height=`${height}px`;
+    mathTouchCaret.style.backgroundColor=style.color;mathTouchCaret.hidden=false;
+}
+function scheduleMathCaret(restart=false){
+    if(restart&&mathTouchCaret){mathTouchCaret.style.animation='none';void mathTouchCaret.offsetWidth;mathTouchCaret.style.animation='';}
+    if(!mathCaretFrame)mathCaretFrame=requestAnimationFrame(updateMathTouchCaret);
+}
+function revealMathCaret(field){
+    if(!field.readOnly||!touchLayoutQuery.matches)return;
+    const {width,start,left,right}=mathCaretMetrics(field),pos=field.selectionEnd??field.value.length;
+    const x=start+width(field.value.slice(0,pos));
+    if(x>right-2)field.scrollLeft+=x-right+2;
+    else if(x<left)field.scrollLeft-=left-x;
+    scheduleMathCaret(true);
+}
+function placeMathCaret(field,clientX){
+    if(!field.readOnly||!touchLayoutQuery.matches||!Number.isFinite(clientX))return;
+    const {width,start}=mathCaretMetrics(field);let pos=0,previous=0;
+    for(let i=1;i<=field.value.length;i++){
+        const next=width(field.value.slice(0,i));if(clientX-start<(previous+next)/2)break;
+        pos=i;previous=next;
+    }
+    field.setSelectionRange(pos,pos);revealMathCaret(field);
+}
 // Undo history is local to each field and invalidated by external edits (e.g. level changes).
 const mathEditHistory=new WeakMap();
 function mathHistory(field){let h=mathEditHistory.get(field);if(!h||h.current!==field.value){h={current:field.value,entries:[]};mathEditHistory.set(field,h);}return h;}
@@ -8746,7 +8856,7 @@ function configureMathFields(){
             input.readOnly=isAppleTouch();
         }else{const mode=originalInputModes.get(input);if(mode===null)input.removeAttribute('inputmode');else input.setAttribute('inputmode',mode);input.readOnly=false;}
     }
-    if(!touchLayoutQuery.matches&&touchMathBar)touchMathBar.hidden=true;
+    if(!touchLayoutQuery.matches&&touchMathBar){touchMathBar.hidden=true;hideMathTouchCaret();}
 }
 function editMathField(field,value){
     const h=mathHistory(field),start=field.selectionStart??field.value.length,end=field.selectionEnd??start;
@@ -8761,7 +8871,7 @@ function editMathField(field,value){
         h.entries.push({value:field.value,start,end});if(h.entries.length>100)h.entries.shift();
         field.setRangeText(value,from,to,'end');
     }
-    h.current=field.value;field.dispatchEvent(new Event('input',{bubbles:true}));
+    h.current=field.value;field.dispatchEvent(new Event('input',{bubbles:true}));revealMathCaret(field);
 }
 function showTouchMathBar(input){
     if(!touchLayoutQuery.matches)return;
@@ -8815,11 +8925,12 @@ function showTouchMathBar(input){
     touchMathInput=input;
     touchMathBar.querySelector('[data-math="x"]').disabled=!input.matches('.functionInput');
     const panel=input.closest('.formulaPanel');if(touchMathBar.parentElement!==panel)panel.append(touchMathBar);touchMathBar.hidden=false;
-    requestAnimationFrame(()=>{if(!touchMathBar.hidden&&touchMathInput===input)touchMathBar.scrollIntoView({block:'nearest',inline:'nearest'});});
+    requestAnimationFrame(()=>{if(!touchMathBar.hidden&&touchMathInput===input){touchMathBar.scrollIntoView({block:'nearest',inline:'nearest'});scheduleMathCaret(true);}});
 }
 for(const input of mathFields){
     input.addEventListener('focus',()=>{if(outsideMathPointer===null)showTouchMathBar(input);});
-    input.addEventListener('click',()=>{if(touchLayoutQuery.matches){input.focus({preventScroll:true});showTouchMathBar(input);}});
+    input.addEventListener('click',e=>{if(touchLayoutQuery.matches){input.focus({preventScroll:true});showTouchMathBar(input);if(e.detail||e.pointerType)placeMathCaret(input,e.clientX);scheduleMathCaret(true);}});
+    for(const event of ['select','input','keyup','scroll'])input.addEventListener(event,()=>scheduleMathCaret(event!=='scroll'));
     input.addEventListener('keydown',e=>{if(touchLayoutQuery.matches&&(e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&mathHistory(input).entries.length){e.preventDefault();e.stopPropagation();editMathField(input,'Undo');return;}if(!input.readOnly||!touchLayoutQuery.matches||e.ctrlKey||e.metaKey||e.altKey)return;
         if(/^[0-9xX+*\/(),.−-]$/.test(e.key)||['Backspace','Delete'].includes(e.key)){if(!input.matches('.functionInput')&&/^[xX]$/.test(e.key))return;e.preventDefault();e.stopPropagation();editMathField(input,e.key.toLowerCase()==='x'?'x':e.key);}
     });
@@ -8831,7 +8942,7 @@ configureMathFields();
 let outsideMathPointer=null, outsideMathTimer=0;
 const inMathEditor=target=>!!target?.closest?.('.functionInput,.parambox,.touchMathBar');
 function releaseMathPointer(){clearTimeout(outsideMathTimer);outsideMathTimer=0;outsideMathPointer=null;}
-function closeTouchMathBar(){if(!touchMathBar||touchMathBar.hidden)return;touchMathBar.hidden=true;const field=touchMathInput;touchMathInput=null;if(document.activeElement===field)field.blur();}
+function closeTouchMathBar(){if(!touchMathBar||touchMathBar.hidden)return;touchMathBar.hidden=true;hideMathTouchCaret();const field=touchMathInput;touchMathInput=null;if(document.activeElement===field)field.blur();}
 function closeMathIfUnfocused(){if(outsideMathPointer===null&&!inMathEditor(document.activeElement))closeTouchMathBar();}
 document.addEventListener('pointerdown',e=>{
     if(!touchLayoutQuery.matches||e.target.closest?.('.touchMathBar'))return;
@@ -8850,6 +8961,11 @@ document.addEventListener('click',e=>{
 },true);
 document.addEventListener('focusin',()=>{closeMathIfUnfocused();updateTouchViewport();});
 document.addEventListener('focusout',()=>requestAnimationFrame(()=>{closeMathIfUnfocused();updateTouchViewport();}));
+document.addEventListener('selectionchange',()=>scheduleMathCaret(true));
+document.addEventListener('scroll',()=>{if(touchMathInput)scheduleMathCaret();},true);
+window.addEventListener('resize',()=>{if(touchMathInput)scheduleMathCaret();});
+window.visualViewport?.addEventListener('resize',()=>{if(touchMathInput)scheduleMathCaret();});
+window.visualViewport?.addEventListener('scroll',()=>{if(touchMathInput)scheduleMathCaret();});
 window.addEventListener('resize',updateTouchViewport);window.visualViewport?.addEventListener('resize',updateTouchViewport);touchLayoutQuery.addEventListener?.('change',()=>{configureMathFields();updateTouchViewport();});updateTouchViewport();
 initSkinPicker();
 updateLevelLocks();
