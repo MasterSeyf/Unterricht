@@ -1,5 +1,5 @@
-# Unterrichtstools – Mathematik und Informatik
-Willkommen in diesem Repository! Hier finden Sie verschiedene interaktive und webbasierte Unterrichtsmaterialien für die Fächer Mathematik und Informatik. Die Materialien bestehen aus HTML-Webseiten und können direkt im Browser geöffnet und genutzt werden. Eine zusätzliche Installation ist daher nicht nötig. Sie dienen der Unterstützung des Unterrichts, der Veranschaulichung komplexer Themen sowie dem selbstständigen Lernen und Experimentieren.
+# Unterrichtstools – Mathematik, Informatik und Übergeordnetes
+In diesem Repository können verschiedene interaktive und webbasierte Unterrichtsmaterialien für die Fächer Mathematik und Informatik sowieso sonstige übergeordnete Anliegen gefunden werden. Die Materialien bestehen aus HTML-Webseiten und können direkt im Browser geöffnet und genutzt werden. Eine zusätzliche Installation ist daher nicht nötig. Sie dienen der Unterstützung des Unterrichts, der Veranschaulichung komplexer Themen sowie dem selbstständigen Lernen und Experimentieren.
 
 ## Verwendung Extern
 Hierbei sind die HTML-Dateien auf ihrem Gerät.
