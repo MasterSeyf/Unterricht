@@ -1,0 +1,24 @@
+.levels,#presetChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+.formulaPanel .formula-boxes{gap:3px;font-size:16px;align-items:center}
+.formulaPanel .formula-boxes .stepBtn{min-width:19px;width:21px;padding:0;font-size:10px}
+.formulaPanel .formula-boxes .parambox{padding-inline:1px;font-size:15px}
+.formulaPanel .formula-boxes .stepBtns{margin:0}
+.formulaPanel .formula-boxes .paramBox{max-width:none}
+.formulaPanel .functionInput{padding-right:84px}
+.squareKey{position:absolute;right:43px;top:5px;width:34px;height:34px;padding:0;background:#e6edf7;color:#233756;font-size:21px;line-height:1}
+@media (hover:none) and (pointer:coarse){.squareKey{display:none}.formulaPanel .functionInput{padding-right:calc((100% + 29px) / 6 + 9px)}}
+.formulaPanel .formula-boxes > span:not(.paramBox){padding-top:0}
+.formulaPanel .squareKey{right:45px;top:9px;width:27px;height:27px;min-width:27px;margin:0;border:1px solid #cbd5e1;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.formulaPanel .squareKey:hover{background:#cbd5e1}
+.formulaPanel{container-type:inline-size}
+@media (hover:none) and (pointer:coarse){.formulaPanel .squareKey{display:none}}
+@container (max-width:365px){
+  .formulaPanel .parameterModeFields .paramInputGroup{display:grid;grid-template-rows:40px 28px;height:70px;gap:2px;grid-template-columns:100%}
+  .formulaPanel .parameterModeFields .paramInputGroup .parambox{width:100%;height:40px}
+  .formulaPanel .parameterModeFields .stepBtns{display:flex;flex-direction:row;height:28px;gap:2px}
+  .formulaPanel .parameterModeFields .stepBtns .stepBtn{height:28px;flex:1 1 0;min-width:0}
+  .formulaPanel .parameterModeFields .formula-boxes{align-items:flex-start;font-size:15px;gap:2px;padding-right:37px}
+  .formulaPanel .parameterModeFields .formula-boxes > span:not(.paramBox):not(.formulaPrefix){line-height:40px}
+  .formulaPanel .parameterModeFields .formula-boxes > .formulaPrefix{height:40px;font-size:16px;flex-basis:40px}
+  .formulaPanel .parameterModeFields .clearParameterFunction{width:31px;height:31px;right:2px;top:5px}
+}

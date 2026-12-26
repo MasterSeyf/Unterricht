@@ -1,0 +1,1153 @@
+:root { --ui-easing:cubic-bezier(.2,.75,.25,1); --ui-motion:.24s; --ui-fade:.18s; }
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial,sans-serif;
+  background: #eef5ff;
+  color: #172033;
+}
+.app {
+  max-width: 1400px;
+  margin: auto;
+  padding: 18px;
+}
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.pageHeader h1 {
+  margin: 0 0 6px;
+}
+.sub {
+  color: #536078;
+  margin: 0 0 3px;
+  line-height: 1.35;
+}
+.headerActions {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+.headerActions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  height: auto;
+  align-self: flex-start;
+  line-height: 1.2;
+  margin: 0;
+  padding: 9px 12px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.settingsButton {
+  background: #1d4ed8;
+}
+.helpButton {
+  flex-shrink: 0;
+  background: #64748b;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0,1.7fr) minmax(320px,.8fr);
+  gap: 16px;
+  align-items: start;
+}
+/* Auf schmalen Bildschirmen bleibt das Spielfeld beim Scrollen zu den Eingaben sichtbar. */
+@media (max-width:900px) {
+  .layout > section.card { position: sticky; top: 0; z-index: 3; padding: 8px; }
+}
+.card {
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 5px 18px #1e325014;
+}
+/* Align the sidebar heading with the top edge of the game world. */
+.layout > aside.card > h2:first-child { margin-top: 0; }
+.formulaPanel {
+  display: block;
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+.formulaPanel h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: #172033;
+}
+.formulaPanel h3 {
+  color: #7c3aed;
+}
+#secondFunctionArea h3 {
+  color: #0f766e;
+}
+.formulaPanel .curveLegend {
+  font-size: 12px;
+  color: #475569;
+  margin: 8px 0 0;
+}
+#helpDialog {
+  width: min(560px,calc(100vw - 32px));
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 20px 60px #0f172a40;
+  color: #172033;
+}
+#helpDialog::backdrop {
+  background: #0f172a80;
+}
+#settingsDialog {
+  width: min(560px,calc(100vw - 32px));
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 20px 60px #0f172a40;
+  color: #172033;
+}
+#settingsDialog::backdrop {
+  background: #0f172a80;
+}
+#deleteAllDialog {
+  width: min(500px,calc(100vw - 32px));
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 20px 60px #0f172a40;
+  color: #172033;
+}
+#deleteAllDialog::backdrop { background: #0f172a80; }
+#deleteAllDialog h2 { margin: 0 0 12px; }
+#deleteAllDialog p { line-height: 1.5; margin: 0 0 20px; }
+.deleteConfirmButton { background: #dc2626; color: white; }
+#settingsDialog h2 {
+  margin: 0 0 12px;
+}
+#settingsDialog p {
+  line-height: 1.5;
+}
+.modeOptions {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+.modeOption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  text-align: left;
+  width: 100%;
+  margin: 0;
+  padding: 13px 14px;
+  background: #fff;
+  color: #172033;
+  border: 2px solid #cbd5e1;
+  border-radius: 11px;
+  font-weight: normal;
+  transition: border-color .15s,box-shadow .15s,background .15s;
+}
+.modeOption strong {
+  font-size: 15px;
+}
+.modeOption span {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #536078;
+}
+.modeOption.selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+  box-shadow: 0 0 0 3px #bfdbfe;
+}
+.settingsHelp {
+  font-size: 13px;
+  color: #5b667a;
+  margin: 12px 0 18px;
+}
+#helpTitle:focus { outline:none; }
+#helpDialog h2 {
+  margin: 0 0 12px;
+}
+#helpDialog p {
+  line-height: 1.55;
+  margin: 0 0 18px;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+/* Dialogtexte im Blocksatz ohne automatische Silbentrennung. */
+#settingsDialog p,
+.modeOption span:not(.modeDifficulty),
+#helpDialog p {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+.modeOptionTopLine {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+.modeOptionTopLine strong { flex: 1 1 auto; min-width: 0; }
+.modeOption .modeOptionTopLine { text-align: left; }
+.modeOption .modeDifficulty {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  text-align: right;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: bold;
+}
+#settingsDialog p { line-height: 1.5; }
+#helpDialog h3 { margin: 12px 0 7px; font-size: 16px; }
+#helpDialog .helpIntro { margin-bottom: 10px; }
+.formulaDefinition { margin: 0 0 8px; }
+.prefixEquals { transform: translateX(2px); }
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.dialogActions button {
+  margin: 0;
+}
+#scene {
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+  background: #bfe8ff;
+  touch-action: none;
+}
+.formulaArea {
+  display: inline-block;
+  text-align: left;
+}
+.formulaIntro {
+  margin: 0 0 3px;
+}
+.fieldHelp.examplesHelp {
+  margin: 0 0 12px;
+  font-size: 13px;
+}
+.curveLegend span {
+  font-weight: bold;
+}
+.freeModeFields,.parameterModeFields {
+  display: none;
+  min-height: 0;
+}
+.freeModeFields.active,.parameterModeFields.active {
+  display: block;
+}
+.expressionRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 40px;
+}
+.expressionPrefix {
+  display: block;
+  flex: 0 0 49px;
+  width: 49px;
+  text-align: left;
+  font: normal 20px/1.2 Georgia,serif;
+  white-space: nowrap;
+  color: #172033;
+  padding-top: 9px;
+}
+/* The names share a fixed-width slot, so the equals signs align without moving input boxes. */
+.expressionPrefix { display: flex; align-items: baseline; gap: 0; }
+.formula-boxes > .formulaPrefix { display: inline-flex; align-items: baseline; gap: 0; padding-top: 9px; }
+.prefixFunction { display: inline-block; flex: 0 0 34px; width: 34px; white-space: nowrap; }
+.prefixEquals { display: inline-block; flex: 0 0 auto; }
+.functionInputWrap {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.functionInput {
+  display: block;
+  height: 45px;
+  width: 100%;
+  min-width: 0;
+  padding: 9px 81px 9px 10px;
+  border: 2px solid #94a3b8;
+  border-radius: 8px;
+  background: #fff;
+  color: #172033;
+  font: 17px/1.35 Arial,sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1,"tnum" 1;
+}
+.functionInput:focus {
+  border-color: #2563eb;
+  outline: 3px solid #bfdbfe;
+}
+.clearFunctionInput {
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  transform: none;
+  width: 27px;
+  height: 27px;
+  min-width: 27px;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #e2e8f0;
+  color: #475569;
+  font: bold 16px/1 Arial,sans-serif;
+  border: 1px solid #cbd5e1;
+}
+.clearFunctionInput:hover {
+  background: #cbd5e1;
+  color: #172033;
+}
+
+.fieldHelp {
+  margin: 7px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #5b667a;
+}
+.fieldHelp code {
+  font-size: 12px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  padding: 1px 3px;
+}
+#firstFormulaArea {
+  border-left: 4px solid #7c3aed;
+}
+#secondFunctionArea {
+  border-left: 4px solid #0f766e;
+}
+.formula-boxes {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 4px;
+  flex-wrap: nowrap;
+  font: 20px Georgia,serif;
+  white-space: nowrap;
+}
+.formula-boxes > span:not(.paramBox) {
+  padding-top: 9px;
+}
+.formula-boxes > span:first-child {
+  display: inline-block;
+  flex: 0 0 49px;
+  width: 49px;
+  text-align: left;
+  padding-right: 0;
+}
+.parambox {
+  width: 62px;
+  padding: 7px 4px;
+  border: 2px solid #94a3b8;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 18px;
+  background: #fff;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.parambox.aBox {
+  width: 62px;
+}
+.parambox:focus {
+  border-color: #2563eb;
+  outline: 3px solid #bfdbfe;
+}
+.paramBox {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  vertical-align: top;
+}
+.paramInputGroup {
+  display: inline-flex;
+  align-items: center;
+}
+.paramLabel {
+  display: block;
+  width: 62px;
+  margin-top: 2px;
+  text-align: center;
+  font: 12px/14px Arial,sans-serif;
+  color: #64748b;
+}
+.paramBox.aGroup .paramLabel {
+  width: 62px;
+}
+.stepBtns {
+  display: inline-flex;
+  flex-direction: column;
+  margin-left: 2px;
+}
+.stepBtn {
+  margin: 0 0 2px;
+  padding: 1px 4px;
+  min-width: 20px;
+  height: 17px;
+  line-height: 13px;
+  border-radius: 4px;
+  background: #475569;
+  font-size: 9px;
+}
+.stepBtn:last-child {
+  margin-bottom: 0;
+}
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 13px;
+  margin: 5px 4px 0 0;
+  cursor: pointer;
+  font-weight: bold;
+  background: #1d4ed8;
+  color: #fff;
+}
+.mainControls {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 7px;
+  margin-top: 8px;
+}
+.mainControls button {
+  width: 100%;
+  margin: 0;
+}
+#simulate {
+  background: #475569;
+}
+#simulate:hover:not(:disabled){background:#334155;}
+#start {
+  background: #16a34a;
+}
+#stop {
+  background: #f59e0b;
+  color: #422006;
+}
+#reset {
+  background: #dc2626;
+}
+button:disabled{opacity:.55;cursor:not-allowed;filter:saturate(.72);}
+#simulate:disabled,#start:disabled,#stop:disabled,#reset:disabled{box-shadow:none;}
+.secondary {
+  background: #64748b;
+}
+.level {
+  background: #2563eb;
+}
+.level:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+.levels {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 7px;
+  margin-top: 8px;
+}
+.levels button {
+  margin: 0;
+  padding: 9px 4px;
+  font-size: 14px;
+}
+.levels button.current {
+  background: #1e40af;
+  box-shadow: inset 0 0 0 1.5px #172554, 0 1px 3px #1e3a8a26;
+}
+.levels button.current:hover:not(:disabled){background:#1e3a8a;}
+
+.levelInfo {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #93c5fd;
+  background: #eff6ff;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.levelInfo strong { display: block; margin-bottom: 3px; color: #1e3a8a; font-size: 15px; }
+
+.exponentRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font: 16px Georgia,serif;
+}
+/* Identische Kartenhöhe für Figurenwahl und Lehrkraft-Option. */
+#settingsDialog { --selection-card-height: 92px; }
+.unlockOption {
+  display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+  gap:5px; width:100%; height:var(--selection-card-height); margin:4px 0 16px;
+  padding:8px 12px; border:2px solid #cbd5e1; border-radius:10px;
+  background:white; color:#334155; text-align:left; font:normal 13px/1.35 Arial,sans-serif;
+  white-space:normal; transition:background .15s,border-color .15s,box-shadow .15s;
+}
+.unlockOption strong { font-size:15px; }
+.unlockOption:hover:not(.selected) {background:#f1f5f9;}
+.unlockOption.selected {background:#eff6ff;border-color:#2563eb;box-shadow:0 0 0 2px #bfdbfe;}
+@media(max-width:420px){#settingsDialog {--selection-card-height:108px;} .unlockOption{padding:6px 9px;font-size:12px;}}
+.status {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #f8fafc;
+  min-height: 44px;
+}
+.small {
+  font-size: 13px;
+  color: #5b667a;
+  line-height: 1.4;
+}
+.coins {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+.ok {
+  color: #166534;
+  font-weight: bold;
+}
+.coinsDone {
+  color: #ca8a04;
+  font-weight: bold;
+}
+.coinsMissed {
+  color: #dc2626;
+  font-weight: bold;
+}
+.sandboxTools {
+  display: none;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #c4b5fd;
+  border-radius: 10px;
+  background: #faf5ff;
+}
+.sandboxTools.active {
+  display: block;
+}
+.sandboxTools h3 {
+  margin: 0 0 6px;
+}
+.sandboxTools p {
+  margin: 5px 0 10px;
+}
+.sandboxToolButtons {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 6px;
+}
+.sandboxToolButtons button {
+  margin: 0;
+  padding: 9px 6px;
+  white-space: nowrap;
+}
+.sandboxToolButtons button,
+.sandboxHistoryButtons button,
+.sandboxDeleteButtons button {
+  height: 42px;
+  min-height: 42px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sandboxHistoryButtons,
+.sandboxDeleteButtons {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 6px;
+  margin-top: 7px;
+}
+.sandboxHistoryButtons button,
+.sandboxDeleteButtons button {
+  margin: 0;
+  min-width: 0;
+  padding: 8px 5px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.sandboxHistoryButtons .historyButton {
+  background: #e2e8f0;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+.sandboxHistoryButtons .historyButton:not(:disabled):hover {
+  background: #cbd5e1;
+}
+.sandboxDeleteButtons .deleteAction {
+  background: #dc2626;
+  color: #fff;
+}
+.sandboxDeleteButtons .deleteAction:disabled {
+  background: #94a3b8;
+  color: #f8fafc;
+}
+.sandboxHistoryButtons .historyButton:disabled {
+  opacity: .72;
+  cursor: not-allowed;
+}
+.sandboxToolButtons .toolChoice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: #fff;
+  color: #172033;
+  border: 2px solid #cbd5e1;
+  min-height: 42px;
+  transition: border-color .15s,box-shadow .15s,background .15s;
+}
+.sandboxToolButtons .toolChoice.active {
+  border-color: #2563eb;
+  background: #eff6ff;
+  box-shadow: 0 0 0 3px #bfdbfe;
+}
+.toolIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  line-height: 1;
+  min-width: 20px;
+}
+.pipeIcon {
+  color: #16a34a;
+}
+.starIcon {
+  color: #ca8a04;
+}
+.blockIcon {
+  color: #d99b18;
+}
+.sandboxSelection {
+  display: none !important;
+}
+.toolNote {
+  font-size: 12px;
+  color: #5b667a;
+  line-height: 1.4;
+}
+button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+  opacity: .6;
+}
+.hint {
+  background: #fff6e0;
+  border: 1px solid #f2c572;
+  color: #7a4a00;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 13px;
+  margin: 8px 0;
+}
+#sandbox {
+  background: #6d28d9;
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+@media (max-width:900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .formula-boxes {
+    font-size: 18px;
+  }
+  .parambox {
+    width: 62px;
+    font-size: 16px;
+  }
+  .parambox.aBox {
+    width: 62px;
+  }
+  .paramLabel {
+    width: 62px;
+  }
+  .paramBox.aGroup .paramLabel {
+    width: 62px;
+  }
+  .expressionPrefix {
+    flex-basis: 44px;
+    width: 44px;
+    font-size: 18px;
+  }
+  .formula-boxes > span:first-child {
+    flex-basis: 44px;
+    width: 44px;
+  }
+  .formula-boxes > span:not(.paramBox) {
+    padding-top: 10px;
+  }
+  .pageHeader {
+    gap: 8px;
+  }
+  .pageHeader h1 {
+    font-size: 24px;
+  }
+  .headerActions {
+    gap: 5px;
+  }
+  .helpButton,.settingsButton {
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+}
+@media (max-width:520px) {
+  .sandboxToolButtons {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .sandboxToolButtons button {
+    font-size: 13px;
+    padding: 8px 4px;
+  }
+  .sandboxHistoryButtons button,
+  .sandboxDeleteButtons button {
+    font-size: 12px;
+    padding: 8px 3px;
+  }
+  .pageHeader {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .headerActions {
+    flex-direction: row;
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+  .headerActions button {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    font-size: 14px;
+    padding: 9px 10px;
+  }
+  .expressionRow {
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .expressionPrefix {
+    flex-basis: 44px;
+    width: 44px;
+    font-size: 18px;
+    padding-top: 9px;
+  }
+  .functionInput {
+    font-size: 16px;
+  }
+}
+/*Kompakte Parameterfelder: -1,75 passt hinein und die Schrittknöpfe bleiben innerhalb des Panels.*/
+.parambox,.parambox.aBox {
+  width: 52px;
+  padding: 6px 2px;
+  font-size: 16px;
+}
+.paramLabel,.paramBox.aGroup .paramLabel {
+  width: 52px;
+}
+.stepBtns {
+  margin-left: 1px;
+}
+.stepBtn {
+  min-width: 16px;
+  padding: 1px 2px;
+  font-size: 8px;
+}
+@media (max-width:900px) {
+  .parambox,.parambox.aBox {
+    width: 52px;
+    font-size: 16px;
+  }
+  .paramLabel,.paramBox.aGroup .paramLabel {
+    width: 52px;
+  }
+}
+@media (max-width:520px) {
+  .formula-boxes {
+    gap: 2px;
+    font-size: 16px;
+  }
+  .formula-boxes > span:first-child {
+    flex-basis: 44px;
+    width: 44px;
+  }
+  .parambox,.parambox.aBox {
+    width: 48px;
+    padding: 5px 1px;
+    font-size: 14px;
+  }
+  .paramLabel,.paramBox.aGroup .paramLabel {
+    width: 48px;
+  }
+  .stepBtns {
+    margin-left: 0;
+  }
+  .stepBtn {
+    min-width: 14px;
+    padding: 0 1px;
+    height: 15px;
+    font-size: 8px;
+  }
+}
+/* Beide Eingabemodi erhalten exakt dieselbe Feldhöhe. */
+.functionInput { height: 45px; box-sizing: border-box; }
+.paramInputGroup { height: 45px; align-items: stretch; }
+.parambox,.parambox.aBox { height: 45px; box-sizing: border-box; padding: 0 2px; line-height: 1.2; }
+.stepBtns { height: 45px; justify-content: center; gap: 2px; margin-left: 1px; }
+.stepBtn { height: 17px; flex: 0 0 17px; margin: 0; line-height: 13px; }
+
+/* Schwierigkeitsgrade im Modusdialog: Farbe bleibt dezent, die Auswahlkontur zeigt den aktiven Modus. */
+.modeOption .difficulty-hard { background: #fee2e2; color: #991b1b; }
+.modeOption .difficulty-normal { background: #fef3c7; color: #92400e; }
+.modeOption .difficulty-easy,
+.modeOption .difficulty-easier { background: #dcfce7; color: #166534; }
+.formulaDefinition code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; background: #e2e8f0; border-radius: 3px; padding: 1px 3px; }
+
+.functionInput {padding-right:42px;}
+@media(min-width:901px){.layout>section.card{position:sticky;top:8px;}}
+.formula-boxes .parambox {width:80px;font-size:17px;}
+.formula-boxes .paramLabel {width:80px;}
+#helpDialog,#settingsDialog,#deleteAllDialog {max-height:calc(100dvh - 32px);overflow:auto;}
+@media(max-width:900px){#scene{max-height:43dvh;} .layout>section.card{background:white;}}
+@media(max-width:520px){.formula-boxes .parambox,.formula-boxes .paramLabel{width:64px;}.formula-boxes .parambox{font-size:15px;}}
+button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px;}
+.levels button:focus-visible{outline:2px solid #64748b;outline-offset:2px;}
+
+.sidebarIntroHeader {display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0;padding:9px 10px;border:1px solid #dbe4f0;border-radius:10px;background:#f8fafc;color:#172033;font:inherit;font-weight:700;text-align:left;cursor:pointer;transition:background .15s,border-color .15s;}
+.sidebarIntroHeader:hover {background:#eff6ff;border-color:#93c5fd;}
+.sidebarIntroHeading {margin:0;font-size:22px;}
+.sidebarIntroToggle {flex:0 0 21px;width:21px;height:21px;color:#475569;transition:transform var(--ui-motion) var(--ui-easing);pointer-events:none;}
+.sidebarIntroHeader[aria-expanded="false"] .sidebarIntroToggle {transform:rotate(-90deg);}
+.sidebarIntroBody {display:grid;grid-template-rows:1fr;min-height:0;opacity:1;transform:translateY(0);transition:grid-template-rows var(--ui-motion) var(--ui-easing),opacity var(--ui-fade) ease,transform var(--ui-motion) var(--ui-easing);}
+.sidebarIntroBody.is-collapsed {grid-template-rows:0fr;opacity:0;transform:translateY(-3px);pointer-events:none;}
+.sidebarIntroInner {min-height:0;overflow:hidden;}
+.sidebarIntroText {padding:8px 0 10px;}
+.sidebarIntroText .examplesHelp {margin-bottom:0;}
+#levelInfo {margin-top:8px;}
+
+.terrainEditor{border-top:1px solid #cbd5e1;margin-top:12px;padding-top:8px}
+.terrainEditor h4{margin:0 0 6px;font-size:15px}
+.terrainButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.terrainButtons .toolChoice{margin:0;min-width:0;padding:8px 4px;font-size:12px;min-height:42px;background:#fff;color:#172033;border:2px solid #cbd5e1;transition:border-color .15s,box-shadow .15s,background .15s}
+.terrainButtons .toolChoice.active{border-color:#2563eb;background:#eff6ff;box-shadow:0 0 0 3px #bfdbfe}
+.terrainButtons .toolChoice:hover:not(.active){background:#f1f5f9;border-color:#94a3b8}
+
+/* Stabile Breiten unabhängig von Seitenhöhe und Inhalt des aktuellen Levels. */
+html { overflow-y: scroll; scrollbar-gutter: stable; }
+.layout > .card { min-width: 0; }
+.layout { grid-template-columns: minmax(0, 68fr) minmax(320px, 32fr); }
+.levelInfo, .status, .toolNote { overflow-wrap: anywhere; }
+.levels { grid-template-columns: repeat(5,minmax(0,1fr)); }
+.levels button{font-size:clamp(10px,1vw,13px);padding:8px 2px;}
+.skinPicker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0 14px}.skinChoice{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:6px 2px;background:white;color:#334155;border:2px solid #cbd5e1;border-radius:10px;font-size:11px;line-height:1.1}.skinChoice{height:var(--selection-card-height);justify-content:center}.skinChoice span{overflow-wrap:anywhere}.skinChoice svg{width:40px;height:60px;max-width:100%;overflow:visible}.skinChoice.selected{background:#eff6ff;border-color:#2563eb;box-shadow:0 0 0 2px #bfdbfe}.skinChoice:hover{background:#f1f5f9}.readTaskTag{display:inline-block;background:#edf3ff;border:1px solid #bfdbfe;border-radius:5px;color:#1e40af;padding:2px 6px;font-size:12px;margin:4px 0}
+.mainControls { grid-template-columns: repeat(4,minmax(0,1fr)); gap:4px; }
+.mainControls button { min-width:0; min-height:30px; padding:6px 2px; font-size:clamp(10px,.92vw,13px); line-height:1.2; white-space:nowrap; }
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+/* Vier kompakte Objektwerkzeuge in einer Zeile. */
+.sandboxToolButtons {grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;}
+.sandboxToolButtons .toolChoice {min-width:0;padding:4px 1px;font-size:11px;gap:2px;flex-direction:column;line-height:1.1;height:43px;min-height:43px;}
+.sandboxToolButtons .toolIcon {order:-1;width:16px;height:16px;min-width:16px;font-size:16px;flex:none;}
+/* Kamera bleibt auf dem ursprünglichen Ausschnitt; Bedienelemente außerhalb der Zeichenfläche. */
+#scene, #scene * {user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+#scene text {pointer-events:none;}
+#scene {cursor:grab;overflow:hidden;}
+#scene.is-camera-dragging {cursor:grabbing;}
+#scene.is-editing:not(.is-camera-dragging) {cursor:crosshair;}
+/* Hinweise direkt in der oberen rechten Spielfeldecke, ohne zusätzliche Leiste. */
+.playfieldViewport {position:relative;}
+#levelHintButton {position:absolute;z-index:6;top:7px;right:8px;margin:0;padding:5px 9px;min-height:25px;border-radius:7px;font-size:11px;line-height:1.2;background:#fff4d7ed;color:#795217;border:1px solid #d6b773;box-shadow:0 1px 4px #17203315;}
+#levelHintButton:hover,#levelHintButton[aria-expanded="true"] {background:#ffe8ae;}
+#levelHintButton[hidden],.levelHintOverlay[hidden] {display:none!important;}
+.levelHintOverlay {position:absolute;z-index:5;right:8px;top:39px;width:min(308px,calc(100% - 16px));max-height:calc(100% - 47px);overflow:auto;box-sizing:border-box;touch-action:pan-y;background:#fff9e9f7;color:#4a3519;border:1px solid #d6b773;border-radius:11px;padding:12px;box-shadow:0 8px 24px #17203330;opacity:0;transform:scale(.84);transform-origin:center;pointer-events:none;transition:opacity .22s ease,transform .22s cubic-bezier(.2,.75,.25,1);}
+.levelHintOverlay.is-visible {opacity:1;transform:scale(1);pointer-events:auto;}
+.levelHintOverlay p {font-size:14px;line-height:1.5;margin:0;}
+@media(prefers-reduced-motion:reduce){.levelHintOverlay{transition:none;}}
+
+/* Sandbox: drei kompakte, getrennte Arbeitsbereiche. */
+[hidden]{display:none!important;}
+.sandboxTabs,.shareSwitch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:4px;background:#e8eef6;border:1px solid #d5dfeb;border-radius:11px;margin:0 0 12px;}
+.sandboxTabs button,.shareSwitch button{margin:0;padding:9px 2px;min-width:0;font-size:clamp(11px,1.05vw,14px);background:transparent;color:#475569;border-radius:7px;white-space:nowrap;}
+.sandboxTabs button[aria-selected="true"],.shareSwitch button[aria-pressed="true"]{background:#fff;color:#1d4ed8;box-shadow:0 1px 4px #33415526;}
+#sandboxTools.active{margin-top:0;}
+#sandboxDescriptionWrap{margin:8px 0 12px;}
+#sandboxDescriptionWrap .sandboxFieldLabel{margin:0 0 5px;font-size:15px;color:#1e3a8a;}
+#sandboxDescriptionWrap #sandboxDescription{background:transparent;border:0;padding:0;line-height:1.45;font-size:14px;min-height:4.35em;resize:vertical;}
+#sandboxDescriptionWrap #sandboxDescription::placeholder{color:#526886;opacity:1;}
+#sandboxDescriptionWrap #sandboxDescription:focus-visible{outline:2px solid #93c5fd;outline-offset:3px;}
+.terrainButtons .toolChoice{display:flex;align-items:center;justify-content:center;gap:5px;}
+.terrainIcon{width:19px;height:19px;flex:0 0 19px;pointer-events:none;}
+.sandboxFieldLabel{display:block;font-size:12px;font-weight:700;color:#475569;margin:9px 0 5px;}
+#sandboxDescription,#sandboxSharePanel textarea{display:block;width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;padding:9px;background:#fff;color:#172033;font:inherit;font-size:13px;resize:vertical;}
+#sandboxSharePanel{padding:12px;background:#f8fafc;border:1px solid #dbe4f0;border-radius:10px;min-width:0;}
+#sandboxSharePanel h3{margin:0 0 8px;font-size:17px;}
+.shareSwitch{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px;margin-bottom:6px;}
+.shareActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
+.shareActions button,#importShare{margin:7px 0 0;padding:9px 3px;font-size:12px;}
+#shareUrl{overflow-wrap:anywhere;word-break:break-all;font-family:monospace!important;font-size:11px!important;}
+#shareQrCanvas{display:block;width:min(100%,270px);height:auto;margin:10px auto;background:#fff;image-rendering:pixelated;border:1px solid #e2e8f0;}
+.shareImport{border-top:1px solid #dbe4f0;margin-top:10px;padding-top:4px;}
+#importShare{width:100%;}
+/* V59: feste Textfelder und getrennte Sandbox-Speicherplätze */
+#sandboxDescriptionWrap #sandboxDescription{height:4.35em;min-height:4.35em;max-height:4.35em;resize:none;overflow-y:hidden;overflow-wrap:anywhere;}
+#sandboxDescriptionWrap.too-long{background:#fee2e2;border-color:#ef4444;box-shadow:0 0 0 2px #fca5a5;}
+#sandboxDescriptionWrap.too-long .sandboxFieldLabel{color:#991b1b;}
+#sandboxDescriptionWrap.too-long #sandboxDescription{color:#991b1b;}
+#sandboxSharePanel #shareUrl,#sandboxSharePanel #shareImport{display:block;width:100%;box-sizing:border-box;height:calc(8.4em + 20px);min-height:calc(8.4em + 20px);max-height:calc(8.4em + 20px);line-height:1.4;font:11px/1.4 monospace;resize:none;overflow-y:scroll;overflow-wrap:anywhere;word-break:break-all;scrollbar-gutter:stable;padding:9px;border:1px solid #cbd5e1;border-radius:8px;}
+#sandboxSharePanel #shareImport.invalid-share{background:#fee2e2;border-color:#ef4444;box-shadow:0 0 0 2px #fca5a5;color:#991b1b;}
+.shareActions{grid-template-columns:1fr;}
+.sandboxSlots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0;}
+.sandboxSlots button{margin:0;padding:8px 2px;font-size:12px;background:#e8eef6;color:#334155;border:1px solid #cbd5e1;}
+.sandboxSlots button[aria-pressed="true"]{background:#dbeafe;color:#1d4ed8;border-color:#2563eb;}
+#importSlotDialog{width:min(440px,calc(100vw - 32px));box-sizing:border-box;max-height:calc(100dvh - 32px);overflow:auto;}
+.importSlotChoices{display:grid;gap:7px;margin:12px 0;}
+.importSlotChoices button{margin:0;text-align:left;background:#f8fafc;color:#172033;border:1px solid #cbd5e1;padding:10px;white-space:normal;overflow-wrap:anywhere;}
+.importSlotChoices button[aria-pressed="true"]{border-color:#2563eb;background:#dbeafe;box-shadow:0 0 0 1px #2563eb;}
+.importSlotChoices small{display:block;margin-top:3px;font-weight:normal;color:#475569;}
+#importSlotWarning{min-height:2.8em;color:#92400e;font-size:13px;}
+/* Einheitliche, dezente Druckanimation ohne Layoutverschiebung. */
+:where(.mainControls button,.levels button,#sandbox,.sandboxSlots button,#showSettings,#showHelp,#copyShareLink,.dialogActions button):not(:disabled):active{transform:scale(.96);filter:brightness(.93);}
+@media(prefers-reduced-motion:reduce){:where(.mainControls button,.levels button,#sandbox,.sandboxSlots button,#showSettings,#showHelp,#copyShareLink,.dialogActions button):active{transform:none;}}
+
+/* V62: ruhige Fehlerübergänge, einheitliche Überschriften und Lernfortschritt. */
+#sandboxDescriptionWrap,#sandboxSharePanel #shareImport{transition:background-color .24s ease,border-color .24s ease,box-shadow .24s ease,color .24s ease;}
+#sandboxDescriptionWrap .sandboxFieldLabel,#sandboxDescriptionWrap #sandboxDescription{transition:color .24s ease;}
+#sandboxTools h3,#sandboxSharePanel h3,#sandboxDescriptionWrap .sandboxFieldLabel{font-size:15px;line-height:1.3;font-weight:700;}
+.formulaPanel h3{font-size:15px;line-height:1.3;}
+.levels button.unsolved{background:repeating-linear-gradient(135deg,#fff8ef 0 5px,#f9eedf 5px 9px);color:#735738;box-shadow:inset 0 0 0 1px #e4d2b9;}
+.levels button.unsolved:hover:not(:disabled){background:repeating-linear-gradient(135deg,#fcf2e4 0 5px,#f5e6d2 5px 9px);}
+.levels button.unsolved.current{box-shadow:inset 0 0 0 1.5px #ad9271,0 1px 3px #73573818;}
+@media(prefers-reduced-motion:reduce){#sandboxDescriptionWrap,#sandboxSharePanel #shareImport,#sandboxDescriptionWrap .sandboxFieldLabel,#sandboxDescriptionWrap #sandboxDescription{transition:none;}}
+/* V63: gleiche Innenabstände und Typografie in allen Sandbox-Reitern. */
+#sandboxDescriptionWrap,#sandboxTools.active,#sandboxSharePanel{margin-top:0;padding:12px;border-width:1px;box-sizing:border-box;}
+#sandboxDescriptionWrap .sandboxFieldLabel,#sandboxTools > h3,#sandboxSharePanel > h3{display:block;margin:0 0 6px;font-size:15px;line-height:1.3;font-weight:700;color:#1e3a8a;}
+#sandboxDescriptionWrap #sandboxDescription,#sandboxTools > h3 + p.toolNote,#sandboxSharePanel > h3 + p.toolNote{margin:0;padding:0;font-family:inherit;font-size:14px;line-height:1.45;}
+#sandboxTools > h3 + p.toolNote,#sandboxSharePanel > h3 + p.toolNote{margin-bottom:10px;}
+#sandboxDescriptionWrap.too-long .sandboxFieldLabel{color:#991b1b;}
+/* V64: Gemeinsame Ausgangsposition der Aufgabenbeschreibung. */
+:is(#sidebarIntroHeading,#parameterHintHeading){font-size:clamp(11px,1.05vw,14px);}
+:is(#introToggle,#parameterHintToggle){box-sizing:border-box;height:calc(10px + 18px + 1.2 * clamp(11px,1.05vw,14px));min-height:40px;padding:4px 10px;line-height:1.2;}
+:is(#introToggle,#parameterHintToggle) span{min-width:0;}
+#sandboxTabs{box-sizing:border-box;height:calc(10px + 18px + 1.2 * clamp(11px,1.05vw,14px));min-height:40px;}
+#sandboxTabs button{line-height:1.2;padding-block:0;}
+#levelInfo{margin-top:12px;padding:12px;box-sizing:border-box;}
+#levelInfo strong{font-size:15px;line-height:1.3;margin:0 0 6px;}
+
+/* V65: Der Rahmen umfasst Überschrift und animiert aufklappbaren Inhalt. */
+:is(#sidebarIntroPanel,#parameterHint){border:1px solid #dbe4f0;border-radius:10px;background:#f8fafc;overflow:hidden;}
+:is(#sidebarIntroPanel,#parameterHint) :is(#introToggle,#parameterHintToggle){border:0;border-radius:9px;min-height:38px;height:calc(max(40px, 28px + 1.2 * clamp(11px,1.05vw,14px)) - 2px);}
+:is(#sidebarIntroPanel,#parameterHint) .sidebarIntroBody{transform:none;}
+:is(#sidebarIntroPanel,#parameterHint) .sidebarIntroText{padding:4px 10px 10px;display:flex;flex-direction:column;gap:3px;}
+:is(#sidebarIntroPanel,#parameterHint) .sidebarIntroText p{margin:0;font-size:13px;line-height:1.4;}
+/* Identische Abstände vor den beiden Auswahlgruppen. */
+#settingsDialog h3{margin:0;font-size:1.17em;}
+#settingsTitle:focus{outline:none;}
+#settingsDialog .modeOptions{margin:6px 0 16px;}
+#settingsDialog .skinPicker{margin:6px 0 14px;}
+@media(prefers-reduced-motion:reduce){:is(#sidebarIntroPanel,#parameterHint) .sidebarIntroBody,:is(#sidebarIntroPanel,#parameterHint) .sidebarIntroToggle{transition:none;}}
+#sandboxTools > h3{color:inherit;}
+#shareQrInfo{text-align:center;}
+#sandboxTools .terrainEditor .toolNote{font-size:14px;line-height:1.45;}
+#runFeedback{margin-top:12px;padding:10px;background:#f8fafc;border-radius:8px;}
+#runFeedback .coins{margin:0 0 5px;}
+#runFeedback .status{margin:0;padding:0;min-height:0;background:none;white-space:pre-line;}
+#levelQuizDialog{position:fixed;inset:auto;margin:0;box-sizing:border-box;width:min(510px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;scrollbar-gutter:stable;border:1px solid #cbd5e1;border-radius:15px;padding:22px;color:#172033;background:#fff;box-shadow:0 20px 65px #0f172a40;}
+#levelQuizDialog::backdrop{background:#0f172a72;}
+#levelQuizDialog[open]{animation:quizPop .22s cubic-bezier(.2,.75,.3,1) both;}
+@keyframes quizPop{from{opacity:0;transform:translateY(7px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#levelQuizDialog[open]{animation:none}}
+#levelQuizTitle{font-size:20px;margin:0 0 5px;outline:none;}
+.quizSubtitle{font-size:13px;color:#64748b;margin:0 0 16px;}
+#levelQuizQuestion{font-size:15px;line-height:1.5;margin:0 0 12px;font-weight:600;}
+#levelQuizChoices{display:grid;gap:8px;}
+.quizChoice{display:flex;align-items:flex-start;gap:10px;text-align:left;background:#f8fafc;color:#243247;border:1.5px solid #cbd5e1;border-radius:9px;padding:10px;margin:0;width:100%;font-size:14px;font-weight:500;line-height:1.45;transition:background .18s,border-color .18s,color .18s;}
+.quizChoice .quizLetter{flex:none;font-weight:800;color:#64748b;}
+.quizChoice[aria-pressed=true]{border-color:#5279c7;background:#eff6ff;color:#1e40af;}
+.quizChoice.is-incorrect{background:#fef2f2;border-color:#dc8b8b;color:#991b1b;}
+.quizChoice.is-correct{background:#ecfdf5;border-color:#6bb994;color:#166534;}
+.quizChoice:disabled{opacity:1;cursor:default;}
+#levelQuizFeedbackArea{display:grid;box-sizing:border-box;margin:12px 0 0;padding:10px 12px;min-height:66px;border:1px solid #e2e8f0;border-radius:9px;background:#f8fafc;font-size:14px;line-height:1.5;overflow-wrap:anywhere;}
+#levelQuizFeedbackArea > *{grid-area:1 / 1;margin:0;min-width:0;font:inherit;}
+.quizFeedbackReserve{visibility:hidden;pointer-events:none;}
+#levelQuizFeedback:empty::before{content:"Feedback";color:#64748b;}
+#levelQuizFeedback.wrong{color:#9f3434;}#levelQuizFeedback.correct{color:#166534;}
+#levelQuizDialog .dialogActions{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px;}
+#levelQuizDialog .dialogActions button{min-width:0;padding:9px 4px;font-size:13px;line-height:1.3;min-height:38px;}
+#levelQuizRetry{grid-column:1;grid-row:1;}
+#levelQuizCheck{grid-column:2;grid-row:1;}
+@media(max-width:450px){#levelQuizDialog{padding:15px;}#levelQuizFeedbackArea{padding:8px;}#levelQuizDialog .dialogActions button{height:54px;}}
+
+/* V77: Touch-Layout. Desktopregeln bleiben unverändert. */
+.touchMathBar{display:none;}
+@media (hover:none) and (pointer:coarse){
+ html{overflow-y:auto;scrollbar-gutter:auto;}
+ body{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+ .app{padding:10px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));padding-bottom:max(10px,env(safe-area-inset-bottom));}
+ .pageHeader{margin-bottom:10px;gap:8px;align-items:center;}.pageHeader h1{font-size:clamp(20px,3vw,28px);margin:0;line-height:1.15;}
+ .headerActions{align-self:center;gap:6px;}.headerActions button{font-size:14px;min-height:44px;padding:8px 10px;}
+ .layout{gap:10px;grid-template-columns:minmax(0,1fr);}.layout>.card{padding:10px;min-width:0;}
+ .layout>section.card{position:sticky;top:0;z-index:3;}
+ .playfieldViewport{width:100%;margin:0 auto;max-width:min(100%,calc(var(--touch-vh,100vh)*.72));}
+ #scene{width:100%;height:auto;aspect-ratio:16/13;max-height:none;}
+ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+ .mainControls{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;}.mainControls button{min-height:44px;font-size:clamp(11px,1.5vw,15px);padding:6px 2px;}
+ .levels{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;}.levels button,.sandboxSlots button,#sandbox{min-height:44px;font-size:14px;}
+ :is(#sidebarIntroPanel,#parameterHint) :is(#introToggle,#parameterHintToggle){height:44px;font-size:14px;}
+ #sandboxTabs{height:auto;min-height:52px;}#sandboxTabs button,.shareSwitch button{min-height:44px;font-size:14px;padding:6px 2px;}
+ #levelHintButton{min-height:40px;min-width:76px;font-size:13px;top:5px;right:5px;}.levelHintOverlay{top:49px;max-height:calc(100% - 55px);}
+ .functionInput,.parambox,.parambox.aBox{font-size:17px;height:48px;}.functionInput{padding-right:49px;}.clearFunctionInput{width:40px;height:40px;top:4px;right:4px;}
+ .paramInputGroup,.stepBtns{height:48px;}.stepBtn{height:23px;flex-basis:23px;min-width:30px;font-size:12px;line-height:18px;}
+ .formula-boxes{gap:4px;}.formula-boxes .parambox,.formula-boxes .paramLabel{width:clamp(48px,6.5vw,76px);}.formulaPanel{padding:9px 10px;}
+ .sandboxToolButtons .toolChoice,.terrainButtons .toolChoice{min-height:48px;font-size:13px;}.sandboxHistoryButtons button,.sandboxDeleteButtons button,.shareActions button,#importShare{min-height:44px;font-size:13px;}
+ #sandboxDescriptionWrap #sandboxDescription{font-size:16px;line-height:1.45;height:4.35em;min-height:4.35em;max-height:4.35em;}
+ #sandboxSharePanel #shareImport,#sandboxSharePanel #shareUrl{font-size:16px!important;line-height:1.4;}
+ dialog{max-width:calc(100vw - 20px);max-height:calc(var(--touch-vh,100vh) - 20px)!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
+ #settingsDialog,#helpDialog,#deleteAllDialog,#importSlotDialog{padding:16px;}
+ #settingsDialog .modeOption,#settingsDialog .skinChoice,#settingsDialog .unlockOption,.dialogActions button,.quizChoice,[data-import-slot]{min-height:44px;}
+ #levelQuizDialog .dialogActions button{min-height:44px;height:auto;}#levelQuizDialog .quizChoice{font-size:15px;}
+ #shareQrCanvas{width:min(100%,320px);}
+ html.touch-keyboard .layout>section.card{position:relative;}html.touch-keyboard .playfieldViewport{max-width:min(100%,calc(var(--touch-vh,100vh)*.58));}
+}
+@media (hover:none) and (pointer:coarse) and (orientation:landscape) and (min-width:720px){
+ .app{height:var(--touch-vh,100vh);display:flex;flex-direction:column;overflow:hidden;}.pageHeader{flex:0 0 auto;}
+ .layout{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) minmax(340px,35%);align-items:stretch;overflow:hidden;}
+ .layout>section.card{position:relative;top:auto;display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden;}
+ .playfieldViewport,html.touch-keyboard .playfieldViewport{max-width:min(100%,calc(max(90px,var(--touch-vh,100vh) - 94px)*1.230769));}
+ .layout>aside.card{overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;min-height:0;scrollbar-gutter:stable;}
+ .mainControls button{font-size:13px;}
+}
+@media (hover:none) and (pointer:coarse) and (max-width:520px){
+ .app{padding:6px;}.pageHeader{align-items:stretch;}.headerActions{align-self:stretch;}.headerActions button{flex:1;}
+ .layout>.card{padding:8px;}.playfieldViewport{max-width:100%;}.mainControls button{font-size:11px;}
+ .formula-boxes .parambox,.formula-boxes .paramLabel{width:48px;}.stepBtn{min-width:24px;}
+ #levelHintButton{min-height:34px;min-width:60px;font-size:11px;}.levelHintOverlay{top:43px;}
+}
+
+
+@media (hover:none) and (pointer:coarse){
+ .touchMathBar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:7px;}.touchMathBar[hidden]{display:none!important;}
+ .touchMathBar button{touch-action:manipulation;user-select:none;-webkit-user-select:none;min-width:0;min-height:40px;padding:3px 0;margin:0;background:#e2e8f0;color:#334155;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;}
+ .touchMathBar button[data-math-digit]{background:#f1f5f9;border:1px solid #d5deea;}
+ .touchMathBar button[data-math-delete]{background:#dbe2eb;}
+ .touchMathBar button[data-math="x"]{background:#dbeafe;color:#1d4ed8;font-family:Georgia,serif;font-style:italic;font-size:23px;font-weight:700;}
+ .touchMathBar button svg{width:21px;height:21px;max-width:90%;pointer-events:none;}
+ .touchMathBar button:disabled{opacity:.42;cursor:default;}
+ .touchMathBar button:active:not(:disabled){filter:brightness(.93);transform:scale(.96);}
+ .functionInput:read-only,.parambox:read-only{cursor:text;caret-color:currentColor;}
+ #settingsDialog{padding:12px 15px;--selection-card-height:66px;}
+ #settingsDialog h3{font-size:17px;line-height:1.2;}
+ #settingsDialog .modeOptions{margin:4px 0 8px;gap:5px;}
+ #settingsDialog .modeOption{padding:6px 9px;gap:2px;min-height:44px;}
+ #settingsDialog .modeOption span:not(.modeDifficulty){line-height:1.25;font-size:12px;}
+ #settingsDialog .modeOption strong{font-size:14px;}
+ #settingsDialog .modeDifficulty{padding:2px 6px;font-size:11px;}
+ #settingsDialog .skinPicker{margin:4px 0 8px;gap:5px;}
+ #settingsDialog .skinChoice{padding:3px 1px;height:66px;gap:2px;}
+ #settingsDialog .skinChoice svg{height:44px;width:30px;}
+ #settingsDialog .unlockOption{height:auto;min-height:58px;margin:3px 0 8px;padding:6px 9px;gap:2px;font-size:12px;line-height:1.25;}
+ #settingsDialog .dialogActions{margin-top:0;gap:6px;}
+ #settingsDialog .dialogActions button{min-height:44px;padding:6px 12px;}
+}
+
+.skinHeading{display:flex;align-items:center;justify-content:space-between;gap:8px}.skinHeading #skinBalance{font-size:14px;font-weight:800;color:#895b00;background:#fff3c4;border:1px solid #e8c35a;border-radius:8px;padding:3px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}.skinChoice .skinPrice{font-size:11px;font-weight:700;color:#946000;line-height:1.15;white-space:nowrap}.skinChoice[data-locked="true"] svg{opacity:.55}.skinChoice[data-affordable="false"] .skinPrice{color:#64748b}.skinChoice[data-locked="true"][data-affordable="true"]{border-color:#d6ad47}.factoryReset{display:block;width:100%;margin:4px 0 6px;padding:6px 8px;font-size:12px;color:#b91c1c;background:#fff;border:1px solid #e9b5b5;border-radius:8px}.factoryReset:hover{background:#fff1f2}#factoryResetDialog{max-width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid #cbd5e1;border-radius:14px;padding:20px;box-shadow:0 12px 50px #0f172a44}#factoryResetDialog::backdrop{background:#0f172a66}#factoryResetDialog h2{margin-top:0;font-size:20px}#factoryResetDialog p{line-height:1.5}#factoryResetDialog .deleteConfirmButton{background:#b91c1c;color:white}#settingsDialog .skinChoice{height:auto;min-height:84px}#settingsDialog .skinChoice svg{flex-shrink:0}@media(pointer:coarse){#settingsDialog .skinChoice{min-height:72px;gap:1px}#settingsDialog .skinChoice svg{height:36px;width:28px}#settingsDialog .factoryReset{min-height:36px;margin:2px 0 4px}#settingsDialog .skinPrice{font-size:10px}}
+
+#settingsDialog .functionModeError{color:#b91c1c;font-size:12px;font-weight:700;margin:4px 0 8px}#settingsDialog .functionModeError:empty{display:none}
+/* Rahmen und Leuchtrand verwenden dieselbe Ausblendkurve. */
+#settingsDialog .skinChoice{--skin-rest-bg:#fff;--skin-rest-border:#cbd5e1;--skin-rest-shadow:transparent}
+#settingsDialog .skinChoice:hover{--skin-rest-bg:#f1f5f9}
+#settingsDialog .skinChoice.selected{--skin-rest-bg:#eff6ff;--skin-rest-border:#2563eb;--skin-rest-shadow:#bfdbfe}
+#settingsDialog .skinChoice.selected:hover{--skin-rest-bg:#f1f5f9}
+#settingsDialog .skinChoice.skinRejected{animation:skinRejected .85s ease-out both}
+@keyframes skinRejected{0%,20%{background:#fee2e2;border-color:#ef4444;box-shadow:0 0 0 2px #fca5a5}100%{background:var(--skin-rest-bg);border-color:var(--skin-rest-border);box-shadow:0 0 0 2px var(--skin-rest-shadow)}}
+#settingsDialog .skinChoice.purchaseSelected,#settingsDialog .skinChoice.purchaseSelected:hover{background:#dcfce7;border-color:#16a34a;box-shadow:0 0 0 2px #86efac}
+#settingsDialog .skinChoice.purchaseSelected .skinPrice{color:#166534}
+#settingsDialog .skinChoice.purchaseSelected svg{opacity:1}
+#settingsDialog .skinChoice.purchaseSelected{animation:skinAccepted .55s ease-out}
+@keyframes skinAccepted{0%{background:#bbf7d0;border-color:#15803d;box-shadow:0 0 0 4px #86efac}100%{background:#dcfce7;border-color:#16a34a;box-shadow:0 0 0 2px #86efac}}
+#factoryResetDialog{width:min(510px,calc(100vw - 24px));max-width:calc(100vw - 24px)}
+#factoryResetDialog p{text-align:justify;text-wrap:balance}
+/* Zwei Kartenbreiten pro Knopf; der Resettext wird bei Bedarf einzeilig eingepasst. */
+#settingsDialog{--skin-column-gap:6px;}
+#settingsDialog .skinPicker,#settingsDialog .settingsActions{gap:var(--skin-column-gap);}
+#settingsDialog .settingsActions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;}
+#settingsDialog .settingsActions #factoryReset,#settingsDialog .settingsActions #closeSettings{width:auto;margin:0 4px 0 0;min-width:0;box-sizing:border-box;}
+#settingsDialog .settingsActions #factoryReset{grid-column:1 / 3;padding:8px 3px;background:#b91c1c;color:white;border:1px solid #b91c1c;font-weight:700;font-size:12px;line-height:1.2;white-space:nowrap;}
+#settingsDialog .settingsActions #factoryReset:hover{background:#991b1b;border-color:#991b1b;}
+#settingsDialog .settingsActions #closeSettings{grid-column:4 / 6;}
+@media(max-width:470px){#settingsDialog .settingsActions button{min-width:0;padding:7px 6px;font-size:12px}#settingsDialog .settingsActions #factoryReset{padding:7px 2px;}}
+@media (hover:none) and (pointer:coarse){#settingsDialog{--skin-column-gap:5px;}}
+
+/* V93: kompakte mathematische Hinweise, mit derselben Klappanimation wie die Beispiele. */
+#parameterHint {margin:8px 0;}
+#parameterHint .parameterHintList {margin:0;padding:0 0 0 1.15em;display:grid;gap:2px;color:#334155;font-size:13px;line-height:1.3;font-weight:400;}
+#parameterHint .parameterHintList li {padding-left:2px;}
+#parameterHint .parameterHintList li::marker {color:#64748b;font-size:.85em;}
+#parameterHint .parameterHintList strong {color:#172033;font-weight:700;}
+#adaptiveHintNav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding-bottom:7px;border-bottom:1px solid #e8d5aa;color:#795217;font-size:12px;font-weight:600}#adaptiveHintNav button{min-width:36px;margin:0;padding:2px 10px;background:#ffe8ae;color:#795217;font-size:19px;border:1px solid #d6b773;border-radius:6px}#adaptiveHintNav button:disabled{opacity:.35}#adaptiveHintNav[hidden]{display:none} .presetImportHeading{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:8px 0 5px}.presetImportHeading .sandboxFieldLabel{margin:0}.presetImportHeading button{margin:0;padding:6px 9px;font-size:11px;line-height:1.2;background:#e2e8f0;color:#334155}#presetLevelDialog{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box}#presetChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}#presetChoices button{margin:0;font-size:13px;padding:10px 6px}#presetLevelDialog p{font-size:13px;line-height:1.4}@media(hover:none) and (pointer:coarse){#adaptiveHintNav button,.presetImportHeading button{min-height:44px}#presetChoices button{min-height:44px}}
+/* Parameter-Löschknopf: dieselbe Position und Größe wie bei freier Eingabe. */
+.parameterModeFields .formulaArea{display:block;width:100%;}
+.parameterModeFields .formula-boxes{position:relative;box-sizing:border-box;width:100%;padding-right:45px;align-items:flex-start;}
+.parameterModeFields .paramBox{flex:1 1 0;min-width:0;max-width:112px;}
+.parameterModeFields .paramInputGroup{display:flex;width:100%;min-width:0;}
+.parameterModeFields .paramInputGroup .parambox{flex:1 1 0;min-width:0;width:0;max-width:80px;}
+.parameterModeFields .stepBtns{flex-shrink:0;}
+.parameterModeFields .clearParameterFunction{right:9px;}
+@media (hover:none) and (pointer:coarse){.parameterModeFields .formula-boxes{padding-right:49px;}.parameterModeFields .clearParameterFunction{right:4px;}}
+
+/* V100: Löschknopf und letzte Tastaturspalte besitzen dieselbe Breite und Kante. */
+@media (hover:none) and (pointer:coarse){
+ .formulaPanel .expressionRow{position:relative;}
+ .formulaPanel .functionInputWrap{position:static;}
+ .formulaPanel .touchMathBar{margin-right:4px;}
+ .formulaPanel .clearFunctionInput{right:4px;width:calc((100% - 24px) / 6);min-width:0;}
+ .formulaPanel .functionInput{padding-right:calc((100% + 29px) / 6 + 9px);}
+ .parameterModeFields .formula-boxes{padding-right:calc((100% - 24px) / 6 + 9px);}
+}
+
+/* Einheitliche vertikale Ausrichtung der Funktionsbezeichner in beiden Modi. */
+.formulaPanel .expressionPrefix,.formulaPanel .formula-boxes > .formulaPrefix {
+  display:flex;align-items:center;height:45px;padding:0;
+  font:normal 20px/1.2 Georgia,serif;color:#172033;
+}
+@media(max-width:900px){
+ .formulaPanel .expressionPrefix,.formulaPanel .formula-boxes > .formulaPrefix{font-size:18px;}
+}
+@media(hover:none) and (pointer:coarse){
+ .formulaPanel .expressionPrefix,.formulaPanel .formula-boxes > .formulaPrefix{height:48px;}
+}
+/* iOS: readonly hält die Systemtastatur geschlossen, zeigt aber keinen nativen Cursor. */
+.mathTouchCaret{position:fixed;z-index:25;width:1.5px;background:#172033;pointer-events:none;animation:mathCaretBlink 1.06s step-end infinite;}
+.mathTouchCaret[hidden]{display:none!important;}
+@keyframes mathCaretBlink{0%,49%{opacity:1}50%,99%{opacity:0}100%{opacity:1}}
+.mathCaretMeasure{position:fixed;left:-100000px;top:0;visibility:hidden;white-space:pre;pointer-events:none;}

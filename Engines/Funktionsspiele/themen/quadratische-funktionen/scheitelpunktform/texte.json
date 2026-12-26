@@ -1,0 +1,17 @@
+{
+ "title":"Scheitelpunktspiel",
+ "heading":"Scheitelpunktspiel",
+ "aria":"Sprungkurven",
+ "introHeading":"Flugbahnen eingeben",
+ "intro":"Bis zu zwei Funktionen können gleichzeitig definiert werden.",
+ "definition":"Die allgemeine Scheitelpunktform lautet <code>f(x) = a · (x − d)² + e</code>.",
+ "examples":"Beispiele: <code>−(x−3)²+4</code> oder <code>-0,25(x-5,75)²+1</code>.",
+ "simple":"Definiere deine Funktionen in der vorgegebenen Scheitelpunktform mit den Parametern a, d und e.",
+ "guided":"Eine Hinweisbox erklärt die Parameter a, d und e. Im Koordinatensystem siehst du zusätzlich den Scheitelpunkt und die Symmetrieachse.",
+ "hints":["<strong>a</strong> bestimmt Öffnungsrichtung und Breite. Für einen Sprung brauchst du eine nach unten geöffnete Parabel mit a &lt; 0.","<strong>d</strong> bestimmt die horizontale Lage des Scheitelpunkts.","<strong>e</strong> ist seine Höhe. Der Scheitelpunkt ist S(d | e)."],
+ "help":"Sammle alle Sterne und erreiche die Fahne. Die Spielfigur springt, sobald eine ansteigende Flugbahn den Boden oder die Oberseite eines Blocks von unten schneidet. Sie folgt dieser Funktion bis zur Landung. Weiche Pflanzen, Kakteen und Blockseiten aus. Von unten getroffene Blöcke zerbrechen.",
+ "instructions":"Gib bis zu zwei Funktionen ein. Mit „Simulieren“ bereitest du die Flugbahnen vor, mit „Starten“ läuft die Figur los. Unter „Einstellungen“ kannst du die Vorschau ausschalten oder die vereinfachte Eingabe wählen. Versuche es zunächst mit der freien Eingabe und Graphenvorschau.",
+ "parameters":[["a","Streckfaktor a","0.25"],["d","Verschiebung d","1"],["e","Höhe e","1"]],
+ "formula":"{a}<span>(x−</span>{d}<span>)²+</span>{e}",
+ "levels":3
+}

@@ -1,0 +1,34 @@
+{
+  "title": "M_08_LineareFunktionen_V%VERSION%",
+  "heading": "Lineare Funktionen modellieren",
+  "introHeading": "Beispiele für lineare Funktionen",
+  "intro": "Bis zu zwei lineare Funktionen sind gleichzeitig definierbar.",
+  "definition": "Allgemeine lineare Funktion: <code>f(x) = m · x + b</code>",
+  "examples": "Beispiele: <code>0,5x-2</code>, <code>-x+5</code>, <code>(2/3)x+1</code> oder <code>3</code>.",
+  "help": "Sammle alle Sterne ein und erreiche die Zielflagge. Allerdings musst du so einigen Hindernissen ausweichen! Hierfür stehen bis zu zwei lineare Funktionen zur Verfügung. Mit ihnen können Brücken gespannt werden, auf denen deine Spielfigur laufen kann.",
+  "instructions": "Die Funktionsgleichungen der lineare Funktionen müssen rechts eingegeben werden. Danach können die Brücken simuliert und die Spielfigur losgeschickt werden. Probier einfach mal aus eine passende lineare Funktion anzugeben!",
+  "simple": "Definiere deine Funktionen in der vorgegebenen Form m · x + b durch Eingabe der Steigung m und des y-Achsenabschnitts b.",
+  "guided": "Diese Stufe entspricht der vereinfachten Eingabe mit zusätzlichem Steigungsdreieck, markiertem y-Achsenabschnitt und Erklärungen zu m und b.",
+  "aria": "linearen Funktionen",
+  "hints": [
+    "<strong>m</strong> ist die Steigung der Gerade, also Höhe/Breite.",
+    "<strong>b</strong> ist der y-Achsenabschnitt, also der Wert von f(0).",
+    "Bei <strong>m = 0</strong> ist es eine konstante Funktion.",
+    "Bei <strong>b = 0</strong> ist es eine Ursprungsgerade.",
+    "Ansonsten ist es eine allgemeine lineare Funktion."
+  ],
+  "parameters": [
+    [
+      "m",
+      "Steigung",
+      ".25"
+    ],
+    [
+      "b",
+      "y-Achsenabschnitt",
+      "0.5"
+    ]
+  ],
+  "formula": "{m}<span>· x +</span>{b}",
+  "levels": 10
+}

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="funktionsspiel" content="Engine V03 · {{topic}} V{{version}}">
+<title>{{title}}</title>
+<style>
+{{styles}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="pageHeader">
+    <div>
+      <h1>{{heading}}</h1>
+
+    </div>
+    <div class="headerActions">
+      <button type="button" id="showSettings" class="settingsButton" aria-haspopup="dialog" aria-label="Einstellungen öffnen" title="Einstellungen">Einstellungen ⚙</button>
+      <button type="button" id="showHelp" class="helpButton" aria-haspopup="dialog">Hilfe ⓘ</button>
+    </div>
+  </header>
+  <div class="layout">
+    <section class="card playfieldCard"><div class="playfieldViewport"><button type="button" id="levelHintButton" aria-controls="levelHintOverlay" aria-expanded="false" hidden>Hinweise</button><svg id="scene" viewBox="0 0 1000 812.5" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Koordinatensystem mit Spielfigur, {{aria}}, Sternen, Fresspflanzen, Wasser und Blöcken"></svg><section id="levelHintOverlay" class="levelHintOverlay" aria-label="Hinweise zur Aufgabe" aria-hidden="true" inert hidden><div id="adaptiveHintNav" hidden><button type="button" id="hintPrev" aria-label="Vorheriger Hinweis">‹</button><span id="hintNumber"></span><button type="button" id="hintNext" aria-label="Nächster Hinweis">›</button></div><p id="levelHintText"></p></section></div></section>
+    <aside class="card">
+      <div id="sandboxTabs" class="sandboxTabs" role="tablist" aria-label="Sandbox-Bereiche" hidden>
+        <button type="button" id="tabModel" role="tab" aria-controls="sandboxTools" aria-selected="false" data-sandbox-tab="model" tabindex="-1">Modellieren</button>
+        <button type="button" id="tabTask" role="tab" aria-controls="sandboxTaskPanel" aria-selected="true" data-sandbox-tab="task">Lösen</button>
+        <button type="button" id="tabShare" role="tab" aria-controls="sandboxSharePanel" aria-selected="false" data-sandbox-tab="share" tabindex="-1">Teilen</button>
+      </div>
+      <div id="sandboxTaskPanel">
+      <div id="sidebarIntroPanel">
+      <h2 id="sidebarIntroHeading" class="sidebarIntroHeading"><button type="button" id="introToggle" class="sidebarIntroHeader" aria-expanded="true" aria-controls="introBody"><span>{{introHeading}}</span><svg class="sidebarIntroToggle" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+      <div id="introBody" class="sidebarIntroBody" aria-hidden="false"><div class="sidebarIntroInner"><div class="sidebarIntroText">
+        <p class="small formulaIntro">{{intro}}</p>
+        <p class="small formulaDefinition">{{definition}}</p>
+        <p class="fieldHelp examplesHelp">{{examples}}</p>
+      </div></div></div>
+      </div>
+      <div id="parameterHint" style="display:none">
+        <h2 id="parameterHintHeading" class="sidebarIntroHeading"><button type="button" id="parameterHintToggle" class="sidebarIntroHeader" aria-expanded="false" aria-controls="parameterHintBody"><span>Hinweise</span><svg class="sidebarIntroToggle" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+        <div id="parameterHintBody" class="sidebarIntroBody is-collapsed" aria-hidden="true" inert><div class="sidebarIntroInner"><div class="sidebarIntroText"><ul class="parameterHintList">
+{{hints}}
+        </ul></div></div></div>
+      </div>
+      <div id="levelInfo" class="levelInfo" aria-live="polite"><strong>Willkommen!</strong>Wähle Level 1, um zu starten.</div>
+      <div id="sandboxDescriptionWrap" class="levelInfo" hidden><label class="sandboxFieldLabel" for="sandboxDescription" id="sandboxDescriptionLabel">Sandbox 1</label><textarea id="sandboxDescription" rows="3" maxlength="2000" placeholder="Formuliere hier optional die Beschreibung deines Levels."></textarea></div>
+      <section id="firstFormulaArea" class="formulaPanel" aria-label="Erste Funktion">
+        <h3>Funktion 1</h3>
+        <div id="function1FreeFields" class="freeModeFields active">
+          <div class="expressionRow">
+            <label class="expressionPrefix" for="fExpression"><span class="prefixFunction">f(x)</span><span class="prefixEquals">=</span></label>
+            <div class="functionInputWrap"><input id="fExpression" class="functionInput" type="text" value="" spellcheck="false" autocomplete="off" aria-label="Funktionsgleichung f von x" placeholder="Funktion hier eingeben"><button type="button" class="clearFunctionInput" data-clear-target="fExpression" aria-label="Funktionsgleichung f löschen" title="Eingabe löschen">×</button></div>
+          </div>
+        </div>
+        <div id="function1ParameterFields" class="parameterModeFields">
+          <div class="formulaArea"><div class="formula-boxes">
+            <span class="formulaPrefix"><span class="prefixFunction">f(x)</span><span class="prefixEquals">=</span></span>
+{{rowf}}
+          <button type="button" class="clearFunctionInput clearParameterFunction" data-clear-target="{{idsf}}" aria-label="Funktionsgleichung f löschen" title="Eingabe löschen">×</button></div></div>
+        </div>
+      </section>
+      <section id="secondFunctionArea" class="formulaPanel" aria-label="Zweite Funktion">
+        <h3>Funktion 2</h3>
+        <div id="function2FreeFields" class="freeModeFields active">
+          <div class="expressionRow">
+            <label class="expressionPrefix" for="gExpression"><span class="prefixFunction">g(x)</span><span class="prefixEquals">=</span></label>
+            <div class="functionInputWrap"><input id="gExpression" class="functionInput" type="text" value="" spellcheck="false" autocomplete="off" aria-label="Funktionsgleichung g von x" placeholder="Funktion hier eingeben"><button type="button" class="clearFunctionInput" data-clear-target="gExpression" aria-label="Funktionsgleichung g löschen" title="Eingabe löschen">×</button></div>
+          </div>
+        </div>
+        <div id="function2ParameterFields" class="parameterModeFields">
+          <div class="formulaArea"><div class="formula-boxes">
+            <span class="formulaPrefix"><span class="prefixFunction">g(x)</span><span class="prefixEquals">=</span></span>
+{{rowg}}
+          <button type="button" class="clearFunctionInput clearParameterFunction" data-clear-target="{{idsg}}" aria-label="Funktionsgleichung g löschen" title="Eingabe löschen">×</button></div></div>
+        </div>
+      </section>
+      <div class="mainControls"><button id="simulate" aria-keyshortcuts="Enter" title="Simulieren (Enter)">Simulieren</button><button id="start" aria-keyshortcuts="Enter" title="Starten (Enter)">Starten</button><button id="stop" class="secondary" aria-keyshortcuts="P" title="Pausieren (P)">Pausieren</button><button id="reset" class="secondary" aria-keyshortcuts="R" title="Reset (R)" disabled>Reset</button></div>
+      </div>
+      <section id="sandboxTools" class="sandboxTools" aria-label="Sandbox-Editor">
+        <h3>Objekte gestalten</h3>
+        <p class="toolNote">Wähle Objekte, um sie zu platzieren / verschieben / löschen.</p>
+        <div class="sandboxToolButtons">
+          <button type="button" id="addPipe" class="toolChoice" aria-label="Pflanzen platzieren" title="Pflanzen platzieren">Pflanze <svg class="toolIcon pipeIcon" aria-hidden="true" viewBox="0 0 22 22" width="22" height="22"><rect x="5" y="7" width="12" height="13" rx="1" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/><rect x="2" y="4" width="18" height="5" rx="1" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/><path d="M8 10v8" stroke="#bbf7d0" stroke-width="2"/></svg></button>
+          <button type="button" id="addCactus" class="toolChoice" aria-label="Kakteen platzieren" title="Kakteen platzieren">Kaktus <svg class="toolIcon cactusIcon" aria-hidden="true" viewBox="0 0 22 22" width="22" height="22"><rect x="8" y="2" width="6" height="19" rx="3" fill="#3f9b4a" stroke="#1f5f2a" stroke-width="1.3"/><path d="M8 13H5.5a2 2 0 0 1-2-2V7.5" fill="none" stroke="#1f5f2a" stroke-width="4" stroke-linecap="round"/><path d="M8 13H5.5a2 2 0 0 1-2-2V7.5" fill="none" stroke="#3f9b4a" stroke-width="2" stroke-linecap="round"/><path d="M14 10h2.5a2 2 0 0 0 2-2V5" fill="none" stroke="#1f5f2a" stroke-width="4" stroke-linecap="round"/><path d="M14 10h2.5a2 2 0 0 0 2-2V5" fill="none" stroke="#3f9b4a" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <button type="button" id="addStar" class="toolChoice" aria-label="Sterne platzieren" title="Sterne platzieren">Stern <span class="toolIcon starIcon" aria-hidden="true">★</span></button>
+          <button type="button" id="addBlock" class="toolChoice" aria-label="Blöcke platzieren" title="Blöcke platzieren">Block <span class="toolIcon blockIcon" aria-hidden="true">▦</span></button>
+        </div>
+        <div class="terrainEditor">
+          <h4>Gelände gestalten</h4>
+          <p class="toolNote">Wähle Terrain, um die Welt zu formen.</p>
+          <div class="terrainButtons">
+            <button type="button" class="toolChoice" data-terrain-tool="earthAdd"><svg class="terrainIcon" aria-hidden="true" viewBox="0 0 22 22"><rect x="2" y="2" width="18" height="18" rx="1" fill="#d6a06a" stroke="#76513a" stroke-width="1.2"/><path d="M2 3h18v5H2z" fill="#64bf57" stroke="#397d3b" stroke-width=".7"/><path d="M8 8v12 M14 8v12 M2 14h18" fill="none" stroke="#986e4a" stroke-width=".7"/></svg>Erde</button>
+            <button type="button" class="toolChoice" data-terrain-tool="waterAdd"><svg class="terrainIcon" aria-hidden="true" viewBox="0 0 22 22"><path d="M2 6Q5 3 8 6T14 6T20 6V20H2Z" fill="#78c9eb" stroke="#397b9b" stroke-width="1.1"/><path d="M3 11Q6 9 9 11T15 11T20 11" fill="none" stroke="#e5f8ff" stroke-width="1.2"/><circle cx="7" cy="16" r="1.5" fill="none" stroke="#e5f8ff" stroke-width=".9"/></svg>Wasser</button>
+            <button type="button" class="toolChoice" data-terrain-tool="slopeUp"><svg class="terrainIcon" aria-hidden="true" viewBox="0 0 22 22"><path d="M2 20H20V2Z" fill="#d6a06a" stroke="#76513a" stroke-width="1.1" stroke-linejoin="round"/><path d="M2 20L20 2" stroke="#64bf57" stroke-width="3.5" stroke-linecap="round"/><path d="M2 20L20 2" stroke="#397d3b" stroke-width=".6" fill="none"/></svg>Rampe auf</button>
+            <button type="button" class="toolChoice" data-terrain-tool="slopeDown"><svg class="terrainIcon" aria-hidden="true" viewBox="0 0 22 22"><path d="M2 2V20H20Z" fill="#d6a06a" stroke="#76513a" stroke-width="1.1" stroke-linejoin="round"/><path d="M2 2L20 20" stroke="#64bf57" stroke-width="3.5" stroke-linecap="round"/><path d="M2 2L20 20" stroke="#397d3b" stroke-width=".6" fill="none"/></svg>Rampe ab</button>
+          </div>
+        </div>
+        <div class="sandboxHistoryButtons" aria-label="Sandbox-Aktionen rückgängig machen oder wiederherstellen">
+          <button type="button" id="redoAction" class="historyButton" title="Wiederherstellen (Strg+Y oder Strg+Umschalt+Z)" aria-keyshortcuts="Control+Y Control+Shift+Z Meta+Shift+Z" disabled>Wiederherstellen ↷</button>
+          <button type="button" id="undoAction" class="historyButton" title="Rückgängig (Strg+Z)" aria-keyshortcuts="Control+Z Meta+Z" disabled>Rückgängig ↶</button>
+        </div>
+        <div class="sandboxDeleteButtons">
+          <button type="button" id="deleteObject" class="deleteAction" disabled>Auswahl löschen</button>
+          <button type="button" id="deleteAllObjects" class="deleteAction" disabled>Alles löschen</button>
+        </div>
+        <p class="toolNote sandboxSelection" id="sandboxSelection" hidden aria-live="polite">Noch kein Objekt ausgewählt.</p>
+      </section>
+      <section id="sandboxSharePanel" role="tabpanel" aria-labelledby="tabShare" hidden>
+        <h3>Sandboxlevel teilen</h3>
+        <p class="toolNote">Teile dein selbsterstelltes Level mit anderen!</p>
+        <div class="shareSwitch" role="group" aria-label="Freigabeformat"><button type="button" id="shareLinkTab" aria-pressed="true">Link</button><button type="button" id="shareQrTab" aria-pressed="false">QR-Code</button></div>
+        <div id="shareLinkPanel"><label class="sandboxFieldLabel" for="shareUrl">Freigabelink</label><textarea id="shareUrl" readonly rows="6" placeholder="Link wird erstellt …"></textarea><div class="shareActions"><button type="button" id="copyShareLink" disabled>Link kopieren</button></div></div>
+        <div id="shareQrPanel" hidden><canvas id="shareQrCanvas" hidden aria-label="QR-Code des Sandboxlevels"></canvas><p id="shareQrInfo" class="toolNote" aria-live="polite"></p></div>
+        <p id="shareStatus" class="toolNote" role="status"></p>
+        <div id="shareImportPanel" class="shareImport"><div class="presetImportHeading"><label class="sandboxFieldLabel" for="shareImport">Geteiltes Level öffnen</label><button type="button" id="openPresetLevel">Vorgefertigtes Level öffnen</button></div><textarea id="shareImport" rows="6" placeholder="Freigabelink einfügen"></textarea><button type="button" id="importShare">Level laden</button></div>
+      </section>
+      <div class="levels">{{levels}}</div>
+      <button id="sandbox" disabled>Sandbox-Modus</button>
+      <div id="sandboxSlots" class="sandboxSlots" role="group" aria-label="Sandboxlevel auswählen" hidden><button type="button" data-slot="1" aria-pressed="true">Sandbox 1</button><button type="button" data-slot="2" aria-pressed="false">Sandbox 2</button><button type="button" data-slot="3" aria-pressed="false">Sandbox 3</button></div>
+      <div id="runFeedback"><div id="coinCount" class="coins" aria-live="polite" aria-atomic="true">Sterne: 0 / 0</div>
+      <div id="status" class="status" role="status" aria-live="polite">Wähle Level 1, um zu starten.</div></div>
+    </aside>
+  </div>
+</div>
+
+<dialog id="presetLevelDialog" aria-labelledby="presetLevelTitle"><h2 id="presetLevelTitle">Vorgefertigtes Level öffnen</h2><p>Wähle ein Level als Vorlage für deine Sandbox.</p><div id="presetChoices"></div><button type="button" id="closePresetLevel" class="secondary">Abbrechen</button></dialog>
+<dialog id="importSlotDialog" aria-labelledby="importSlotTitle"><h2 id="importSlotTitle">Sandboxlevel laden</h2><p id="importSlotDescription">Wähle den Speicherplatz für das geteilte Level.</p><div class="importSlotChoices" role="group" aria-label="Zielspeicherplatz"><button type="button" data-import-slot="1" aria-pressed="false">Sandbox 1<small></small></button><button type="button" data-import-slot="2" aria-pressed="false">Sandbox 2<small></small></button><button type="button" data-import-slot="3" aria-pressed="false">Sandbox 3<small></small></button></div><p id="importSlotWarning" role="status">Wähle einen Speicherplatz.</p><button type="button" id="cancelImportSlot" class="secondary">Abbrechen</button><button type="button" id="confirmImportSlot" disabled>Level laden</button></dialog>
+<dialog id="levelQuizDialog" aria-labelledby="levelQuizTitle" aria-describedby="levelQuizQuestion">
+  <h2 id="levelQuizTitle" tabindex="-1">Verständnisfrage</h2>
+  <p class="quizSubtitle" id="levelQuizSubtitle"></p>
+  <p id="levelQuizQuestion"></p>
+  <div id="levelQuizChoices" role="group" aria-label="Antwortmöglichkeiten"></div>
+  <div id="levelQuizFeedbackArea"><p class="quizFeedbackReserve" aria-hidden="true" id="quizCorrectReserve"></p><p class="quizFeedbackReserve" aria-hidden="true" id="quizWrongReserve"></p><p class="quizFeedbackReserve" aria-hidden="true">Feedback</p><p id="levelQuizFeedback" role="status" aria-live="polite"></p></div>
+  <div class="dialogActions"><button type="button" id="levelQuizRetry" class="secondary">Abbrechen</button><button type="button" id="levelQuizCheck" disabled>Antwort überprüfen</button></div>
+</dialog>
+<dialog id="helpDialog" aria-labelledby="helpTitle" aria-describedby="helpDescription">
+  <h2 id="helpTitle" tabindex="-1" autofocus>So funktioniert das Spiel</h2>
+  <h3>Ziel und Spielprinzip</h3>
+  <p id="helpDescription">{{help}}</p>
+  <h3>Eingabe</h3>
+  <p>{{instructions}}</p>
+  <div class="dialogActions"><button type="button" id="confirmHelp">Bestätigen</button></div>
+</dialog>
+<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+  <h3 id="settingsTitle" tabindex="-1" autofocus>Eingabemodus</h3>
+  <div class="modeOptions" role="radiogroup" aria-label="Eingabemodus">
+    <button type="button" class="modeOption" data-mode-choice="free-hidden" role="radio" aria-checked="false">
+      <span class="modeOptionTopLine"><strong>Freie Eingabe ohne Vorschau</strong><span class="modeDifficulty difficulty-hard">Schwer</span></span>
+      <span>Definiere deine Funktionen selbst in den Eingabeboxen. Die Vorschau der Graphen ist deaktiviert. Du siehst nur den Weg, den die Spielfigur zurücklegt.</span>
+    </button>
+    <button type="button" class="modeOption" data-mode-choice="free" role="radio" aria-checked="true">
+      <span class="modeOptionTopLine"><strong>Freie Eingabe</strong><span class="modeDifficulty difficulty-normal">Normal</span></span>
+      <span>Definiere deine Funktionen selbst in den Eingabeboxen.</span>
+    </button>
+    <button type="button" class="modeOption" data-mode-choice="parameters-simple" role="radio" aria-checked="false">
+      <span class="modeOptionTopLine"><strong>Vereinfachte Eingabe</strong><span class="modeDifficulty difficulty-easy">Einfach</span></span>
+      <span>{{simple}}</span>
+    </button>
+    <button type="button" class="modeOption" data-mode-choice="parameters" role="radio" aria-checked="false">
+      <span class="modeOptionTopLine"><strong>Vereinfachte Eingabe mit Hinweisen</strong><span class="modeDifficulty difficulty-easier">Sehr einfach</span></span>
+      <span>{{guided}}</span>
+    </button>
+  </div>
+  <p id="modeError" role="alert" class="functionModeError"></p>
+  <div class="skinHeading"><h3>Spielfigur</h3><span id="skinBalance" aria-live="polite" title="Verfügbare Sterne">★ 0</span></div>
+  <div id="skinPicker" class="skinPicker" role="radiogroup" aria-label="Spielfigur auswählen"></div>
+  <button type="button" class="unlockOption" id="unlockAllLevels" aria-pressed="false"><strong>Alle Level freischalten</strong><span>Diese Option ist gedacht für die Lehrkraft und zum gezielten Demonstrieren. Hier werden alle Level sofort wählbar. Es müssen trotzdem alle Level gelöst werden!</span></button>
+  <div class="dialogActions settingsActions"><button type="button" id="factoryReset" class="factoryReset">Spielfortschritt zurücksetzen</button><button type="button" id="closeSettings">Fenster schließen</button></div>
+</dialog>
+<dialog id="factoryResetDialog" aria-labelledby="factoryResetTitle"><h2 id="factoryResetTitle">Spielfortschritt zurücksetzen?</h2><p>Alle Levelfortschritte und Einstellungen werden zurückgesetzt. Falls vorhanden bleiben Sandboxlevel erhalten.</p><div class="dialogActions"><button type="button" id="cancelFactoryReset" class="secondary" autofocus>Abbrechen</button><button type="button" id="confirmFactoryReset" class="deleteConfirmButton">Zurücksetzen</button></div></dialog>
+<dialog id="deleteAllDialog" aria-labelledby="deleteAllTitle" aria-describedby="deleteAllDescription">
+  <h2 id="deleteAllTitle">Alles löschen?</h2>
+  <p id="deleteAllDescription">Möchtest du alle Objekte löschen und das Gelände auf ebenen Boden zurücksetzen?</p>
+  <div class="dialogActions"><button type="button" id="cancelDeleteAll" class="secondary">Abbrechen</button><button type="button" id="confirmDeleteAll" class="deleteConfirmButton">Alles löschen</button></div>
+</dialog>
+<script>
+{{scripts}}
+</script>
+</body>
+</html>
