@@ -66,7 +66,7 @@
     const explanation = document.createElement('p');
     explanation.textContent = location.protocol === 'file:'
       ? 'Diese index.html verwendet die gemeinsame Engine. Öffne das Spiel über GitHub Pages oder nutze die separate Offline-HTML-Datei.'
-      : 'Prüfe, ob der vollständige Ordner Engines/Funktionsspiel im Repository liegt. Lade die Seite anschließend neu.';
+      : 'Prüfe, ob der vollständige Ordner Engines/Funktionsspiele im Repository liegt. Lade die Seite anschließend neu.';
     const detail = document.createElement('p');
     detail.textContent = error.message || String(error);
     const retry = document.createElement('button');
