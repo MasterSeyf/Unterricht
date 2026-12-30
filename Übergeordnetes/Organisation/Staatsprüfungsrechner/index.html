@@ -2,7 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Staatsprüfungsrechner NRW V26</title>
+<meta name="app-release" content="38@2026-12-30">
+<title>Staatsprüfungsrechner NRW V38</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -191,7 +192,7 @@ main{padding-top:24px}header{margin-bottom:18px}.gradeRow{min-height:62px;paddin
 footer{display:none!important}
 body{zoom:.91}
 header{margin-bottom:10px}
-header h1::after{content:"   ·   Staatsprüfungsrechner NRW · V26";font-size:13px;font-weight:400;letter-spacing:0;color:#607283}
+header h1::after{content:attr(data-print-version);font-size:13px;font-weight:400;letter-spacing:0;color:#607283}
 .ch{min-height:0;padding:7px 14px}.cb{padding:0 14px 10px}
 .choices button{height:28px}.gradeRow,.gradeRow.lzb{padding:4px 0}
 .grid:not(.three,.four){grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -656,7 +657,7 @@ html{scrollbar-gutter:stable}
  .gradeResets .btn{white-space:normal;line-height:1.35;padding:6px;font-size:11.5px;height:100%}
 }
 @media screen{
- .calculator{--gradeColumns:minmax(116px,22%) 49px minmax(0,1fr) 68px;--gradeGap:8px}
+ .calculator{--gradeColumns:minmax(116px,22%) 49px minmax(0,1fr) var(--statusWidth);--statusWidth:68px;--gradeGap:8px}
  .unified .calculator .gradeRow,.unified .calculator .gradeRow.lzb,.unified .calculator .studyLine,.calculator .columnHeads{display:grid;grid-template-columns:var(--gradeColumns);align-items:center;column-gap:var(--gradeGap)}
  .calculator .columnHeads{font-size:10px;letter-spacing:.055em;text-align:center;padding:1px 0 5px;color:#597081;line-height:1.4}
  .calculator .columnHeads>span:first-child{text-align:left}
@@ -672,12 +673,12 @@ html{scrollbar-gutter:stable}
  .calculator .columnHeads .shareLabel{cursor:help}
 }
 @media screen and (max-width:1280px){
- .calculator{--gradeColumns:minmax(107px,22%) 44px minmax(0,1fr) 65px;--gradeGap:6px}
+ .calculator{--gradeColumns:minmax(107px,22%) 44px minmax(0,1fr) var(--statusWidth);--statusWidth:65px;--gradeGap:6px}
  .unified .calculator .gradeRow.lzb .choices{gap:3px}
  .unified .calculator .gradeRow.lzb .choices button{font-size:13px}
 }
 @media screen and (min-width:961px) and (max-width:1190px){
- .calculator{--gradeColumns:minmax(106px,23%) 42px minmax(0,1fr) 64px;--gradeGap:5px}
+ .calculator{--gradeColumns:minmax(106px,23%) 42px minmax(0,1fr) var(--statusWidth);--statusWidth:64px;--gradeGap:5px}
  .unified .calculator .gradeRow .gl{font-size:12.5px}
  .unified .calculator .gradeRow.lzb .choices button{font-size:12px}
  .calculator .columnHeads{letter-spacing:.035em;font-size:9.5px}
@@ -708,7 +709,7 @@ html{scrollbar-gutter:stable}
  .unified .calculator #body-fix .studyLine{padding-block:2px}
 }
 @media screen and (max-width:690px){
- .calculator{--gradeColumns:minmax(0,1fr) 46px 62px;--gradeGap:5px}
+ .calculator{--gradeColumns:minmax(0,1fr) 46px var(--statusWidth);--statusWidth:62px;--gradeGap:5px}
  .unified .calculator .gradeRow .choices{grid-area:2/1/3/-1}
  .unified .calculator .gradeRow .pin{grid-area:1/3/2/4}
  .calculator .columnHeads:not(.studyHeads)>span:nth-child(3){display:none}
@@ -1054,6 +1055,227 @@ html{scrollbar-gutter:stable}
  #resultMath .studyMathRow td{padding:0}
 }
 @media print{#resultMath tfoot{display:table-row-group}#resultMath .mathTable tfoot :is(th,td){border-top:1px solid #759b93}}
+@media screen{
+ /* Die Statusspalte und die Kopfzeile teilen sich dieselbe rechte Bezugskante. */
+ .unified .calculator :is(.gradesCard,.studyCard)>.ch .right{width:var(--statusWidth);flex:0 0 var(--statusWidth);gap:0;justify-content:space-between}
+ .unified .calculator :is(.gradesCard,.studyCard)>.ch .right .chip{box-sizing:border-box;min-width:0;width:calc(var(--statusWidth) - 22px);padding-inline:1px}
+ .unified .calculator :is(.gradesCard,.studyCard)>.ch .right .caret{margin-right:-5px}
+ .calculator :is(#body-dayGrades,#body-lzb) .gradeRow::after{
+  content:"";position:absolute;inset:1px -7px;pointer-events:none;z-index:1;border-radius:7px;opacity:0;
+  background:repeating-linear-gradient(130deg,rgba(101,114,124,.12) 0 1.5px,transparent 1.5px 7px),rgba(174,184,192,.10);
+  transition:opacity .24s ease
+ }
+ .calculator :is(#body-dayGrades,#body-lzb) .gradeRow.notHeld::after{opacity:1}
+ .calculator :is(#body-dayGrades,#body-lzb) .gradeRow.notHeld>:is(.name,.choices,.pin,.weight){filter:grayscale(.72);opacity:.73}
+ #body-pass .test.criterionChanged{z-index:1;animation:criterionNudge .58s cubic-bezier(.27,.01,.18,1)}
+ #body-pass .test.criterionChanged::after{content:"";position:absolute;inset:1px -8px;pointer-events:none;z-index:-1;
+  background:#ffed9d;box-shadow:inset 3px 0 #e2a41d,inset 0 0 0 1px #e8ba456b;
+  border-radius:7px;animation:criterionLight 1.65s ease-out both}
+}
+@keyframes criterionLight{0%{opacity:0}10%,37%{opacity:.96}100%{opacity:0}}
+@keyframes criterionNudge{
+ 0%,100%{transform:none}
+ 18%{transform:translateX(-1.5px) scale(1.015)}
+ 34%{transform:translateX(1.8px) scale(1.024)}
+ 50%{transform:translateX(-1.4px) scale(1.018)}
+ 68%{transform:translateX(.8px) scale(1.012)}
+ 83%{transform:translateX(-.3px) scale(1.005)}
+}
+@keyframes hideDialog{to{opacity:0;transform:translateY(7px) scale(.983)}}
+@keyframes fadeBackdrop{from{opacity:0}to{opacity:1}}
+@keyframes hideBackdrop{to{opacity:0}}
+@keyframes toastIn{from{opacity:0;translate:0 6px}}
+@keyframes toastOut{to{opacity:0;translate:0 6px}}
+@media screen and (prefers-reduced-motion:no-preference){
+ #modal[open]::backdrop{animation:fadeBackdrop .19s ease-out both}
+ #modal[open][data-closing]{animation:hideDialog .18s ease-in both;pointer-events:none}
+ #modal[open][data-closing]::backdrop{animation:hideBackdrop .18s ease-in both}
+ #toast:not([hidden]){animation:toastIn .18s ease-out both}
+ #toast[data-hiding]:not([hidden]){animation:toastOut .18s ease-in both}
+}
+#toast[data-hiding] button{pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+ #body-pass .test.criterionChanged{animation:none}
+ .calculator :is(#body-dayGrades,#body-lzb) .gradeRow::after{transition:none}
+}
+@media screen{#card-fix .ch>.right{display:flex;gap:0}}
+@media screen{
+ #body-pass .test::before{background:#edf0f3;box-shadow:inset 3px 0 #8b9ba8;transition:opacity .18s ease,background-color .2s ease,box-shadow .2s ease}
+ #body-pass .test[data-verdict="pass"]::before{background:#e5f5ee;box-shadow:inset 3px 0 var(--brand)}
+ #body-pass .test[data-verdict="fail"]::before{background:#ffeaec;box-shadow:inset 3px 0 #d74654}
+}
+
+#body-pass .forecastLine{display:flex;align-items:baseline;gap:5px;margin:9px 0 0;color:var(--ink);text-align:left}
+#body-pass .forecastSlot{position:relative;min-width:0;flex:1}
+#body-pass #passForecast{display:block}
+@media screen and (prefers-reduced-motion:no-preference){
+ .forecastSlot.changing::before{content:attr(data-previous);position:absolute;inset:0 0 auto;pointer-events:none;animation:hideForecast .13s ease-out both}
+ .forecastSlot.changing #passForecast{animation:showForecast .21s .09s ease-out both}
+}
+@keyframes showForecast{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@keyframes hideForecast{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){#body-pass .test::before{transition:none}}
+
+#body-pass #passForecast,#body-pass .forecastSlot.changing::before{white-space:pre-line}
+@media screen{
+ /* Die Zeilen-Schraffur bleibt bei Fokus und Hover unverändert. */
+ :is(#body-dayGrades,#body-lzb) .gradeRow.notHeld .choices button[aria-pressed=true]{
+  background:repeating-linear-gradient(130deg,rgba(255,255,255,.23) 0 1.5px,transparent 1.5px 7px),#344350;
+  color:#fff;border-color:#344350;box-shadow:none
+ }
+ :is(#body-dayGrades,#body-lzb) .gradeRow.notHeld .choices button[aria-pressed=false]:hover{
+  background:#e4e9ec;color:#233746;border-color:#8d9ba4
+ }
+ :is(#body-dayGrades,#body-lzb) .gradeRow.notHeld .choices button[aria-pressed=true]:hover{
+  box-shadow:inset 0 0 0 1px #fff9
+ }
+}
+
+@media screen{
+ #body-lzb.noStudyPass #subDetails select[data-sub]{
+  background-color:#f1f3f5;
+  background-image:repeating-linear-gradient(130deg,rgba(101,114,124,.12) 0 1.5px,transparent 1.5px 7px);
+  color:#566473
+ }
+}
+
+#sim-first[aria-invalid=true]:focus-visible{outline-color:#d94b5380}
+#body-pass.noStudyPass .test{position:relative;color:#65737e}
+#body-pass.noStudyPass .test::before{
+ content:"";position:absolute;inset:1px -7px;pointer-events:none;border-radius:7px;opacity:1;
+ background:repeating-linear-gradient(130deg,rgba(101,114,124,.12) 0 1.5px,transparent 1.5px 7px),#f5f7f8;
+ box-shadow:none;transition:none
+}
+#body-pass.noStudyPass .test.linkedTest::before{box-shadow:inset 3px 0 #92a1ac}
+#body-pass.noStudyPass .test .state{color:#758490;background:#e6ebee}
+#body-pass.noStudyPass .test .muted{color:#697987}
+@media print{#body-pass.noStudyPass .test{isolation:isolate}#body-pass.noStudyPass .test::before{z-index:-1;print-color-adjust:exact}}
+
+.aboutGrid{display:grid;grid-template-columns:minmax(292px,1fr) minmax(0,2fr);align-items:start;gap:var(--gap)}
+.aboutGrid section{padding:clamp(20px,2vw,29px)}
+.aboutGrid p{font-size:13.5px;line-height:1.72;color:#41596b}
+.authorBox .row{gap:14px}
+.authorBox h2{margin-top:3px;font-size:19px}
+.authorMark{display:grid;place-items:center;background:var(--dark);color:#89efd2;height:52px;width:52px;flex:none;border-radius:50%;font-weight:700;font-size:18px}
+.authorBox p{margin:19px 0}
+.aboutDate{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding-top:15px;border-top:1px solid var(--line)}
+.aboutDate span{font-weight:700;color:var(--deep)}
+.aboutSources h2{font-size:19px}
+.aboutSources ol{list-style:none;padding:0;margin:6px 0 0}
+.aboutSources li{display:flex;align-items:flex-start;gap:15px;padding:17px 0}
+.aboutSources li+li{border-top:1px solid var(--line)}
+.aboutNum{display:grid;place-items:center;flex:none;color:var(--deep);background:var(--mint);width:34px;height:34px;border-radius:10px;font-size:13px;font-weight:700}
+.aboutSources h3{margin:2px 0 5px}
+.aboutSources .rule{margin-top:0;gap:14px}
+.aboutSources .rule span{flex:1;min-width:min(100%,220px)}
+@media(max-width:925px){.aboutGrid{grid-template-columns:1fr}}
+@media print{.aboutGrid{display:block}.aboutGrid section{margin-bottom:20px}.authorMark{color:var(--ink)}}
+
+#modal.aboutDialog{width:min(1080px,94vw);max-height:92dvh;background:var(--bg)}
+#modal.aboutDialog>.ch,#modal.printDialog>.ch{background:white;min-height:54px;padding:12px 21px}
+#modal.aboutDialog>.cb{padding:18px}
+#modal.aboutDialog .aboutGrid{gap:16px}
+#modal.aboutDialog .aboutGrid section{padding:21px}
+#modal.aboutDialog .aboutSources li{padding:13px 0}
+#modal.aboutDialog .aboutSources h2{font-size:17px}
+#modal.aboutDialog .aboutGrid p{font-size:13px;line-height:1.65}
+#modal.printDialog{width:min(870px,92vw);max-height:90dvh;overflow:hidden}
+#modal.printDialog[open]{display:flex;flex-direction:column}
+#modal.printDialog>.cb{display:flex;flex-direction:column;min-height:0;padding:0}
+.paperScroll{background:#e8eef2;overflow:auto;min-height:0;overscroll-behavior:contain;padding:22px}
+.paperScroll:focus-visible{outline:2px solid var(--brand);outline-offset:-3px}
+.paperSheet{margin:auto;box-sizing:content-box;max-width:186mm;background:white;padding:26px 30px;border-radius:3px;box-shadow:0 2px 10px #18354921;overflow:hidden}
+.paperSheet iframe{width:186mm;display:block;border:0;pointer-events:none;transform-origin:top left}
+.printBar{padding:12px 20px;border-top:1px solid var(--line);background:#fff;flex:none}
+@media(max-width:780px){#modal.aboutDialog>.cb{padding:12px}.paperScroll{padding:10px}.paperSheet{padding:12px}.printBar{padding:10px}.printBar .sub{display:none}.printBar .actions{margin-left:auto}}
+@media print{#modal.printDialog[open]{display:none!important}}
+#profileForm .subjectPair :is(input,select){
+ transition:background-color .32s ease,border-color .32s ease,box-shadow .3s ease,outline-color .24s ease
+}
+#profileForm .subjectPair.sameSubject :is(select,input[aria-invalid=true]){
+ background-color:#fff1b7!important;border-color:#dfa827!important;outline-color:#e6ad3088;
+ box-shadow:0 0 0 2px #f4c64330
+}
+#profileForm .subjectPair select option{background:white;color:var(--ink)}
+#profileForm .subjectPair.sameSubject{position:relative;z-index:1}
+#profileForm .subjectPair:has(input[aria-invalid=true]) .reveal.revealed>div{overflow:visible}
+#profileForm .subjectPair :is(input,select){transform-origin:50% 50%}
+@keyframes subjectFlash{
+ 0%{transform:translateX(0) scale(1)}
+ 18%{transform:translateX(-3px) scale(1.046);box-shadow:0 0 15px 4px #f3bb35a0}
+ 34%{transform:translateX(3px) scale(1.045)}
+ 50%{transform:translateX(-2px) scale(1.032)}
+ 67%{transform:translateX(2px) scale(1.018)}
+ 82%{transform:translateX(-1px) scale(1.008)}
+ 100%{transform:translateX(0) scale(1)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #profileForm .sameSubject :is(select,input[aria-invalid=true]){animation:subjectFlash .64s ease-out}
+}
+#profileIssue.revealed{transition-delay:0s}
+#profileForm:has(.sameSubject) #profileError{color:#88530a}
+.aboutLeft{display:flex;flex-direction:column;gap:14px;min-width:0;height:100%}
+#modal.aboutDialog .aboutGrid .sprint{overflow:hidden;padding:0;display:flex;flex-direction:column;flex:1}
+@keyframes profileNudge{
+ 0%,100%{transform:none}
+ 14%{transform:translateX(-4px) scale(1.04);background:#ffd450;color:#553701;border-color:#e4ae18;box-shadow:0 0 15px #f7bc4788}
+ 27%{transform:translateX(4px) scale(1.04)}
+ 40%{transform:translateX(-3px) scale(1.025)}
+ 53%{transform:translateX(2px);background:#ffe27d;color:#553701;border-color:#e4ae18;box-shadow:0 0 7px #f7bc4740}
+ 66%{transform:none}
+}
+#profileForm .btn.profileNudge{animation:profileNudge .94s ease-in-out}
+.sprintSlot{display:flex;flex:1;min-width:0;min-height:174px}
+.sprintHead{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 9px 0 12px;height:34px;flex:none}
+.sprintHead h3{display:flex;gap:7px;align-items:center;font-size:13px;margin:0;letter-spacing:-.2px}
+.sprintHead h3 svg{color:var(--brand);width:15px;height:15px}
+.sprintScores,.sprintTools{display:flex;gap:9px;align-items:center;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.sprintTools{gap:3px}
+.sprintScores{margin-right:5px}
+.sprintScores span{display:inline-flex;align-items:center;gap:4px}
+.sprintScores svg{width:14px;height:14px}
+.sprintScores span:first-child{color:var(--deep)}
+.sprintScores span:last-child{color:#85550c}
+.sprintTools button{border-radius:6px;width:25px;height:25px;color:#41596b}
+.sprintTools button:hover{background:#e2f6ef;color:var(--deep)}
+.sprintTools button svg.i{width:15px;height:15px;stroke-width:2}
+.sprintBoard{position:relative;width:100%;min-height:110px;flex:auto;background:#cdf0ff;overflow:hidden;touch-action:manipulation;user-select:none;display:block;container-type:inline-size}
+.sprintBoard canvas{width:100%;height:100%;position:absolute;inset:0;display:block}
+.sprintBoard:focus-visible{outline-offset:-3px;outline-color:var(--deep)}
+.sprintBanner{position:absolute;left:50%;top:6%;white-space:nowrap;transform:translateX(-50%);background:#102d37f5;color:white;line-height:1.55;border-radius:8px;padding:3px 11px;font-size:clamp(11px,3.55cqw,20px);font-weight:700;display:flex;align-items:center;gap:.45em;box-shadow:0 3px 0 #09272842,0 0 0 1px #ffffff8a;transition:background .16s,transform .16s}
+.sprintBanner svg.i{width:1em;height:1em;color:#98ffde;stroke-width:2.4}
+.sprintBanner:empty{display:none}
+.sprintBoard:hover .sprintBanner{background:var(--deep);transform:translateX(-50%) scale(1.045)}
+.sprint[data-mode=ready] .sprintBanner{padding:.32em 1.07em;font-size:clamp(12px,3.95cqw,26px)}
+.sprintScores .scoreUp{animation:scoreUp .3s ease}
+@keyframes scoreUp{50%{transform:scale(1.28);color:var(--brand)}}
+#modal.aboutDialog.sprintWide{overflow:hidden}
+#modal.aboutDialog.sprintWide .sprint{position:absolute;inset:0;z-index:5;overflow:hidden;border:0;border-radius:0;height:100%;width:100%;padding:0}
+.sprintWide .sprintHead{height:clamp(40px,6vh,54px);padding:0 14px 0 20px}
+.sprintWide .sprintHead h3{font-size:17px}
+.sprintWide .sprintTools button{height:32px;width:32px}
+.sprintWide .sprintTools button svg.i,.sprintWide .sprintHead h3 svg{width:19px;height:19px}
+.sprintWide .sprintScores{font-size:15px;gap:16px;margin-right:13px}
+.sprintWide .sprintScores svg{width:18px;height:18px}
+.sprintWide .sprintBanner{border-radius:13px;padding:5px 16px}
+#closeSprint{display:none}
+.sprintWide #closeSprint{display:flex}
+#modal .sprint.zooming{z-index:6;transform-origin:top left;will-change:transform}
+@media(max-width:925px){
+ .aboutLeft{height:auto}.sprintSlot{min-height:0;aspect-ratio:1.95}
+ .aboutGrid .aboutLeft{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+}
+@media(max-width:750px){
+ .aboutGrid .aboutLeft{display:flex}.aboutLeft>*{width:100%}.sprintSlot{flex:auto}
+ .sprintWide .sprintHead{padding:0 8px}.sprintWide .sprintHead h3{font-size:13px}.sprintWide .sprintScores{font-size:12px;gap:6px;margin-right:4px}
+}
+@media(prefers-reduced-motion:reduce){
+ .sprintScores .scoreUp{animation:none}
+ #profileForm .subjectPair :is(input,select),.sprintBanner{transition:none}
+ #profileForm .btn.profileNudge{animation:warnStill .7s ease}
+}
+@keyframes warnStill{30%{background:#ffdf75;color:#523302}}
+
 </style></head>
 <body>
 <aside id="side"></aside>
@@ -1070,6 +1292,13 @@ html{scrollbar-gutter:stable}
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Versionsstand beim Erstellen einer neuen Ausgabe festhalten, nicht beim Öffnen.
+const [buildNo,buildDate]=$('meta[name="app-release"]').content.split('@');
+const fileNo=Number(location.pathname.match(/_V(\d+)(?:[ (]|%20|\.html?$)/i)?.[1]||0);
+const VERSION=Math.max(Number(buildNo),fileNo);
+const RELEASE_DATE=VERSION===Number(buildNo)?buildDate:new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'}).format(new Date(document.lastModified));
+document.title='Staatsprüfungsrechner NRW V'+VERSION;
+$('#pageTitle').dataset.printVersion='   ·   Staatsprüfungsrechner NRW · V'+VERSION;
 const icons={
  cap:'M2 9l10-5 10 5-10 5z M6 11v6q6 5 12 0v-6 M22 9v7',
  calc:'M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z M8 6h8v3H8z M8 13h.1 M12 13h.1 M16 13h.1 M8 17h.1 M12 17h.1 M16 17h.1',
@@ -1106,7 +1335,7 @@ const labelMap={calc:'Noten & Simulation',group:'Ordnungsgruppe',plan:'Prüfungs
 const navIcons={calc:'calc',group:'layers',plan:'cal',learn:'list',practice:'timer',help:'book'};
 function sidebar(){
  const nav=k=>'<button class="navbtn" data-go="'+k+'" title="'+labelMap[k]+'" aria-label="'+labelMap[k]+'">'+ic(navIcons[k])+'<span>'+labelMap[k]+'</span></button>';
- $('#side').innerHTML='<div class="brand">'+campus+'<span class="brandmark">'+ic('cap')+'</span><span>Staatsprüfungsrechner<b>Nordrhein-Westfalen · V26</b></span></div><nav aria-label="Bereiche"><div class="navtitle">Berechnung</div>'+['calc','group'].map(nav).join('')+'<div class="navtitle">Vorbereitung</div>'+['plan','learn','practice','help'].map(nav).join('')+'</nav><div class="spacer"></div><div class="navEnd"><button class="navbtn" data-act="data" title="Daten verwalten" aria-label="Daten verwalten">'+ic('folder')+'<span>Daten verwalten</span></button><button class="navbtn" data-act="print" title="Ansicht drucken" aria-label="Ansicht drucken">'+ic('print')+'<span>Ansicht drucken</span></button></div>';
+ $('#side').innerHTML='<div class="brand">'+campus+'<span class="brandmark">'+ic('cap')+'</span><span>Staatsprüfungsrechner<b>Nordrhein-Westfalen · V'+VERSION+'</b></span></div><nav aria-label="Bereiche"><div class="navtitle">Berechnung</div>'+['calc','group'].map(nav).join('')+'<div class="navtitle">Vorbereitung</div>'+['plan','learn','practice','help'].map(nav).join('')+'</nav><div class="spacer"></div><div class="navEnd"><button class="navbtn" data-act="data" title="Daten verwalten" aria-label="Daten verwalten">'+ic('folder')+'<span>Daten verwalten</span></button>'+'<button class="navbtn" data-act="about" aria-haspopup="dialog" title="Über den Rechner" aria-label="Über den Rechner">'+ic('info')+'<span>Über den Rechner</span></button>'+'<button class="navbtn" data-act="print" title="Ansicht drucken" aria-label="Ansicht drucken">'+ic('print')+'<span>Ansicht drucken</span></button></div>';
 }
 const q=key=>key?'<button class="q" type="button" aria-label="Erklärung und Quellen anzeigen" title="Erklärung und Quellen" data-src="'+key+'">?</button>':'';
 const btn=(a,t,i='',style='',attrs='')=>'<button type="button" class="btn '+style+'" data-act="'+a+'" '+attrs+'>'+ic(i)+t+'</button>';
@@ -1122,9 +1351,9 @@ const opts=(arr,v)=>arr.map(a=>{let [val,t]=Array.isArray(a)?a:[a,typeof a==='nu
 const select=(key,label,arr,v=st[key],extra='')=>'<label class="field"><span>'+label+'</span><select data-key="'+key+'" '+extra+'>'+opts(arr,v)+'</select></label>';
 const area=(key,label,p='',rows=3)=>'<label class="field"><span>'+label+'</span><textarea rows="'+rows+'" data-key="'+key+'" placeholder="'+esc(p)+'" maxlength="8000">'+esc(st[key])+'</textarea></label>';
 const seg=(key,arr)=>'<div class="seg">'+arr.map(([v,t])=>'<button class="'+(st[key]===v?'on':'')+'" aria-pressed="'+(st[key]===v)+'" data-seg="'+key+'" data-val="'+v+'">'+t+'</button>').join('')+'</div>';
-const STORE='staatspruefung-nrw-v26';
+const STORE='staatspruefung-nrw-v'+VERSION;
 function blankGrades(){return {s:null,z:null,u:null,v:null,a:null,b:null,k:null}}
-function initial(){return {configured:false,start:'2025-11-01',end:'2027-04-30',f1:'Mathematik',f2:'Informatik',g:blankGrades(),subs:[null,null,null,null],pins:[],chart:'ref',matrixMode:'both',target:'2,00',saved:[],
+function initial(){return {configured:false,sprintBest:0,start:'2025-11-01',end:'2027-04-30',f1:'Mathematik',f2:'Informatik',g:blankGrades(),subs:[null,null,null,null],pins:[],chart:'ref',matrixMode:'both',target:'2,00',saved:[],
 first:'',examMode:'live',exam:'',hours:'',day:'',room1:'',room2:'',class1:'',class2:'',stage1:'Sek I',stage2:'Sek II',order:'1',time1:'08:45',time2:'10:40',dur1:'45',dur2:'45',kol:'12:45',prep:'15',early:'60',...extraTimeDefaults(),theme1:'',theme2:'',series1:'',series2:'',dayMemo:'',
 done:{},closed:{},practice:'ref',pSubject:'1',impulse:'',caseNotes:'',caseIdx:0,tab:'calc',...Object.fromEntries([1,2].flatMap(f=>Array.from({length:10},(_,i)=>['r'+f+'_'+i,''])))}}
 const L=[1,1.5,2,2.5,3,3.5,4,5,6],G=[1,2,3,4,5,6],allKeys=['s','z','u','v','a','b','k'],core=['s','z','u','v'];
@@ -1138,9 +1367,11 @@ const gradeInput=(key,label,v,extra='')=>'<select aria-label="'+esc(label)+'" '+
 function safeState(obj){
  if(!obj||typeof obj!=='object'||!obj.g||!obj.start||!Array.isArray(obj.subs))throw Error();
  const x=initial();
+ if(Number.isSafeInteger(obj.sprintBest)&&obj.sprintBest>=0)x.sprintBest=obj.sprintBest;
  for(let [k,d] of Object.entries(x)){
   if(typeof d==='string'&&typeof obj[k]==='string')x[k]=obj[k].slice(0,8000);
  }
+ x.first=shortStudy(x.first);
  const dateOk=v=>/^\d{4}-\d\d-\d\d$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
  if(!cohortDates.includes(x.start)||!x.f1.trim()||!x.f2.trim())throw Error();
  x.end=regularEnd(x.start);x.configured=obj.configured!==false;
@@ -1190,14 +1421,14 @@ function toggle(id,force){
  let card=$('#card-'+id);if(!card)return;
  let off=force??!card.classList.contains('closed');if(off!==card.classList.contains('closed'))stopMotion(card.querySelector('.fold'));st.closed[id]=off;card.classList.toggle('closed',off);card.querySelector('.fold').inert=off;card.querySelectorAll('[data-toggle="'+id+'"]').forEach(b=>b.setAttribute('aria-expanded',!off));persist()
 }
-function modal(title,html){
- const m=$('#modal');m.dataset.setup='0';sizeChange(m.open?[m]:[],()=>{m.className='';m.innerHTML='<div class="ch between"><h2 id="modalHeading">'+esc(title)+'</h2><button class="plain" data-act="close" aria-label="Schließen">'+ic('x')+'</button></div><div class="cb">'+html+'</div>'});if(!m.open)m.showModal();m.scrollTop=0
+function modal(title,html,variant=''){
+ if(pendingClose)pendingClose();const m=$('#modal');m.dataset.setup='0';sizeChange(m.open?[m]:[],()=>{m.className=variant;m.innerHTML='<div class="ch between"><h2 id="modalHeading">'+esc(title)+'</h2><button class="plain" data-act="close" aria-label="Schließen">'+ic('x')+'</button></div><div class="cb">'+html+'</div>'});if(!m.open)m.showModal();m.scrollTop=0
 }
 function ask(t,desc,yes,fn,danger=false){
  confirmAction=fn;modal(t,'<div class="infoBody">'+desc+'</div><div class="actions end mt">'+btn('close','Abbrechen')+btn('ok',yes,'',danger?'danger':'primary')+'</div>')
 }
 function toast(t,undo=false){
- clearTimeout(toastTimer);let box=$('#toast');box.innerHTML=esc(t)+(undo?'<button data-act="undo">Rückgängig</button>':'');box.hidden=false;toastTimer=setTimeout(()=>box.hidden=true,undo?8500:3400)
+ clearTimeout(toastTimer);let box=$('#toast');box.removeAttribute('data-hiding');box.innerHTML=esc(t)+(undo?'<button data-act="undo">Rückgängig</button>':'');box.hidden=false;toastTimer=setTimeout(hideToast,undo?8500:3400)
 }
 function backup(){undoState=JSON.stringify(st)}
 const cohortDates=['2025-05-01','2025-11-01','2026-05-01','2026-11-01'];
@@ -1205,7 +1436,7 @@ const subjectList=['Biologie','Chemie','Deutsch','Englisch','Erdkunde','Erziehun
 const regularEnd=start=>shift(shiftMonth(start,18),-1);
 function subjectField(k,label){
  const known=subjectList.includes(st[k]);
- return '<div>'+select(k,label,[...subjectList,['custom','Anderes Fach …']],known?st[k]:'custom')+
+ return '<div class="subjectPair">'+select(k,label,[...subjectList,['custom','Anderes Fach …']],known?st[k]:'custom')+
  '<div class="reveal" id="custom_'+k+'"><div><label class="field mt8"><span>Eigene Fachbezeichnung</span><input type="text" data-custom="'+k+'" maxlength="40" value="'+(known?'':esc(st[k]))+'" autocomplete="off"></label></div></div></div>'
 }
 function reveal(el,on){
@@ -1213,11 +1444,12 @@ function reveal(el,on){
  el.inert=!on;el.setAttribute('aria-hidden',String(!on))
 }
 function profileForm(first=false){
+ if(pendingClose)pendingClose();
  const dialog=$('#modal');
  dialog.className='profileDialog';dialog.dataset.setup=first?'1':'0';
  const logo='<span class="brandmark">'+ic('cap')+'</span>';
  const d=cohortDates.includes(st.start)?st.start:'2025-11-01';
- dialog.innerHTML='<div class="profileTop">'+campus+'<div class="row">'+logo+'<div><div class="over">Staatsprüfungsrechner NRW · V26</div><h2 id="modalHeading">Mein Referendariat</h2></div></div>'+
+ dialog.innerHTML='<div class="profileTop">'+campus+'<div class="row">'+logo+'<div><div class="over">Staatsprüfungsrechner NRW · V'+VERSION+'</div><h2 id="modalHeading">Mein Referendariat</h2></div></div>'+
  (first?'':'<button type="button" class="plain" data-act="close" aria-label="Schließen">'+ic('x')+'</button>')+'</div>'+
  '<form id="profileForm"><p class="profileLead">'+(first?'Wähle deinen Ausbildungsbeginn und deine beiden Fächer. Alle Angaben kannst du später im Profil ändern.':'Hier kannst du deine Angaben zum Referendariat ändern.')+'</p>'+
  '<div class="grid profileFields">'+select('start','Ausbildungsbeginn',cohortDates.map(ds=>[ds,dateText(ds)]),d)+
@@ -1257,12 +1489,47 @@ function profileInfo(){
  const oldDay=st.day&&!validExamDay(st.day,p);
  $('#regNotice p').textContent=newer!==modern()?'Beim Wechsel der Prüfungsordnung werden Prüfungsnoten, Prüfungstermin, Szenarien und Häkchen zurückgesetzt. Notizen und die Studiennote bleiben erhalten.':'Der bisherige Prüfungstag liegt außerhalb des neuen Prüfungszeitraums ('+examSpan(p)+') und wird entfernt.';
  reveal($('#regNotice'),st.configured&&(newer!==modern()||!!oldDay));
- reveal($('#profileIssue'),false)
+ validateSubjects(p)
+}
+function validateSubjects(p,submit=false){
+ const name=v=>v.trim().normalize('NFC').replace(/\s+/g,' ').toLocaleLowerCase('de');
+ const duplicate=!!p.f1&&!!p.f2&&name(p.f1)===name(p.f2);
+ const missing=!p.f1||!p.f2;
+ const form=$('#profileForm');
+ const showMissing=missing&&(submit||form.classList.contains('missingSubject'));
+ form.classList.toggle('missingSubject',showMissing);
+ for(const k of ['f1','f2']){
+  const select=form.querySelector('[data-key='+k+']'),custom=form.querySelector('[data-custom='+k+']');
+  const box=select.closest('.subjectPair');
+  box.classList.toggle('sameSubject',duplicate);
+  for(const field of [select,custom]){
+   const active=field===select||select.value==='custom';
+   const marked=active&&(duplicate||showMissing&&!p[k]);
+   if(marked){
+    field.setAttribute('aria-invalid','true');field.setAttribute('aria-describedby','profileError')
+   }else{
+    field.removeAttribute('aria-invalid');field.removeAttribute('aria-describedby')
+   }
+  }
+ }
+ if(!duplicate)form.querySelector('button[type=submit]').classList.remove('profileNudge');
+ const issue=$('#profileIssue');
+ if(duplicate||showMissing){
+  const msg=duplicate?'Bitte wähle zwei verschiedene Fächer aus.':'Bitte gib beide Fächer an.';
+  if($('#profileError').textContent!==msg)$('#profileError').textContent=msg
+ }
+ reveal(issue,duplicate||showMissing);
+ return !duplicate&&!missing
 }
 function applyProfile(e){
  e.preventDefault();const p=profileData(),first=!st.configured;
- if(!cohortDates.includes(p.start)||!p.f1||!p.f2||p.f1.toLocaleLowerCase('de')===p.f2.toLocaleLowerCase('de')){
-  reveal($('#profileIssue'),true);return
+ if(!validateSubjects(p,true)||!cohortDates.includes(p.start)){
+  const submit=e.target.querySelector('button[type=submit]');
+  if(e.target.querySelector('.sameSubject')){
+   submit.classList.remove('profileNudge');void submit.offsetWidth;submit.classList.add('profileNudge');
+   submit.onanimationend=()=>submit.classList.remove('profileNudge')
+  }
+  return
  }
  const change=(p.start>='2026-05-01')!==modern();
  if(!first)backup();
@@ -1274,10 +1541,61 @@ function applyProfile(e){
   if(+st.hearLead>+st.early){st.hearLead='';st.hearingGap='0'}
   if(+st.morningGap+Number(st.hearLead)>=+st.early)st.morningGap='0'
  }
- const dlg=$('#modal');dlg.dataset.setup='0';dlg.close();dlg.innerHTML='';dlg.className='';
+ closeDialog();
  if(first){navigate('calc')}else{render(true);toast('Profil übernommen.',true)}
 }
-$('#modal').addEventListener('cancel',e=>{if(e.currentTarget.dataset.setup==='1')e.preventDefault()});
+// Das native Dialogfenster hält den Fokus bis zum Ende der Ausblendung.
+let pendingClose=null;
+function closeDialog(after){
+ const box=$('#modal');
+ if(pendingClose||!box.open)return;
+ if(stopSprint)stopSprint();
+ let timer;
+ const finish=()=>{
+  if(pendingClose!==finish)return;
+  pendingClose=null;
+  clearTimeout(timer);
+  box.removeEventListener('animationend',ended);
+  box.close();
+  box.removeAttribute('data-closing');
+  box.removeAttribute('inert');
+  box.className='';box.replaceChildren();box.dataset.setup='0';
+  if(typeof after==='function')after()
+ };
+ function ended(e){
+  if(e.target===box&&e.animationName==='hideDialog')finish()
+ }
+ pendingClose=finish;
+ if(!canMove()){finish();return}
+ box.addEventListener('animationend',ended);
+ box.setAttribute('data-closing','');
+ box.setAttribute('inert','');
+ timer=setTimeout(finish,260)
+}
+function guardClosing(e){
+ if(!pendingClose)return;
+ e.preventDefault();e.stopImmediatePropagation()
+}
+for(const type of ['click','submit','keydown'])$('#modal').addEventListener(type,guardClosing,true);
+$('#modal').addEventListener('cancel',e=>{
+ e.preventDefault();
+ if(e.currentTarget.dataset.setup!=='1')closeDialog()
+});
+function hideToast(){
+ const el=$('#toast');
+ clearTimeout(toastTimer);
+ if(el.hidden||el.hasAttribute('data-hiding'))return;
+ if(!canMove()){el.hidden=true;return}
+ el.setAttribute('data-hiding','');
+ toastTimer=setTimeout(()=>{el.hidden=true;el.removeAttribute('data-hiding')},190)
+}
+document.addEventListener('keydown',e=>{
+ const box=$('#modal');
+ if(e.key!=='Escape'||e.isComposing||!box.open)return;
+ e.preventDefault();
+ if(box.dataset.setup!=='1'&&!e.repeat)closeDialog()
+},true)
+
 
 const documents={
  a:['OVP 2011 · Fassung vom 15.04.2023','https://recht.nrw.de/system/files/pdf/state-law-and-regulations/2011/04/28/c50730/15-04-2023-ordnung-des-vorbereitungsdienstes-und-d.pdf','Recht NRW · Für die beiden Starttermine 2025'],
@@ -1286,11 +1604,12 @@ const documents={
  l:['Landesprüfungsamt · Langzeitbeurteilungen','https://www.laquila.nrw.de/system/files/media/document/file/a1_hinweise_schule_ovp23.pdf','Hinweise für Schulen zu § 16 OVP 2023'],
  e:['Grundlagenerlass zur Lehrereinstellung · PDF','https://www.schulministerium.nrw/system/files/media/document/file/Grundlagenerlass_Lehrereinstellung.pdf','Schulministerium NRW · Ordnungsgruppen und Bonifizierung'],
  b:['BASS 21-01 Nr. 16 · Lehrereinstellung','https://bass.schule.nrw/8124.htm','Ministerium für Schule und Bildung NRW · Nr. 4.5, 4.6 und Anlage'],
+ br:['Bezirksregierung Düsseldorf · Schreiben zur Datenübernahme','','30. November 2026 · Notentabelle und Hinweis darunter'],
  p:['Staatspruefung_Sitzung_1.pptx','','Matthias Polte · Kernseminar Krefeld, Sitzung 1 · OVP 2023'],
  r:['Staatspruefung_Sitzung_2.pptx','','Matthias Polte · Kernseminar Krefeld, Sitzung 2 · OVP 2023'],
  m:['Mitschrift „Prüfung und Prüfungstag“','','20.12.2026 · Interne Frist des ZfsL Krefeld für UPP-Themen und Reihentitel, 14 Tage vor dem Prüfungstag']
 };
-const referenceOrder=['a','n','h','l','e','b','p','r','m'];
+const referenceOrder=['a','n','h','l','e','b','br','p','r','m'];
 function sourceList(refs){
  const rank=key=>referenceOrder.includes(key)?referenceOrder.indexOf(key):referenceOrder.length;
  return [...refs].sort(([a],[b])=>rank(a)-rank(b)).map(r=>sourceLink(...r)).join('')
@@ -1424,13 +1743,13 @@ function sources(){
  cohort:['Welche Prüfungsordnung gilt?', 'Der Ausbildungsbeginn bestimmt die Regeln. Wer am 30. April 2026 bereits im Vorbereitungsdienst oder in der Prüfung war, bleibt in der bisherigen Ordnung. Für einen Beginn ab 1. Mai 2026 gilt die neue OVP. Der Rechner unterstützt den regulären Vorbereitungsdienst mit zwei Fächern am Gymnasium oder an der Gesamtschule für die vier Starttermine 2025 und 2026.',[['n','§ 54 Abs. 1–2',31],['a','§§ 26–39']]],
  grade:['Gewichtung und Endnote','Jede Note im Referendariat wird mit ihrem Faktor multipliziert. Die Summe dieser Produkte wird durch 20 geteilt. Nach der zweiten Nachkommastelle wird abgeschnitten. Bei einer Zwischensumme zählen nur die eingetragenen Noten und ihre Faktoren. '+(n?'Die Planungen werden nicht separat benotet.':'Die schriftlichen Arbeiten haben jeweils eine eigene Note.'),[s,...old(['p','Folien 17–19'])]],
  lzb:['Langzeitbeurteilungen (LZB)','Schule und ZfsL beurteilen beide Ausbildungsfächer und vergeben jeweils eine Endnote. Die Schulleitung legt die schulischen Fachnoten und die Endnote anhand eigener Beobachtungen und der Beurteilungsbeiträge der Ausbildungslehrkräfte fest. Beim ZfsL stammen die Fachnoten aus den letzten fachbezogenen Beurteilungsbeiträgen. Zulässig sind ganze Noten und die Zwischennoten 1,5, 2,5 und 3,5. Fachnoten sind ganzzahlig. Der Mittelwert der Fachnoten ist eine Rechenhilfe. Die zuständigen Beurteilenden legen die Endnote fest. Bei einer Fachnote 5 oder 6 muss die betreffende LZB auf 5 oder 6 lauten.',[l,...old(['l','S. 5–6 und 13 · Fachnoten und Endnote der Schulleitung',13],['p','Folie 17, Referentennotizen'])]],
- pass:['Vier Bedingungen für das Bestehen','Beide Durchschnitte (LZB und UPP) und die Gesamtnote dürfen jeweils höchstens 4,00 sein. Zusätzlich müssen mindestens drei der vier Kernnoten 4 oder besser sein. Kernnoten sind beide LZB und beide UPP. Bei einem zu hohen LZB-Schnitt entfällt der Prüfungstag, bei einem zu hohen UPP-Schnitt das Kolloquium.',[s,l,u,...old(['h','S. 8 und 22',22],['p','Folie 20'])]],
+ pass:['Vier Bedingungen für das Bestehen','Beide Durchschnitte (LZB und UPP) und die Gesamtnote dürfen jeweils höchstens 4,00 sein. Zusätzlich müssen mindestens drei der vier Kernnoten 4 oder besser sein. Kernnoten sind beide LZB und beide UPP. Bei einem zu hohen LZB-Schnitt entfällt der Prüfungstag, bei einem zu hohen UPP-Schnitt das Kolloquium. Für das Bestehen müssen alle vier Bedingungen erfüllt sein.',[s,l,u,...old(['h','S. 8 und 22',22],['p','Folie 20'])]],
  exam:['Prüfungsleistungen','UPP steht für Unterrichtspraktische Prüfung. Die beiden Gespräche fließen in die jeweilige UPP-Note ein. Alle Leistungen des Tages werden mit ganzen Noten von 1 bis 6 bewertet. '+(n?'Es gibt drei Noten am Prüfungstag.':'Es gibt fünf Noten am Prüfungstag. SA steht für Schriftliche Arbeit.'),[u,k,s,law('§ 28','§ 32'),...old(['r','Folien 5–6, 11 und 17'])]],
  sim:['Wie wird simuliert?','Eine gewählte Note wird zunächst festgelegt. Die Freigabe lässt deine Note im Rechner stehen. „Fest“ und „Offen“ steuern die Verteilung und die Liste der Kombinationen. Jede festgesetzte Note bleibt konstant. Für offene Leistungen werden alle zulässigen Noten einzeln durchlaufen. Kombinationen zählen gleich viel. Die Häufigkeiten sind keine empirischen Wahrscheinlichkeiten. Bei einem vorzeitigen Nichtbestehen werden auch theoretische Belegungen der entfallenden Leistungen mitgezählt. Eine Zielnote gilt nur bei bestandener Prüfung.',[s,l]],
  matrix:['So liest du die UPP-Matrix','Wähle die UPP-Note im ersten Fach über die Zeile und im zweiten Fach über die Spalte. Für die übrigen Leistungen gelten die eingegebenen Noten. Fehlt noch eine, zeigt die Matrix die Spanne der bestandenen Ergebnisse über alle zulässigen Ergänzungen. Ein Klick setzt beide UPP-Noten direkt ein. Bei vollständigen Angaben zeigen die Farben die Endnote. Ein Kreuz bedeutet, dass die Prüfung mit dieser Kombination nicht bestanden wäre. Bei blassen Feldern musst du zuerst bestätigen, dass du eine festgelegte UPP ändern möchtest.<p><b>Ordnungsgruppe (OG)</b> · Sobald du die Note der 1. Staatsprüfung eingetragen hast, kannst du die Endnote, die Ordnungsgruppe oder beides anzeigen. Für jede bestandene Kombination zählt die simulierte Endnote. Anerkannte Vertretungsstunden werden wie im Ordnungsgruppenrechner berücksichtigt.</p>',[s,u,['b','Nr. 4.5–4.6 und Anlage']]],
- firstGrade:['Welche Note trage ich ein?','Übernimm den Wert aus der Spalte „Note 1. Staatsprüfung“ im Schreiben zur Datenübernahme. Die Bezirksregierung weist dort bereits die zusammengefasste Studiennote oder die Note der Ersten Staatsprüfung aus. Für die Bewerbungsnote zählt dieser Wert zur Hälfte.<p>Quelle · Bezirksregierung Düsseldorf, Schreiben zur Datenübernahme vom 30. November 2026, Notentabelle und Hinweis darunter.</p>',[['b','Nr. 4.5 und Anlage']]],
+ firstGrade:['Welche Note trage ich ein?','Übernimm den Wert aus der Spalte „Note 1. Staatsprüfung“ im Schreiben zur Datenübernahme. Die Bezirksregierung weist dort bereits die zusammengefasste Studiennote oder die Note der Ersten Staatsprüfung aus. Für die Bewerbungsnote zählt dieser Wert zur Hälfte.',[['b','Nr. 4.5 und Anlage'],['br']]],
  reach:['Bei Bestehen erreichbar','Der Rechner hält die eingetragenen Noten fest und prüft für fehlende Leistungen alle zulässigen Noten. Das Intervall zeigt das beste und das schlechteste Ergebnis, mit dem du die Prüfung bestehst. Bei vollständigen Angaben sind beide Grenzen gleich.<p>Für die Bewerbung zählt die Note der 1. Staatsprüfung zur Hälfte. Fehlt sie, setzt der Rechner für die beiden Grenzen 1,00 und 4,00 an. Vertretungsstunden ändern nur die Ordnungsgruppe.</p>',[s,l,['b','Nr. 4.5 und Anlage']]],
- quick:['Ordnungsgruppe unter „Noten & Simulation“','Die Noten der 1. und der bestandenen 2. Staatsprüfung zählen jeweils zur Hälfte. Die erste Nachkommastelle bleibt erhalten. Der Wert mal zehn ergibt die Ausgangsgruppe. Ohne Bonus reicht die Skala von Gruppe 10 bis Gruppe 40. Anrechenbare Vertretungsstunden können die Gruppe verbessern.<p><b>Möglicher Bereich</b> · Die Grenzen ergeben sich aus den besten und schlechtesten noch möglichen bestandenen Ergebnissen. Fehlt die Note der 1. Staatsprüfung, reicht ihr möglicher Bereich von 1,00 bis 4,00.</p>',[['b','Nr. 4.5–4.6 und Anlage'],s]],
+ quick:['Ordnungsgruppe unter „Noten & Simulation“','Die Noten der 1. und der bestandenen 2. Staatsprüfung zählen jeweils zur Hälfte. Die erste Nachkommastelle bleibt erhalten. Der Wert mal zehn ergibt die Ausgangsgruppe. Ohne Bonus reicht die Skala von Gruppe 10 bis Gruppe 40. Anrechenbare Vertretungsstunden können die Gruppe verbessern.<p><b>Möglicher Bereich</b><br>Die Grenzen ergeben sich aus den besten und schlechtesten noch möglichen bestandenen Ergebnissen. Fehlt die Note der 1. Staatsprüfung, reicht ihr möglicher Bereich von 1,00 bis 4,00.</p>',[['b','Nr. 4.5–4.6 und Anlage'],s]],
  og:['Wie entsteht die Ordnungsgruppe?','Übernimm die Note der 1. Staatsprüfung aus dem Schreiben zur Datenübernahme. Sie zählt ebenso wie die bestandene 2. Staatsprüfung zur Hälfte. In der Tabelle erhält sie deshalb den Faktor 20. Für die Bewerbungsnote zählt die auf zwei Nachkommastellen gekürzte Note der 2. Staatsprüfung mit dem Faktor 20. Dadurch kann sich die für die Berechnung verwendete Summe von der Summe der einzelnen Produkte unterscheiden. Die Spalte „Anteil“ folgt der Auswahl im Kreisdiagramm. Im Referendariat zählt die Studiennote mit 0 %. Bei der Bewerbung erhalten die Prüfungsleistungen und Langzeitbeurteilungen jeweils ihr halbes Gewicht. Nur die erste Nachkommastelle des Bewerbungsdurchschnitts bleibt erhalten. Der Wert mal zehn ergibt die Ausgangsgruppe. Sonderfälle wie abweichende Notenskalen prüft die Einstellungsbehörde.',[['b','Nr. 4.5 und Anlage']]],
  bonus:['Welche Vertretungsstunden zählen?','Für die Besetzung von Dauerstellen in NRW zählen nachgewiesene Unterrichtsstunden als Vertretungslehrkraft nach erfolgreichem Abschluss des Vorbereitungsdienstes. Die Tätigkeit muss im öffentlichen Schuldienst oder im Ersatzschuldienst in NRW erfolgt sein. Unterricht vor oder während des Referendariats zählt nicht mit.<p>Die Tätigkeit kann auch für ein anderes Lehramt berücksichtigt werden. Ausgeschlossen sind Einsätze, bei denen festgestellt wurde, dass die Lehrkraft den Anforderungen nicht gewachsen war.</p><p>Ab 500 Stunden verbessert sich die Ausgangsgruppe um zwei Stufen. Mit 850, 1.200 und 1.500 Stunden steigt der Bonus auf vier, sechs bzw. acht Gruppen. Gruppe 2 ist die bestmögliche Zuordnung. Stunden zwischen den Schwellen bringen keinen anteiligen Bonus.</p><p>Trage die Summe deiner nachweisbaren Stunden ein. Die zuständige Einstellungsbehörde entscheidet über die Anerkennung.</p>',[['b','Nr. 4.6 und Anlage'],['e','Nr. 4.6',7]]],
  date:['Fristen und Termine','Der Prüfungstag liegt im letzten Ausbildungshalbjahr. Der verbindliche Termin kommt vom Prüfungsamt. Die LZB müssen dort spätestens drei Wochen vor dem Termin vorliegen. Gib die UPP-Themen und Reihentitel beider Fächer 14 Tage vor der Prüfung beim ZfsL Krefeld ab. Die Mitteilung an das Prüfungsamt muss spätestens zehn Tage vor der Prüfung über das ZfsL erfolgen. Der Rechner zieht Kalendertage ab. Beachte Wochenenden und Feiertage.',[law('§§ 15–16, 29–32, 49','§§ 17–18, 33–36, 53'),['m'],...old(['h','S. 6–8 und 16',6],['p','Folie 8'])]],
@@ -1456,7 +1775,13 @@ function sourceModal(key){
 const bands=['Sehr gut','Gut','Befriedigend','Ausreichend','Nicht bestanden'];
 const band=c=>c<150?0:c<250?1:c<350?2:c<=400?3:4;
 const wordGrade=c=>c==null?'Offen':c>400?'Mangelhaft':bands[band(c)];
-const reasonText=['Der LZB-Schnitt liegt über 4,00. Der Prüfungstag entfällt.','Der UPP-Schnitt liegt über 4,00. Das Kolloquium entfällt.','Die rechnerische Gesamtnote liegt über 4,00.','Mindestens zwei Kernnoten sind schlechter als 4.'];
+const criterionMessages=[
+ ['Der LZB-Schnitt liegt über 4,00.','Der Prüfungstag entfällt.'],
+ ['Der UPP-Schnitt liegt über 4,00.','Das Kolloquium entfällt.'],
+ ['Die rechnerische Gesamtnote liegt über 4,00.'],
+ ['Mindestens zwei Kernnoten sind schlechter als 4.']
+];
+const reasonText=criterionMessages.map(lines=>lines.join(' '));
 // Half-grade units keep both the score and the truncation exact.
 function assess(g){
  let ks=keys(),w=weights(),filled=ks.filter(k=>g[k]!=null),count=filled.length,full=count===ks.length;
@@ -1494,7 +1819,59 @@ function subFields(k,i){
 }
 // Eingabeelemente und Diagramm bleiben während der Auswahl im Dokument.
 // So laufen Hover, Fokus und Glanz auch beim Wechsel der Note weiter.
+function visibleCriteria(){
+ return $$('#body-pass [data-criterion]').map(el=>{
+  const mark=el.querySelector('.state');
+  return mark.classList.contains('good')?true:mark.classList.contains('bad')?false:null
+ })
+}
+function updateExamState(before,r=assess(st.g)){
+ const noStart=studyError('first'),noDay=r.tests[0]===false,noTalk=r.tests[1]===false;
+ $('#body-lzb').classList.toggle('noStudyPass',noStart);
+ const passBody=$('#body-pass');
+ const resuming=passBody.classList.contains('noStudyPass')&&!noStart;
+ passBody.classList.toggle('noStudyPass',noStart);
+ for(const el of $$('#body-lzb .gradeRow,#body-dayGrades .gradeRow')){
+  const skipped=noStart||(!el.classList.contains('lzb')&&(noDay||(noTalk&&el.dataset.rowKey==='k')));
+  el.classList.toggle('notHeld',skipped);
+  if(skipped){
+   const reason=noStart?(failedStudy()?'Die 1. Staatsprüfung ist nicht bestanden.':'Prüfe deine Studiennote.'):noDay?reasonText[0]:reasonText[1];
+   el.title=reason+' Die Note bleibt für die Simulation änderbar.';
+   el.setAttribute('aria-description',el.title)
+  }else{
+   el.removeAttribute('title');el.removeAttribute('aria-description')
+  }
+ }
+ for(const test of $$('#body-pass [data-criterion]')){
+  const i=+test.dataset.criterion,was=before[i],now=r.tests[i];
+  if(noStart||resuming)test.classList.remove('criterionChanged');
+  if(noStart){test.dataset.verdict='blocked';continue}
+  test.dataset.verdict=now===true?'pass':now===false?'fail':'open';
+  if(resuming||now===was)continue;
+  test.classList.remove('criterionChanged');
+  if(was===undefined||test.closest('.closed')||printing.matches)continue;
+  // Ein schneller zweiter Wechsel beginnt wieder am Anfang des Effekts.
+  void test.offsetWidth;
+  test.classList.add('criterionChanged')
+ }
+}
+document.addEventListener('animationend',e=>{
+ if(e.animationName==='criterionLight')e.target.classList.remove('criterionChanged')
+});
+function refreshPassPanel(r,before){
+ const tmp=document.createElement('template');
+ tmp.innerHTML=passPanel(r);
+ // Die markierten Kriterien beim Aktualisieren der Werte beibehalten.
+ for(const node of $$('#body-pass [data-criterion]')){
+  const selector='[data-criterion="'+node.dataset.criterion+'"]';
+  node.replaceChildren(...tmp.content.querySelector(selector).childNodes)
+ }
+ updateForecast(r);
+ updateExamState(before,r);
+ $('#card-pass .ch .chip').replaceWith(tmp.content.querySelector('.ch .chip'));
+}
 function refreshGrade(k){
+ const before=visibleCriteria();
  const layout=takeLayout();
  stopAllMotion();
  const row=$('.gradeRow[data-row-key="'+k+'"]');
@@ -1514,13 +1891,7 @@ function refreshGrade(k){
  const r=assess(st.g);
  refreshQuick();
  refreshChart(r);
- tmp.innerHTML=passPanel(r);
- // Die markierten Kriterien beim Aktualisieren der Werte beibehalten.
- for(const node of $$('#body-pass [data-criterion],#body-pass [data-flow="passMsg"]')){
-  const selector=node.dataset.criterion!=null?'[data-criterion="'+node.dataset.criterion+'"]':'[data-flow="passMsg"]';
-  node.replaceChildren(...tmp.content.querySelector(selector).childNodes)
- }
- $('#card-pass .ch .chip').replaceWith(tmp.content.querySelector('.ch .chip'));
+ refreshPassPanel(r,before);
  const exact=$('#exact'),open=folding.get(exact)?.opening??exact.open;
  const fixed=st.pins.length;
  $('#body-dist .chip').textContent=fixed+' fest · '+(keys().length-fixed)+' offen';
@@ -1623,7 +1994,7 @@ function chartData(r){
  const percent=combinedShare(examination)+combinedShare(present.map(([key])=>key));
  const total=r.ok?applicationResult(d,r.c).total:null;
  const value=app?rawAverage(total):grade(r.c);
- const caption=app?'Bewerbungsnote':r.full?(r.ok?wordGrade(r.c):'Rechenwert'):'Endnote';
+ const caption=app?'Bewerbungsnote':r.full?(r.ok&&!studyError('first')?wordGrade(r.c):'Rechenwert'):'Endnote';
  return {app,entries,count,n,percent,value,caption,total,d}
 }
 // Die Lücken zwischen benachbarten Bögen werden bei sehr kleinen Anteilen mit verkleinert.
@@ -1654,7 +2025,7 @@ function linkRing(el,event){
  const relevant=el?.dataset.relevant;
  const key=el?.dataset.link||el?.dataset.segment;
  const arc=key&&root.querySelector('.arc[data-segment="'+key+'"][data-weight]');
- const group=arc?ringGroups[key]:[];
+ const group=arc||el?.dataset.rowKey?ringGroups[key]:[];
  let single=el?.dataset.rowKey;
  if(arc&&el===arc&&group.length===2&&event?.type.startsWith('pointer')){
   const bounds=arc.ownerSVGElement.getBoundingClientRect();
@@ -1662,7 +2033,7 @@ function linkRing(el,event){
   const mid=Number(arc.dataset.start)+Number(arc.dataset.part)/2;
   single=group[angle<mid?0:1]
  }
- const active=criterion!=null?'test-'+criterion:arc?key+'-'+(single||'')+'-'+(el.dataset.rowKey?'row':'ring'):'';
+ const active=criterion!=null?'test-'+criterion:(arc||el?.dataset.rowKey)?key+'-'+(single||'')+'-'+(el.dataset.rowKey?'row':'ring'):'';
  if(root.dataset.activeLink===active)return;
  root.dataset.activeLink=active;
  for(const test of $$('#body-pass [data-criterion]'))test.classList.toggle('linkedTest',test===el||!!el?.dataset.rowKey&&test.dataset.relevant.includes(el.dataset.rowKey));
@@ -1824,8 +2195,8 @@ function animateRing(prior){
 function reachInfo(r,app,d){
  const limits=passRange(r);
  let output;
- if(!limits)output='<b class="bad">Nicht möglich</b>';
- else if(app&&studyError('first'))output='<b class="warn">Note prüfen</b>';
+ if(studyError('first'))output='<b class="warn">Note prüfen</b>';
+ else if(!limits)output='<b class="bad">Nicht möglich</b>';
  else{
   // Extrema über alle bestandenen Ergänzungen. Die erste Note kann noch offen sein.
   const ends=limits.map((c,i)=>app?
@@ -1852,7 +2223,7 @@ function resultMath(r){
  const subtotal=r.twice*50+(study??0)*2;
  const factors=keys().reduce((s,k)=>s+(st.g[k]==null?0:w[k]),study==null?0:20);
  const table='<div class="tablebox"><table class="tight mathTable"><thead><tr><th>Leistung</th><th>Note</th><th>Faktor</th><th class="tr">Produkt</th></tr></thead><tbody>'+
-  (app?row('1. Staatsprüfung',studyText(study),20,studyProduct,true):'')+
+  (app?row('1. Staatsprüfung',studyText(studyMark(studyValue(st.first))),20,studyProduct,true):'')+
   keys().map(k=>row(names()[k],short(st.g[k]),w[k],short(st.g[k]==null?null:st.g[k]*w[k]))).join('')+
   '</tbody><tfoot><tr><th scope="row" colspan="2">'+(partial?'Zwischensumme':'Summe')+'</th><td>'+factors+'</td><td class="tr">'+plainNum(subtotal/100,2)+'</td></tr></tfoot></table></div>';
  const step=(title,key,text,complete)=>'<div class="mathStep"><div>'+title+' '+q(key)+'</div><div class="'+(complete?'mathValue':'mathPending')+'">'+text+'</div></div>';
@@ -1861,8 +2232,8 @@ function resultMath(r){
  let html=table+step('2. Staatsprüfung','grade',examLine,r.full);
  if(!app)return html;
  let line;
- if(!passRange(r))line='<span class="bad">Mit diesen Noten ist kein Bestehen möglich.</span>';
- else if(studyError('first'))line='<span class="warn">Prüfe die Note der 1. Staatsprüfung.</span>';
+ if(studyError('first'))line='<span class="warn">Studiennote prüfen</span>';
+ else if(!passRange(r))line='<span class="bad">Mit diesen Noten ist kein Bestehen möglich.</span>';
  else if(study==null)line='Die Note der 1. Staatsprüfung fehlt.';
  else if(absent)line='Die Note der 2. Staatsprüfung steht noch aus.';
  else{
@@ -1902,6 +2273,7 @@ function moveStudyRow(prev,animations,leaving){
 }
 
 function resultBadge(r){
+ if(studyError('first'))return chip('Studiennote prüfen');
  if(!applicationChart())return chip(r.status,r.fail>=0?'bad':r.ok?'good':'');
  const state=chartData(r);
  return r.fail>=0?chip('Nicht bestanden','bad'):state.total==null?chip('Offen'):chip('Vollständig','green')
@@ -1931,7 +2303,7 @@ function refreshChart(r=assess(st.g)){
 // Values for the application group are kept in hundredths. An open grade never counts as zero.
 let boundsCache={};
 function passRange(r){
- if(r.fail>=0)return null;
+ if(failedStudy()||r.fail>=0)return null;
  if(r.full)return [r.c,r.c];
  const known=keys().filter(k=>st.g[k]!=null);
  if(!known.length&&!st.subs.some(v=>v>4))return [100,400];
@@ -1946,7 +2318,7 @@ function groupEstimate(r,manual=false){
  const study=parseStudy(st.first),missing=study==null,invalid=studyError('first');
  const app=applicationData(),hourOK=app.hours!=null,bonus=app.bonus??0;
  const actual=manual?parseC(st.exam):null;
- const limits=manual?(actual?[actual,actual]:[100,400]):passRange(r);
+ const limits=failedStudy()?null:manual?(actual?[actual,actual]:[100,400]):passRange(r);
  const used=manual?!!actual:r.count>0||st.subs.some(v=>v>4);
  const res={bonus,missing,manual,empty:!used&&missing,blocked:!limits,invalid:invalid||!hourOK||(manual&&st.exam.trim()&&!actual)};
  if(res.invalid||!limits)return res;
@@ -1959,7 +2331,7 @@ function groupEstimate(r,manual=false){
 const groupSpan=(a,b)=>a===b?String(a):a+'–'+b;
 function quickSummary(r){
  const x=groupEstimate(r);
- const out=x.blocked?'<b class="bad">Nicht möglich</b>':x.invalid?'<b class="warn">Eingabe prüfen</b>':'<button type="button" class="ogJump" data-go="group" title="Zur Ordnungsgruppe'+(x.bonus?' · Stundenbonus −'+x.bonus:'')+'"><b class="good">'+x.min+' – '+x.max+'</b></button>';
+ const out=studyError('first')?'<b class="warn">Note prüfen</b>':x.blocked?'<b class="bad">Nicht möglich</b>':x.invalid?'<b class="warn">Eingabe prüfen</b>':'<button type="button" class="ogJump" data-go="group" title="Zur Ordnungsgruppe'+(x.bonus?' · Stundenbonus −'+x.bonus:'')+'"><b class="good">'+x.min+' – '+x.max+'</b></button>';
  return '<span class="muted">Bei Bestehen erreichbare Ordnungsgruppe '+q('quick')+'</span>'+out
 }
 function quickPanel(r){
@@ -1969,13 +2341,53 @@ function refreshQuick(){
  $('#quickResult').innerHTML=quickSummary(assess(st.g))
 }
 
+function forecastText(r){
+ if(studyError('first'))return 'Studiennote prüfen.'+(failedStudy()?'\nMit dieser Studiumsnote wärst du gar nicht erst hier.':'');
+ const [lzb,upp,overall,coreOK]=r.tests;
+ // Die Prognose folgt dem Prüfungsablauf. Simulierte spätere Werte bleiben in der Eingabe erhalten.
+ if(lzb===false)return ['Nicht bestanden.',...criterionMessages[0]].join('\n');
+ if(r.fail>=0){
+  const lines=['Nicht bestanden.'];
+  if(upp===false)lines.push(criterionMessages[1][0]);
+  if(upp!==false&&overall===false)lines.push(criterionMessages[2][0]);
+  if(coreOK===false)lines.push(criterionMessages[3][0]);
+  if(upp===false)lines.push(criterionMessages[1][1]);
+  return lines.join('\n')
+ }
+ if(r.ok)return 'Bestanden. Alle vier Bedingungen sind erfüllt.';
+ if(!passRange(r))return 'Nicht bestanden. Mit den bisherigen Noten ist keine bestandene Kombination mehr möglich.';
+ return 'Offen.'
+}
+function updateForecast(r){
+ const forecast=$('#passForecast'),old=forecast.textContent,next=forecastText(r);
+ if(old!==next){
+  forecast.textContent=next;
+  transitionForecast(old)
+ }
+}
+function transitionForecast(old){
+ const line=$('#passForecast');
+ if(!line||!old||line.textContent===old||!canMove()||line.closest('.closed'))return;
+ const slot=line.parentElement;
+ slot.dataset.previous=old;
+ slot.classList.remove('changing');
+ void slot.offsetWidth;
+ slot.classList.add('changing')
+}
+document.addEventListener('animationend',e=>{
+ if(e.animationName!=='showForecast')return;
+ const slot=e.target.parentElement;
+ slot.classList.remove('changing');
+ delete slot.dataset.previous
+});
 function passPanel(r){
  const criteria=[['s','z'],['u','v'],keys(),core];
  let count=r.tests.filter(Boolean).length;
- let msg=r.fail>=0?note(reasonText[r.fail],'bad'):r.ok?note('Alle vier Bedingungen sind erfüllt.','good'):'<p class="small muted mt8">Für das Bestehen müssen alle vier Bedingungen erfüllt sein.</p>';
- return card('pass','Bestehenskriterien','pass',[['Ø Langzeitbeurteilungen',fmt(r.l),'≤ 4,00'],['Ø beider UPP',fmt(r.u),'≤ 4,00'],['Gesamtnote',grade(r.c),'≤ 4,00'],['Kernnoten bis 4,0',r.good+' von 4','mind. 3']].map(([t,v,d],i)=>{
- let val=r.tests[i],cl=val===true?'good':val===false?'bad':'';
- return '<div class="test" tabindex="0" data-criterion="'+i+'" data-relevant="'+criteria[i].join('')+'" title="'+esc(criteria[i].map(k=>names()[k]).join(' · '))+'"><span class="state '+cl+'" aria-label="'+(val==null?'Offen':val?'Erfüllt':'Nicht erfüllt')+'">'+ic(val==null?'minus':val?'check':'x')+'</span><span class="grow">'+t+'</span><span class="muted small">'+d+'</span><b style="min-width:52px" class="'+cl+'">'+v+'</b></div>'}).join('')+'<div class="flow" data-flow="passMsg">'+msg+'</div>',chip(count+' / 4',r.ok?'green':''))
+ const blocked=studyError('first');
+ const msg='<div class="forecastLine small"><b>Prognose:</b> <span class="forecastSlot"><span id="passForecast" role="status" aria-atomic="true">'+forecastText(r)+'</span></span></div>';
+ return card('pass','Bestehenskriterien','pass',[['Ø Langzeitbeurteilungen',fmt(r.l),'≤ 4,00'],['Ø beider UPP',fmt(r.u),'≤ 4,00'],['Ø Gesamtnote',grade(r.c),'≤ 4,00'],['Kernnoten bis 4,0',r.good+' von 4','mind. 3']].map(([t,v,d],i)=>{
+ let val=blocked?null:r.tests[i],cl=val===true?'good':val===false?'bad':'';
+ return '<div class="test" tabindex="0" data-criterion="'+i+'" data-relevant="'+criteria[i].join('')+'" title="'+esc((i===2?'Gewichteter Durchschnitt · ':'')+criteria[i].map(k=>names()[k]).join(' · '))+'"><span class="state '+cl+'" aria-label="'+(blocked?'Nicht bewertbar':val==null?'Offen':val?'Erfüllt':'Nicht erfüllt')+'">'+ic(val==null?'minus':val?'check':'x')+'</span><span class="grow">'+t+'</span><span class="muted small">'+d+'</span><b style="min-width:52px" class="'+cl+'">'+(blocked?'–':v)+'</b></div>'}).join('')+'<div class="flow" data-flow="passMsg">'+msg+'</div>',blocked?chip(aboveStudyLimit()?'Entfällt':'–'):chip(count+' / 4',r.ok?'green':''))
 }
 let cache=null,simPage=0,simFilter='goal',lastSimulation='',exactFilter=null;
 // Store each combination as an index in a mixed-radix product plus an exact score.
@@ -2013,14 +2425,27 @@ function simulation(){
 }
 function parseC(v){let raw=String(v).trim().replace(',','.');if(!/^[1-4](\.\d{1,2})?$/.test(raw))return null;let [a,b='']=raw.split('.');let n=Number(a)*100+Number(b.padEnd(2,'0'));return n<=400?n:null}
 // In Tausendsteln bleiben auch Mittelwerte aus älteren Sicherungen exakt.
-function parseStudy(v){
+function studyMark(v){
  const text=String(v??'').trim().replace(',','.');
- if(!/^[1-4](\.\d{1,3})?$/.test(text))return null;
+ if(!/^[1-6](\.\d{1,2})?$/.test(text))return null;
  const [a,b='']=text.split('.');
  const n=Number(a)*1000+Number(b.padEnd(3,'0'));
- return n<=4000?n:null
+ return n<=6000?n:null
 }
-function studyText(n){return n==null?'–':fmt(n/1000,3).replace(/0$/,'')}
+function aboveStudyLimit(){
+ const v=st.first.trim().replace(',','.');
+ return /^\d+(?:\.\d*)?$/.test(v)&&Number(v)>4
+}
+function failedStudy(v=st.first){return studyMark(v)>4000}
+let pendingDecimal=null;
+function studyValue(v){
+ return pendingDecimal?.isConnected && pendingDecimal.value===v ? v.slice(0,-1) : v
+}
+function parseStudy(v){
+ const n=studyMark(studyValue(v));
+ return n!=null&&n<=4000?n:null
+}
+function studyText(n){return n==null?'–':fmt(n/1000,2)}
 function studyError(k){
  return st[k].trim()!==''&&parseStudy(st[k])==null
 }
@@ -2028,7 +2453,7 @@ function simStudy(){
  const rows=degreeEntries().map(([key,label])=>
   '<div class="studyLine" '+rowLink(key)+'><label for="sim-'+key+'">'+label+'</label>'+
   shareCell(key)+
-  '<input type="text" inputmode="decimal" autocomplete="off" maxlength="5" id="sim-'+key+'" data-key="'+key+'" value="'+esc(st[key])+'" placeholder="–" aria-label="'+label+' · Gesamtnote" title="Note unter „1. Staatsprüfung“ im Schreiben zur Datenübernahme" aria-describedby="studyError" aria-invalid="'+studyError(key)+'"></div>'
+  '<input type="text" inputmode="decimal" autocomplete="off" maxlength="4" id="sim-'+key+'" data-key="'+key+'" value="'+esc(st[key])+'" placeholder="–" aria-label="'+label+' · Gesamtnote" title="Note unter „1. Staatsprüfung“ im Schreiben zur Datenübernahme" aria-describedby="studyError" aria-invalid="'+studyError(key)+'"></div>'
  ).join('');
  return '<div class="simStudies">'+columnHeads('study')+rows+'<p id="studyError" class="bad" role="status"></p></div>'
 }
@@ -2040,7 +2465,7 @@ function checkStudies(){
   field.setAttribute('aria-invalid',String(bad));invalid=invalid||bad
  }
  const warning=$('#studyError');
- if(warning)warning.textContent=invalid?'Gib eine Note von 1,00 bis 4,00 mit höchstens drei Nachkommastellen ein.':''
+ if(warning)warning.textContent=invalid?'Gib eine Note von 1,00 bis 4,00 mit höchstens zwei Nachkommastellen ein.':''
 }
 function refreshStudyMatrix(){
  const data=applicationData();
@@ -2049,6 +2474,7 @@ function refreshStudyMatrix(){
 }
 function matrixControls(data){
  if(data.study==null){
+  if(studyError('first'))return '<button class="textBtn addStudies" data-act="focusStudy">'+ic('edit')+' Studiennote ändern</button>';
   return '<button class="textBtn addStudies" data-act="focusStudy" title="Note der 1. Staatsprüfung eintragen">'+ic('plus')+'Studiennote ergänzen</button>'
  }
  if(data.bonus==null)return '<button class="textBtn addStudies" data-go="group">Vertretungsstunden prüfen</button>';
@@ -2127,7 +2553,7 @@ function comboTable(){
 function comparison(){
  const ks=keys();
  const rows=st.saved.map((s,i)=>{
-  const a=assess(s.g),mark=!a.full?chip(a.count+' / '+ks.length):chip(a.ok?grade(a.c):'× '+grade(a.c),a.ok?'green':'bad');
+  const a=assess(s.g),mark=failedStudy(s.degrees?.first??'')?chip('Nicht bestanden','bad'):!a.full?chip(a.count+' / '+ks.length):chip(a.ok?grade(a.c):'× '+grade(a.c),a.ok?'green':'bad');
   return '<tr><td class="word"><b>'+esc(s.title)+'</b>'+degreeLine(s.degrees)+'</td>'+ks.map(k=>'<td>'+short(s.g[k])+'</td>').join('')+'<td>'+mark+'</td><td><div class="actions end">'+btn('restoreSnap','Laden','upload','sm','data-idx="'+i+'" title="Als aktuelle Noten laden"')+iconbtn('removeSnap','Szenario entfernen','x','sm','data-idx="'+i+'"')+'</div></td></tr>'
  }).join('');
  const table='<div class="tablebox"><table class="tight"><thead><tr><th>Szenario</th>'+ks.map(k=>'<th>'+esc(names()[k])+'</th>').join('')+'<th>Ergebnis</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="small muted mt8">„Laden“ ersetzt deine aktuellen Noten durch den gespeicherten Stand. Deine Vertretungsstunden bleiben erhalten. Ein Kreuz kennzeichnet eine nicht bestandene Prüfung.</p>';
@@ -2158,34 +2584,50 @@ function updateDistribution(){
   simPage=0;$('#stats').innerHTML=goalStats();$('#exact').open=open;$('#comboTable').innerHTML=comboTable()
  })
 }
+// Auch bei Tab, Klick neben das Feld oder Bestätigung mit Enter vollständig prüfen.
+function commitStudy(field){
+ if(!pendingDecimal||field!==pendingDecimal)return;
+ pendingDecimal=null;
+ if(tab==='calc'&&field.isConnected&&field.value===st.first)updateStudies()
+}
+document.addEventListener('focusout',e=>commitStudy(e.target));
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&!e.isComposing&&e.target===pendingDecimal){
+  e.preventDefault();commitStudy(e.target)
+ }
+});
 function updateStudies(){
- const parts=['#card-fix:not(.closed) .fold','#card-res:not(.closed) .fold','#quickGroup','#card-matrix .ch','#card-matrix:not(.closed) .fold'];
+ const parts=['#card-pass:not(.closed) .fold','#card-fix:not(.closed) .fold','#card-res:not(.closed) .fold','#quickGroup','#card-matrix .ch','#card-matrix:not(.closed) .fold'];
  sizeChange(parts.map(selector=>$(selector)),()=>{
-  checkStudies();refreshStudyMatrix();refreshQuick();refreshChart()
+  const r=assess(st.g);
+  checkStudies();refreshStudyMatrix();refreshQuick();refreshChart(r);
+  refreshPassPanel(r,visibleCriteria())
  })
 }
 
 function showVariants(filter){
  simPage=0;simFilter=filter;updateCombos();toggle('combos',false);scrollCard('combos')
 }
+function shortStudy(v){return String(v??'').trim().slice(0,4)}
 function savedStudy(s){
  if(!s||typeof s!=='object')return null;
  if(s.study==='ba'){
   const a=parseC(s.ba),b=parseC(s.ma);
-  return {first:a!=null&&b!=null?studyText((a+b)*5):''}
+  return {first:a!=null&&b!=null?studyText(Math.floor((a+b)/2)*10):''}
  }
- return {first:parseStudy(s.first)==null?'':String(s.first).trim()}
+ const first=shortStudy(s.first);
+ return {first:studyMark(first)==null?'':first}
 }
 function degreeLine(degrees){
  if(!degrees)return '';
- return '<span class="savedStudy">'+degreeEntries(degrees).map(([k,t])=>t+' '+studyText(parseStudy(degrees[k]))).join(' · ')+'</span>'
+ return '<span class="savedStudy">'+degreeEntries(degrees).map(([k,t])=>t+' '+studyText(studyMark(degrees[k]))).join(' · ')+'</span>'
 }
 function scenarioNow(title){
  return {title,g:{...st.g},degrees:savedStudy(st),subs:st.subs.slice(),pins:st.pins.slice()}
 }
 function saveScenario(){
  if(st.saved.length>=12){toast('Bitte zuerst ein gespeichertes Szenario entfernen.');return}
- if(degreeEntries().some(([k])=>studyError(k))){act('focusStudy');toast('Prüfe zuerst die markierte Studiennote.');return}
+ if(studyError('first')&&!failedStudy()){act('focusStudy');toast('Prüfe zuerst die markierte Studiennote.');return}
  modal('Szenario speichern','<form id="snapForm"><p class="sub mb">Du speicherst die Studiennote, die Prüfungsnoten, Fachnotenschätzungen und Festlegungen. Leere Felder bleiben offen.</p><div class="basis mb">'+degreeLine(st)+scenarioValues()+'</div><label class="field"><span>Bezeichnung</span><input id="snapTitle" required maxlength="50" value="Szenario '+(st.saved.length+1)+'"></label><div class="actions end mt">'+btn('close','Abbrechen')+'<button type="submit" class="btn primary">Speichern</button></div></form>');$('#snapTitle').select()
 }
 function restoreScenario(i){
@@ -2230,7 +2672,7 @@ function applicationResult({study,bonus},c){
 }
 function groupValues(){
  const data=applicationData(),r=assess(st.g),live=st.examMode!=='manual';
- const c=live?(r.ok?r.c:null):parseC(st.exam);
+ const c=studyError('first')?null:live?(r.ok?r.c:null):parseC(st.exam);
  const result=applicationResult(data,c),og=result.og;
  const better=og>10?Math.floor((200*og-1-data.study)/10):null;
  return {...data,...result,c,better,possible:better?attainable(better):null,r,live}
@@ -2238,13 +2680,13 @@ function groupValues(){
 function degreeEntries(){return [['first','1. Staatsprüfung']]}
 function studyReadout(){
  return '<div class="studyReadout">'+degreeEntries().map(([k,label])=>{
-  const invalid=studyError(k),v=parseStudy(st[k]);
+  const invalid=studyError(k),v=studyMark(st[k]);
   return '<div><span>'+label+'</span><output data-degree="'+k+'" class="'+(invalid?'warn':v?'':'muted')+'">'+(invalid?'Prüfen':studyText(v))+'</output></div>'
  }).join('')+'</div>'
 }
 function groupInputs(){
  const d=groupValues(),edit='Prüfungsnoten bearbeiten';
- let result=d.live?'<div class="between examReadout">'+(d.r.ok?chip(grade(d.r.c)+' · '+wordGrade(d.r.c),'green'):d.r.fail>=0?chip('Nicht bestanden','bad'):'<span class="muted small">'+d.r.count+' von '+keys().length+' Noten eingetragen</span>')+'<button class="textBtn" data-go="calc">'+edit+ic('right')+'</button></div>':field('exam','Bestandene Staatsprüfung','text','inputmode="decimal" maxlength="5" placeholder="z. B. 1,70"');
+ let result=d.live?'<div class="between examReadout">'+(failedStudy()?chip('Entfällt'):studyError('first')?chip('Studiennote prüfen'):d.r.ok?chip(grade(d.r.c)+' · '+wordGrade(d.r.c),'green'):d.r.fail>=0?chip('Nicht bestanden','bad'):'<span class="muted small">'+d.r.count+' von '+keys().length+' Noten eingetragen</span>')+'<button class="textBtn" data-go="calc">'+edit+ic('right')+'</button></div>':field('exam','Bestandene Staatsprüfung','text','inputmode="decimal" maxlength="5" placeholder="z. B. 1,70"');
  return studyReadout()+'<div class="rule"><h3>2. Staatsprüfung</h3>'+seg('examMode',[['live','Aus Noten & Simulation'],['manual','Manuell']])+'<div class="mt8 flow" data-flow="applicationExam">'+result+'</div></div>'
 }
 function hourMessage(d){
@@ -2291,13 +2733,14 @@ function setHours(value){
 function groupOutput(){
  const d=groupValues(),{study,total,og,bonus,possible,better,c}=d;
  const model=$('[data-key="exam"]');
- if(model&&tab==='group')model.setAttribute('aria-invalid',st.examMode==='manual'&&!!st.exam.trim()&&c==null);
+ if(model&&tab==='group')model.setAttribute('aria-invalid',st.examMode==='manual'&&!!st.exam.trim()&&parseC(st.exam)==null);
  const cm=groupEstimate(d.r,!d.live);
  const valid=cm.a!=null&&!cm.blocked;
  const withBonus=b=>valid&&b!=null?groupSpan(groupWithBonus(cm.a,b),groupWithBonus(cm.b,b)):b===0&&og!=null?String(og):'–';
  const invalidStudy=degreeEntries().some(([k])=>studyError(k));
  let hint='';
- if(invalidStudy)hint=note('Prüfe deine Studiennote unter „Noten & Simulation“.','warn');
+ if(failedStudy())hint=note('Ohne bestandene 1. Staatsprüfung ist keine Ordnungsgruppe möglich.','warn');
+ else if(invalidStudy)hint=note('Prüfe deine Studiennote unter „Noten & Simulation“.','warn');
  else if(cm.invalid)hint=note(d.hours==null?'Gib die Vertretungsstunden als ganze Zahl ab 0 ein.':'Die manuelle Prüfungsnote muss zwischen 1,00 und 4,00 liegen.','warn');
  else if(cm.blocked)hint=note('Mit diesen Noten ist kein Bestehen möglich. Eine Ordnungsgruppe setzt eine bestandene Prüfung voraus.','warn');
  else if(!cm.final)hint='<p class="sub rangeNotice">'+(cm.empty?'Ohne Noten sind bei Bestehen alle Ausgangsgruppen von 10 bis 40 möglich.':'Die Spanne zeigt, welche Gruppen du bei Bestehen noch erreichen kannst.')+' '+q('quick')+'</p>';
@@ -2310,11 +2753,11 @@ function groupOutput(){
   forecast+=preview(d.next==null?'Maximum erreicht':d.next===hourLimit?'Nächste Stufe · Maximum':'Maximaler Bonus',hourLimit,8)
  }
  const detail=bonus==null?'Stunden prüfen':!valid?'Noch nicht zugeordnet':bonus?'Um '+bonus+' Gruppen verbessert':'Ohne Stundenbonus';
- let next=!og?'Sobald alle Noten vorliegen, siehst du hier die nötige Prüfungsnote.':og===10?'Gruppe 10 ist bereits die beste Ausgangsgruppe.':possible?'Für Gruppe <b>'+ (og-1)+'</b> oder besser brauchst du eine Prüfungsnote von <b>'+grade(better)+'</b> oder besser.':'Mit diesem Studienabschluss reicht selbst eine 1,00 nicht für die Ausgangsgruppe '+(og-1)+'.';
+ let next=invalidStudy?'Prüfe die Studiennote unter „Noten & Simulation“.':!og?'Sobald alle Noten vorliegen, siehst du hier die nötige Prüfungsnote.':og===10?'Gruppe 10 ist bereits die beste Ausgangsgruppe.':possible?'Für Gruppe <b>'+ (og-1)+'</b> oder besser brauchst du eine Prüfungsnote von <b>'+grade(better)+'</b> oder besser.':'Mit diesem Studienabschluss reicht selbst eine 1,00 nicht für die Ausgangsgruppe '+(og-1)+'.';
  return '<div class="groupMetrics">'+metric('Ausgangsgruppe',withBonus(0),'Ohne Vertretungsstunden')+'<span class="moveArrow">'+ic('right')+'</span>'+metric('Ordnungsgruppe',withBonus(bonus),detail,'em')+'</div>'+
  '<div class="flow" data-flow="groupHint">'+hint+'</div>'+
  '<div class="flow" data-flow="groupForecast">'+(forecast?'<div id="groupForecast">'+forecast+'</div>':'')+'</div>'+
- '<div class="groupMath">'+row('1. Staatsprüfung',studyText(study))+row('2. Staatsprüfung',grade(c))+row('Bewerbungsnote',rawAverage(total))+row('Auf eine Stelle gekürzt',og?fmt(og/10,1):'–')+row('Verbesserung '+q('bonus'),bonus==null?'–':bonus+' Gruppen')+'</div>'+
+ '<div class="groupMath">'+row('1. Staatsprüfung',studyText(studyMark(st.first)))+row('2. Staatsprüfung',grade(c))+row('Bewerbungsnote',rawAverage(total))+row('Auf eine Stelle gekürzt',og?fmt(og/10,1):'–')+row('Verbesserung '+q('bonus'),bonus==null?'–':bonus+' Gruppen')+'</div>'+
  '<div class="rule infoBody groupTarget"><h3>Nächstbessere Ausgangsgruppe</h3><p>'+next+'</p>'+(possible?'<p>Ohne feste Teilnoten ist nach '+ovp()+' die Note <b>'+grade(possible)+'</b> erreichbar.</p><div class="mt8">'+btn('toTarget','Als Zielnote prüfen','target','sm')+'</div>':'')+'</div>'
 }
 
@@ -2607,7 +3050,7 @@ function editSchedule(){
   e.preventDefault();
   const values=validate();if(!values)return;
   backup();Object.assign(st,values);
-  $('#modal').close();render(true);
+  closeDialog();render(true);
   toast('Tagesablauf übernommen.',true)
  };
  validate()
@@ -2716,6 +3159,531 @@ function practiceView(){
  return '<div class="mb">'+menu+'</div><div class="split"><div class="stack" data-flow="practiceLeft">'+body+'</div><div class="stack" data-flow="practiceRight">'+timerView()+right+note('Nur zur Vorbereitung. '+(n?'Beachte die aktuellen Vorgaben des Prüfungsamts.':'Keine vorbereiteten Materialien ins Kolloquium mitnehmen. Im UPP-Gespräch nur die Arbeit und die Notizen aus der Vorbereitungszeit verwenden.'))+'</div></div>'
 }
 
+// Eine eigenständige Ansicht mit denselben Druckregeln. Das Original bleibt bedienbar,
+ // sobald die Vorschau geschlossen ist. Kein zweiter Rechner und kein Netzwerkzugriff.
+function printPreview(){
+ const panel='<div class="paperScroll" role="region" aria-label="Druckvorschau" tabindex="0"><div class="paperSheet"><iframe title="Druckansicht" tabindex="-1" inert></iframe></div></div>'+
+ '<div class="between printBar wrap"><span class="sub">'+esc(labelMap[tab])+' · A4</span><div class="actions">'+btn('close','Abbrechen')+btn('printNow','Drucken','print','primary')+'</div></div>';
+ modal('Druckvorschau',panel,'printDialog');
+ const frame=$('.paperSheet iframe'),doc=frame.contentDocument;
+ doc.documentElement.lang='de';
+ const sheet=doc.createElement('style');
+ sheet.textContent=$('head style').textContent.replace(/@media\s+screen\b/g,'@media (min-width:100000px)').replace(/@media\s+print\b/g,'@media all')+
+ 'html,body{overflow:hidden;margin:0} *,*::before,*::after{transition:none!important;animation:none!important}';
+ doc.head.append(sheet);
+ const main=$('main'),copy=main.cloneNode(true);
+ const controls=main.querySelectorAll('input,textarea,select');
+ copy.querySelectorAll('input,textarea,select').forEach((el,i)=>{
+  const src=controls[i];el.value=src.value;
+  if(src.type==='checkbox'||src.type==='radio')el.checked=src.checked
+ });
+ copy.querySelectorAll('.linkedTest,.criterionChanged,.highlight,.changing').forEach(el=>el.classList.remove('linkedTest','criterionChanged','highlight','changing'));
+ doc.body.append(doc.adoptNode(copy));
+ function fit(){
+  if(!frame.isConnected)return;
+  const scale=Math.min(1,frame.parentElement.clientWidth/frame.offsetWidth);
+  frame.style.transform='scale('+scale+')';
+  const h=Math.ceil(copy.getBoundingClientRect().height)+3;
+  frame.style.height=h+'px';
+  frame.parentElement.style.height=Math.ceil(h*scale)+'px'
+ }
+ fit();doc.fonts.ready.then(fit);
+ const watchSize=new ResizeObserver(fit);
+ watchSize.observe(copy);watchSize.observe(frame.parentElement);
+ $('#modal').addEventListener('close',()=>watchSize.disconnect(),{once:true})
+}
+
+// UPP-Sprint läuft ausschließlich im geöffneten Infofenster.
+let stopSprint=null;
+function sprintMarkup(){
+ const flag='<svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M1 1h2v14H1zM3 1h12v9H3z"/><path fill="white" d="M3 1h3v3H3zM9 1h3v3H9zM6 4h3v3H6zM12 4h3v3h-3zM3 7h3v3H3zM9 7h3v3H9z"/></svg>';
+ const trophy='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3H18V9a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10"/></svg>';
+ return '<section class="card sprint" aria-labelledby="sprintTitle"><div class="sprintHead"><h3 id="sprintTitle">'+flag+'UPP-Sprint</h3>'+
+ '<div class="sprintTools"><div class="sprintScores"><span>'+ic('check')+'<b id="runScore" aria-label="Punkte">0</b></span><span>'+trophy+'<b id="runBest" aria-label="Rekord">'+st.sprintBest+'</b></span></div>'+
+ '<button type="button" id="runPause" hidden></button><button type="button" id="zoomSprint" aria-pressed="false"></button>'+
+ '<button type="button" id="closeSprint" data-act="close" aria-label="Schließen">'+ic('x')+'</button></div></div>'+
+ '<button type="button" class="sprintBoard" aria-keyshortcuts="Space ArrowUp ArrowDown P" aria-description="Zum Springen klicken oder die Leertaste drücken. Bei gelben Pfeilen die rechte Maustaste oder die Pfeiltaste nach unten zum Ducken halten." aria-label="UPP-Sprint starten"><canvas width="1020" height="420" aria-hidden="true"></canvas><span class="sprintBanner" role="status" aria-live="polite"></span></button></section>'
+}
+function mountSprint(){
+ const dialog=$('#modal'),root=dialog.querySelector('.sprint'),board=root.querySelector('.sprintBoard'),canvas=board.querySelector('canvas'),ctx=canvas.getContext('2d');
+ const zoom=$('#zoomSprint'),action=$('#runPause'),banner=$('.sprintBanner'),score=$('#runScore'),best=$('#runBest');
+ const W=340,floor=90,x=36;
+ let H=140,top=-36,wide=false,zooming=null,compactScroll=0,blinkTimer,eyesClosed=false;
+ const catalog=[
+  {label:'Kolloquium',w:68,h:24,c:'#873750',fill:'#c84a64'},
+  {label:'SA',w:33,h:30,c:'#9f5520',fill:'#ffb657'},
+  {label:'Frist',w:38,h:31,c:'#99493b',fill:'#dc6042'},
+  {label:'LZB',w:38,h:26,c:'#533a86',fill:'#8060c9'},
+  {label:'Entwurf',w:54,h:25,c:'#934822',fill:'#db702e'},
+  {label:'Kopierer',w:43,h:33,c:'#25384e',fill:'#507a9b'},
+  {label:'Kaffee',w:32,h:28,c:'#683d34',fill:'#a95330'},
+  {label:'Bücher',w:39,h:27,c:'#604538',fill:'#b5781c'},
+  {label:'Mail',w:42,h:24,air:49,c:'#393678',fill:'#6158bb'},
+  {label:'Wecker',w:30,h:30,air:48,c:'#8c263c',fill:'#e54f64'},
+  {label:'UB',w:42,h:22,air:50,c:'#472664',fill:'#8040a6'},
+  {label:'Listenverfahren',w:128,h:36,air:26,low:true,c:'#282249',fill:'#6554a6'},
+  {label:'?',w:33,h:28,air:48,c:'#7c2752',fill:'#c63572'},
+  {label:'Schultasche',w:46,h:36,air:26,low:true,c:'#163856',fill:'#276799'},
+  {label:'Korrektur',w:72,h:36,air:26,low:true,c:'#6a2038',fill:'#c63051'}
+ ];
+ const controller=new AbortController(),on=(el,event,handler)=>el.addEventListener(event,handler,{signal:controller.signal});
+ let mode='ready',raf=0,previous=0,clock=0,distance=0,points=0,speed=170,y=0,vy=0,objects=[],next=0,last=0,particles=[],buffer=0;
+ let record=st.sprintBest,lostAt=0;
+ const box=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)};
+ function type(t,x,y,size,c){
+  ctx.fillStyle=c;ctx.font='bold '+size+'px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,Math.round(x),Math.round(y))
+ }
+ function cloud(x,y){
+  box(x,y,31,4,'#ffffffcd');box(x+6,y-4,19,4,'#ffffffcd');box(x+11,y-7,10,3,'#ffffffcd')
+ }
+ function tree(x,y,large){
+  const n=large?4:3;
+  box(x-1,y-n*5,3,n*5,'#8e7455');
+  box(x-3*n,y-6*n,6*n,4*n,'#39957e');box(x-2*n,y-8*n,4*n,7*n,'#55b485');
+  box(x-n,y-9*n,2*n,4*n,'#83cf92');box(x-2*n,y-7*n,n,3*n,'#83cf92');
+  box(x+n,y-5*n,2*n,3*n,'#308879');box(x,y-2*n,2*n,n,'#308879')
+ }
+ function campusScene(a){
+  // Kleine Parkansicht mit dem gelben Haus und Walmdach.
+  box(a-50,60,100,23,'#f6dc95');box(a-51,57,102,5,'#577386');box(a-48,54,96,3,'#698599');
+  box(a-19,42,38,41,'#ffe5a0');box(a-19,44,3,39,'#eec576');box(a+16,44,3,39,'#eec576');
+  for(let i=0;i<5;i++)box(a-22+i*3,42-i*2,44-i*6,2,i===0?'#394f61':'#526e7f');
+  box(a-8,32,16,2,'#344e5f');box(a,21,1,11,'#3b5f74');box(a+1,21,8,5,'#138b71');box(a+8,23,3,3,'#138b71');
+  for(let j of [-44,-35,-26,23,32,41])for(let i of [65,75])box(a+j,i,4,6,'#679297');
+  for(let j of [-13,-5,3,11])for(let i of [49,61,73]){box(a+j,i,4,7,'#fff6d8');box(a+j+1,i+1,3,5,'#4e7a86')}
+  box(a-4,71,9,12,'#386070');box(a-6,81,13,2,'#a69b83');
+  for(let t of [-121,-94,-62,61,99,124])tree(a+t,84,Math.abs(t)!==94)
+ }
+ const landscape=[campusScene,castle,tram,campusScene,windmill,castle,campusScene,tram,windmill];
+ const pool={ground:[],high:[],low:[]};
+ catalog.forEach((a,i)=>pool[a.low?'low':a.air?'high':'ground'].push(i));
+ let wave=0,bossAt=-Infinity,bags={},duckHeld=false;
+ const crouched=()=>duckHeld&&y===0;
+ const duckSources=new Set();
+ function holdDuck(pressed,source='key'){
+  if(pressed)duckSources.add(source);else duckSources.delete(source);
+  const on=duckSources.size>0;
+  if(duckHeld===on)return;
+  duckHeld=on;
+  if(on)buffer=0;
+  if(mode==='running')draw()
+ }
+ function castle(a){
+  // Burg Linn, Backstein, steile Dächer und Burggraben
+  ctx.save();ctx.translate(Math.round(a),0);
+  box(-105,70,210,14,'#5eabc2');box(-74,72,48,2,'#9bdef0');box(2,77,75,1,'#b3eaf0');
+  box(-56,35,112,36,'#c57250');box(-55,67,113,5,'#814c40');
+  for(let i=0;i<10;i++)box(-58+i,34-2*i,116-2*i,2,i===0?'#384254':'#526176');
+  for(let i=-49;i<=50;i+=10){box(i,41,4,9,'#69473c');box(i,41,2,7,'#ffdb8d');box(i,57,4,5,'#723d38')}
+  function tower(x,y,w){
+   box(x,y,w,71-y,'#8e4436');box(x+2,y,w-6,70-y,'#d5845a');box(x-1,y,w+2,4,'#e5a678');
+   for(let j=0;j<w/2+2;j++)box(x-2+j,y-2*j-2,w+4-j*2,2,j<2?'#313f51':'#4c556b');
+   for(let j=y+8;j<66;j+=14){box(x+5,j,3,7,'#4e3940');box(x+w-9,j,3,7,'#4e3940');box(x+9,j+9,4,2,'#b96343')}
+  }
+  tower(-46,17,25);tower(37,34,21);tower(-63,40,17);
+  box(-7,55,14,16,'#433c42');box(-4,52,8,7,'#433c42');
+  box(-20,70,42,3,'#c39870');box(-21,74,45,2,'#81634d');box(-11,67,2,13,'#79614d');box(13,67,2,13,'#79614d');
+  tree(-88,78,true);tree(87,79,false);ctx.restore()
+ }
+ function tram(a){
+  ctx.save();ctx.translate(Math.round(a),0);
+  for(let i=0;i<6;i++){
+   const h=[40,51,43,33,49,38][i],u=i*31-92;
+   box(u,79-h,30,h,['#c89172','#e6bb89','#b47a65'][i%3]);box(u-1,77-h,32,4,'#715968');
+   for(let j=0;j<3;j++)for(let k=0;k<2;k++){box(u+5+j*8,84-h+k*11,5,8,'#fff0c7');box(u+6+j*8,85-h+k*11,3,6,'#5d798b')}
+  }
+  box(-96,41,192,1,'#52677a');box(-82,37,2,44,'#52677a');box(82,37,2,44,'#52677a');
+  box(-103,78,206,2,'#586570');
+  const tx=Math.round(Math.sin(clock*.55)*31);ctx.translate(tx,0);
+  for(let i=0;i<6;i++){box(-16-i,41+i,2,2,'#455467');box(-21+i,46+i,2,2,'#455467')}
+  for(let i=0;i<2;i++){
+   const u=-59+i*59;box(u+5,73,11,6,'#374d5a');box(u+39,73,11,6,'#374d5a');
+   box(u,51,58,24,'#cb3f39');box(u+2,49,54,4,'#fff7dd');box(u,54,58,14,'#fff5dc');
+   for(let j=0;j<5;j++)box(u+2+j*11,55,9,10,'#385671');
+   box(u+13,55,9,19,'#405365');box(u+17,55,1,18,'#dee6dc')
+  }
+  box(53,70,6,3,'#ffe899');ctx.restore()
+ }
+ function windmill(a){
+  ctx.save();ctx.translate(Math.round(a),37);
+  for(let i=0;i<10;i++)box(-12-i,i*5,24+i*2,5,i%2?'#dbb890':'#e6c8a9');
+  for(let i=0;i<9;i++)box(-16+i*2,-i*2,32-i*4,2,'#754243');
+  box(-22,26,44,4,'#664c48');box(-4,34,8,12,'#644442');
+  ctx.rotate(clock*.48);
+  for(let i=0;i<4;i++){box(0,-1,36,3,'#70513e');box(10,-6,26,5,'#fff8df');for(let j=10;j<36;j+=6)box(j,-6,1,5,'#ad845c');ctx.rotate(Math.PI/2)}
+  box(-3,-3,6,6,'#5c4d48');ctx.restore()
+ }
+ function evilPlan(a){
+  ctx.save();ctx.translate(Math.round(a),Math.round(3*Math.sin(clock*6)));
+  const ink='#392443',ha=Math.sin(clock*10);
+  box(-49,3,92,82,ink);box(-42,-3,92,85,ink);box(-38,1,84,81,'#fcdfa4');
+  box(29,1,17,17,'#e58360');for(let i=0;i<9;i++)box(29+i*2,1,2,i*2,'#73445e');
+  type('ENTWURF',-4,14,11,ink);
+  for(let s of [-1,1]){
+   ctx.save();ctx.scale(s,1);
+   box(9,31,24,12,ink);box(12,33,16,7,'#f35245');box(15,35,7,5,'#ffff9a');
+   for(let i=0;i<7;i++)box(7+i*4,30-i*2,5,6,ink);
+   box(39,14,10,6,ink);box(44,8,8,8,ink);box(49,-1,6,11,ink);box(52,-8,3,9,ink);
+   ctx.restore();type('HA!',s*69,22+s*ha*5,12,'#fff5d5')
+  }
+  const h=12+Math.round(ha*5);
+  box(-23,50,48,h,ink);box(-29,46,7,9,ink);box(25,46,7,9,ink);
+  for(let i=0;i<6;i++)box(-21+i*8,50,6,i===0||i===5?7:4,'#fff');
+  box(-12,48+h,25,4,'#de4e61');
+  ctx.restore()
+ }
+ function backdrop(){
+  const drift=reduce.matches?0:distance;
+  const villain=points>=10?445-(distance-bossAt)*.33:-200;
+  const danger=Math.max(0,Math.min(1,(W+105-villain)/114,(villain+109)/100));
+  const dusk=Math.min(1,Math.max(0,Math.sin((distance-1450)/980)*1.25));
+  function sky(a,b,opacity){
+   if(!opacity)return;
+   const g=ctx.createLinearGradient(0,top,0,72);g.addColorStop(0,a);g.addColorStop(1,b);
+   ctx.globalAlpha=opacity;box(0,top,W,H,g);ctx.globalAlpha=1
+  }
+  sky('#8cd2f7','#eaf9e8',1);sky('#8272b2','#ffbd88',dusk);sky('#38295e','#f49491',danger);
+  const sunY=top+21+Math.round(dusk*22);
+  box(273,sunY-9,15,19,'#fff6c1');box(271,sunY-7,19,15,'#fff6c1');box(275,sunY-6,12,12,'#ffde82');
+  if(danger>.1||dusk>.3){
+   ctx.globalAlpha=Math.max(danger,dusk);
+   for(let i=0;i<24;i++)box((13+73*i)%W,top+3+(i*29)%65,2,2,'#fff2e4');ctx.globalAlpha=1
+  }
+  for(let i=0;i<6;i++)cloud((i*87+523-((drift*.045)%480))%480-42,top+17+(i%3)*12);
+  for(let i=-1;i<17;i++){
+   const h=12+Math.sin(i*2.7)*5;
+   box(i*24,69-h,25,h+19,'#a0d4c6');box(i*24+5,64-h,14,7,'#a0d4c6')
+  }
+  box(0,77,W,14,'#96ce82');
+  const travel=drift*.249,base=Math.floor(travel/340);
+  for(let k=base-1;k<=base+1;k++){
+   const a=170+k*340-travel;
+   if(a< -149||a>W+149)continue;
+   landscape[(k%landscape.length+landscape.length)%landscape.length](a);
+   tree(a-135,85,false);tree(a+141,85,true)
+  }
+  if(danger){ctx.globalAlpha=danger*.35;box(0,top,W,H,'#492353');ctx.globalAlpha=1;evilPlan(villain)}
+  for(let i=0;i<13;i++){
+   const r=i*32-(drift*.38)%32;
+   box(r,83,29,6,'#4caa7a');box(r+5,79,15,5,'#61ba7d');box(r+17,81,8,5,'#61ba7d')
+  }
+  box(0,87,W,3,'#ace173');box(0,90,W,3,'#358369');box(0,93,W,11,'#d7b681');box(0,93,W,2,'#f7d598');
+  for(let i=0;i<18;i++){
+   let t=i*22-distance%22;
+   box(t,95,2,4,'#be9d73');box(t+9,100,2,4,'#be9d73');box(t+12,100,8,1,'#f5d399')
+  }
+  box(0,99,W,1,'#be9d73')
+ }
+ function runner(){
+  const j=Math.round(floor-y),step=mode==='running'&&y===0?Math.floor(clock*10)%2:0;
+  box(x+3,floor-1,27,2,'#1c534660');
+  if(crouched()){
+   // Beine anwinkeln, Kopf einziehen und den Schal flach nach hinten wehen lassen.
+   const ink='#103b45';
+   ctx.save();ctx.translate(x,j);
+   box(-10,-10+step,11,3,'#f77d4e');box(-6,-12,9,3,'#f6a065');
+   for(let f=0;f<2;f++){
+    const u=f===0?2:21,off=step===f?1:0;
+    box(u,-5-off,12,5,ink);box(u+2,-3-off,8,2,'#ffce5c')
+   }
+   box(-1,-19,36,16,ink);box(1,-17,32,12,'#067765');box(1,-17,32,2,'#38d0b1');
+   type('UPP',11,-10.5,8.5,'white');
+   for(const u of [21,27]){
+    if(eyesClosed){box(u,-11,5,1,ink);continue}
+    box(u,-14,5,6,'#efffff');box(u+2,-13,3,4,ink);box(u+2,-13,1,1,'#fff')
+   }
+   ctx.restore();return
+  }
+  ctx.save();ctx.translate(x+17,j-16);ctx.rotate(mode==='over'?-.24:y>0?Math.max(-.14,Math.min(.13,-vy/1600)):0);ctx.translate(-17,-j+16);
+  const c='#103b45';
+  box(-6,j-20,11,4,'#ed7556');box(-10,j-22-step*2,6,4,'#ff9068');
+  for(let f of [0,1]){
+   const k=f?20:5,off=(f===step?1:0)*(y>0?5:3);
+   box(k,j-8-off,6,6,c);box(k,j-4-off,11,4,c);box(k+2,j-4-off,7,2,'#ffce5c')
+  }
+  box(0,j-35,34,29,c);box(2,j-33,30,25,'#067765');box(2,j-33,30,2,'#33c7a6');
+  for(const eye of [11,23]){
+   if(mode==='over'){
+    for(let i=0;i<6;i++){box(eye+i,j-29+i,2,2,'white');box(eye+i,j-24-i,2,2,'white')}
+   }else if(eyesClosed){box(eye-1,j-26,9,2,c);box(eye,j-26,7,1,'#adfff2')}
+   else{
+    box(eye-1,j-29,9,6,'#efffff');box(eye,j-30,7,8,'#efffff');
+    box(eye+3,j-29,4,6,'#0e2736');box(eye+3,j-29,2,2,'white')
+   }
+  }
+  type('UPP',17,j-14.5,12,'white');ctx.restore()
+ }
+ function blink(){
+  if(!root.isConnected||reduce.matches)return;
+  eyesClosed=!eyesClosed;
+  if(mode==='ready')draw();
+  blinkTimer=setTimeout(blink,eyesClosed?115:1650+Math.random()*3350)
+ }
+ function lift(o){
+  const a=catalog[o.id];
+  return a.air?a.air+Math.round(Math.sin(clock*4.2+o.id)*(a.low?1:3)):0
+ }
+ function lowFlyer(o){
+  const {w,h,c,fill,label}=catalog[o.id];
+  const spin=Math.round((Math.sin(clock*25)+1)*3);
+  // Kurze Rotoren und gelbe Doppelpfeile kennzeichnen die tiefe Flugbahn.
+  for(const u of [10,w-10]){
+   box(u-2,2,4,8,c);box(u-5-spin,1,10+spin*2,2,c);box(u-3,0,6,3,'#ffcc4c')
+  }
+  box(0,7,w,h-7,c);box(2,9,w-4,h-11,fill);
+  if(o.id===11){
+   box(4,11,w-8,20,'#fff4d9');box(6,13,13,16,'#e6d4ad');
+   for(let i=0;i<3;i++){
+    box(8,15+i*5,3,3,c);box(12,16+i*5,5,1,c)
+   }
+   type(label,66,21,11.2,c);
+   for(let i=0;i<4;i++)box(23+i*22,5,5,6,c)
+  }else if(o.id===13){
+   box(16,3,14,5,c);box(19,5,8,2,'#c7e9f2');
+   box(2,10,w-4,9,'#52a4c7');box(2,19,w-4,2,c);
+   for(const p of [5,24]){
+    box(p,17,5,16,c);box(p-1,20,7,5,'#ffca65');box(p+1,21,3,2,c)
+   }
+  }else{
+   box(3,10,w-6,22,'#fff0d3');box(5,12,w-10,18,fill);
+   type(label,29,21,10.5,'white');
+   box(10,27,38,1,'#ffc586')
+  }
+  const u=w-10;
+  box(u-7,10,15,23,c);
+  for(const dy of [13,20]){
+   for(let i=0;i<5;i++){
+    box(u-5+i,dy+i,3,3,'#ffe85f');box(u+3-i,dy+i,3,3,'#ffe85f')
+   }
+  }
+ }
+ function obstacle(o){
+  const {w,h,c,fill,label,air}=catalog[o.id],b=floor-h-lift(o);
+  ctx.save();ctx.translate(Math.round(o.x),b);
+  if(air){
+   const flap=Math.sin(clock*15)>0?1:-1;
+   box(5,floor-b-1,w-10,2,'#16424842');
+   for(let i=0;i<3;i++)box(w+5+i*4,5+i*6,7+i*2,2,'#ffffffc0');
+   if(catalog[o.id].low){lowFlyer(o);ctx.restore();return}
+   {
+    for(let k=0;k<2;k++){
+     ctx.save();ctx.translate(k?w:0,h/2);ctx.scale(k?1:-1,flap);
+     box(-2,-4,11,8,c);box(4,-7,8,7,c);box(8,-10,5,6,c);
+     box(-2,-2,9,4,'#fff');box(5,-5,5,4,'#fff');box(8,-8,3,4,'#fff');ctx.restore()
+    }
+   }
+   if(o.id===8){
+    box(0,0,w,h,c);box(2,2,w-4,h-4,'#fff4cf');
+    for(let i=0;i<10;i++){box(2+i*2,2+i,2,3,fill);box(w-4-i*2,2+i,2,3,fill)}
+    box(17,10,8,7,'#d63e54');box(19,11,3,2,'#ffb57d')
+   }else if(o.id===9){
+    box(1,0,9,5,c);box(20,0,9,5,c);box(5,3,20,27,c);box(1,7,28,19,c);
+    box(4,8,22,17,fill);box(7,6,16,21,fill);box(6,10,18,13,'#fff4ca');box(9,8,12,17,'#fff4ca');
+    box(14,9,2,9,c);box(15,16,6,2,c)
+   }else if(o.id===10){
+    box(8,0,26,6,c);box(5,4,32,14,c);box(0,10,w,9,c);box(4,18,w-8,4,c);box(2,12,w-4,5,fill);
+    box(9,3,24,10,'#ffd9fc');type('UB',21,8,10,c);for(let i=5;i<w;i+=10)box(i,15,4,2,'#ffef7a')
+   }else{
+    box(4,0,w-8,h,c);box(0,4,w,h-8,c);box(3,5,w-6,h-10,fill);box(6,2,w-12,h-4,fill);type('?',w/2,h/2,20,'#fff')
+   }
+   ctx.restore();return
+  }
+  if(o.id===5){
+   box(9,0,25,11,c);box(11,2,21,8,'#fff');box(14,4,13,2,'#6c9dbc');
+   box(0,9,w,24,c);box(3,12,w-6,9,fill);box(5,14,12,4,'#8de1c4');box(32,14,5,4,'#ff6c5a');
+   box(7,25,29,6,'#fff');box(4,29,35,2,'#9bafbf')
+  }else if(o.id===6){
+   box(2,0,28,6,c);box(4,6,24,15,c);box(7,21,18,7,c);box(6,5,20,15,'#fff8df');
+   box(7,9,18,8,fill);box(9,21,14,5,'#fff8df');
+   for(let i=0;i<3;i++)box(8+7*i+Math.round(Math.sin(clock*5+i)*2),-4-i*2,3,4,'#ffffffdc')
+  }else if(o.id===7){
+   ['#385aab','#e36739','#7b3b85'].forEach((col,i)=>{const a=i===1?0:4;box(a,i*9,w-4,9,c);box(a+1,i*9+1,w-6,7,col);box(a+(i===1?2:6),i*9+3,w-12,3,'#fff4cb')})
+  }else if(o.id===1||o.id===4){
+   box(4,0,w-4,h-4,c);box(2,2,w-4,h-4,'#fff5cd');box(0,4,w-4,h-4,c);box(2,6,w-8,h-8,'#fff6db');
+   box(5,8,w-15,2,fill);box(5,12,w-19,1,fill);
+   type(label,(w-4)/2,h-8,10.5,'#843b18')
+  }else if(o.id===2){
+   box(0,3,w,h-3,c);box(2,5,w-4,h-7,'#fff8e6');box(2,5,w-4,7,fill);box(7,0,3,8,c);box(w-10,0,3,8,c);
+   type(label,w/2,h-10,11,c)
+  }else{
+   const speech=o.id===0;
+   box(0,0,w,h-(speech?4:0),c);box(2,2,w-4,h-(speech?8:4),fill);
+   if(speech){box(7,h-4,8,3,c);box(7,h-1,4,1,c)}else box(4,4,2,h-8,'#dbc3ff');
+   type(label,w/2+(speech?0:2),h/2-(speech?1:0),speech?10.6:12,'white')
+  }
+  ctx.restore()
+ }
+ function draw(){
+  backdrop();
+  if(mode==='ready')obstacle({id:0,x:248});else objects.forEach(obstacle);
+  for(const p of particles)box(p.x,p.y,3,3,p.c);
+  runner()
+ }
+ function burst(px,py,n){
+  if(reduce.matches)return;
+  for(let i=0;i<n;i++)particles.push({x:px,y:py,vx:Math.random()*110-75,vy:-Math.random()*95-19,t:.25+Math.random()*.32,c:['#ffe480','#fff','#118171','#ff8666'][i%4]})
+ }
+ function state(m){
+  mode=m;root.dataset.mode=m;
+  action.hidden=!['running','paused'].includes(m);
+  action.setAttribute('aria-label',m==='running'?'Pause (P)':'Weiter (P)');
+  action.innerHTML=ic(m==='running'?'pause':'play');
+  board.setAttribute('aria-label',m==='running'?'Springen':m==='paused'?'Weiterspielen':m==='over'?'Noch einmal spielen':'UPP-Sprint starten');
+  banner.innerHTML=m==='over'?ic('reset')+(points>record?'Rekord! ':'')+points+(points===1?' Punkt':' Punkte')+' · Nochmal':m==='paused'?ic('play')+'Weiter':m==='ready'?ic('play')+'Start':'';
+  if(m!=='running')cancelAnimationFrame(raf);
+  draw()
+ }
+ function start(){
+  if(mode==='over'&&performance.now()-lostAt<280)return;
+  if(mode!=='paused'){
+   y=vy=clock=distance=points=buffer=0;speed=170;score.textContent='0';record=st.sprintBest;particles=[];
+   objects=[{id:0,x:W+16,passed:false}];last=0;wave=0;bossAt=-Infinity;bags={};duckSources.clear();duckHeld=false;next=1.86
+  }
+  state('running');board.focus({preventScroll:true});previous=performance.now();raf=requestAnimationFrame(frame)
+ }
+ function jump(){
+  if(duckHeld)return;
+  if(y===0){vy=244;burst(x+6,floor-2,5)}else if(vy<0&&y<15)buffer=.085
+ }
+ function step(dt){
+  clock+=dt;speed=Math.min(275,170+points*5+clock*.33);distance+=speed*dt;
+  buffer=Math.max(0,buffer-dt);
+  if(y>0||vy>0){
+   y+=vy*dt-267*dt*dt;vy-=534*dt;
+   if(y<=0){y=vy=0;burst(x+10,floor-1,4);if(buffer>0){buffer=0;jump()}}
+  }
+  for(const p of particles){p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=280*dt}
+  particles=particles.filter(p=>p.t>0);
+  next-=dt;
+  if(next<=0){
+   wave++;
+   // Erst hoch fliegend, dann das Listenverfahren. Danach aus jeder Gruppe ohne Wiederholung ziehen.
+   const kind=wave===2?'high':wave===4?'low':
+    wave<5||catalog[last].air?'ground':
+    wave%3===1||Math.random()<.30?(Math.random()<.54?'low':'high'):'ground';
+   if(!bags[kind]?.length)bags[kind]=pool[kind].slice();
+   const bag=bags[kind],choices=bag.filter(k=>k!==last);
+   const id=wave===1?1:wave===4?11:choices[Math.floor(Math.random()*choices.length)]??bag[0];
+   last=id;bag.splice(bag.indexOf(id),1);
+   objects.push({id,x:W+16,passed:false});
+   next=1.36+.44*Math.random()+Math.max(0,.35-points*.035)+Math.max(0,catalog[id].w-68)/speed
+  }
+  for(const o of objects){
+   o.x-=speed*dt;
+   const a=catalog[o.id],alt=lift(o);
+   const height=crouched()?19:32;
+   if(o.x+3<x+30&&o.x+a.w-3>x+4&&y+4<alt+a.h&&y+height>alt){
+    lostAt=performance.now();state('over');return
+   }
+   if(!o.passed&&o.x+a.w<x+4){
+    o.passed=true;score.textContent=String(++points);
+    if(points%10===0)bossAt=distance;
+    if(points>st.sprintBest){st.sprintBest=points;best.textContent=points;persist()}
+    if(!reduce.matches){score.classList.remove('scoreUp');void score.offsetWidth;score.classList.add('scoreUp')}
+    burst(x+18,floor-y-height+4,points%5?7:22)
+   }
+  }
+  objects=objects.filter(o=>o.x+catalog[o.id].w>0)
+ }
+ function frame(now){
+  if(mode!=='running'||!root.isConnected)return;
+  let dt=Math.min(.07,Math.max(0,(now-previous)/1000));previous=now;
+  while(dt>0&&mode==='running'){let t=Math.min(dt,1/120);step(t);dt-=t}
+  draw();if(mode==='running')raf=requestAnimationFrame(frame)
+ }
+ function pause(){if(mode==='running')state('paused')}
+ function resize(){
+  const w=board.clientWidth,h=board.clientHeight;
+  if(!w||!h)return;
+  H=Math.max(104,Math.round(h*W/w));top=104-H;
+  if(canvas.height!==H*3)canvas.height=H*3;
+  ctx.setTransform(3,0,0,3,0,-top*3);ctx.imageSmoothingEnabled=false;draw()
+ }
+ function zoomLabel(){
+  const name=wide?'Spiel verkleinern':'Spiel vergrößern';
+  zoom.setAttribute('aria-label',name);zoom.setAttribute('aria-pressed',String(wide));
+  zoom.innerHTML='<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+(wide?'M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6':'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5')+'"/></svg>'
+ }
+ function toggleZoom(){
+  const from=root.getBoundingClientRect();
+  if(zooming){zooming.cancel();zooming=null}
+  if(!wide)compactScroll=dialog.scrollTop;
+  wide=!wide;
+  dialog.classList.toggle('sprintWide',wide);
+  for(const el of dialog.querySelectorAll(':scope > .ch,.authorBox,.aboutSources'))el.inert=wide;
+  dialog.scrollTop=wide?0:compactScroll;zoomLabel();resize();
+  const to=root.getBoundingClientRect();
+  if(canMove()&&to.width&&to.height){
+   root.classList.add('zooming');
+   const a=root.animate([{transform:'translate('+(from.x-to.x)+'px,'+(from.y-to.y)+'px) scale('+(from.width/to.width)+','+(from.height/to.height)+')'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.22,.74,.18,1)'});
+   zooming=a;a.onfinish=()=>{if(zooming===a){root.classList.remove('zooming');zooming=null}}
+  }
+  if(mode==='running')board.focus({preventScroll:true})
+ }
+ const observer=new ResizeObserver(resize);observer.observe(board);
+ on(zoom,'click',toggleZoom);
+ on(action,'click',()=>mode==='running'?pause():start());
+ function activateBoard(){if(mode==='running')jump();else start()}
+ on(board,'mousedown',e=>{if(e.button===0)activateBoard()});
+ // Tastatur und assistive Bedienung lösen einen Klick ohne Mausdruck aus.
+ on(board,'click',e=>{if(e.detail===0)activateBoard()});
+ on(window,'keydown',e=>{
+  if(mode==='over'&&(e.key==='ArrowDown'||e.key==='ArrowUp'))e.preventDefault()
+ });
+ // Getrennte Tastenereignisse erfassen auch gleichzeitig gedrückte Maustasten.
+ let rightHeld=false,releaseAt=-Infinity;
+ on(root,'mousedown',e=>{
+  if(e.button!==2)return;
+  e.preventDefault();
+  rightHeld=true;
+  if(mode==='running'||mode==='paused')holdDuck(true,'mouse')
+ });
+ function releaseRight(){
+  if(!rightHeld)return;
+  rightHeld=false;releaseAt=performance.now();holdDuck(false,'mouse')
+ }
+ on(window,'contextmenu',e=>{
+  // Manche Browser öffnen das Menü beim Drücken, andere erst beim Loslassen.
+  if(root.contains(e.target)||rightHeld||performance.now()-releaseAt<100)e.preventDefault()
+ });
+ on(window,'mouseup',e=>{if(e.button===2)releaseRight()});
+ on(window,'mousemove',e=>{if(rightHeld&&!(e.buttons&2))releaseRight()});
+ on(window,'pointercancel',releaseRight);
+ on(window,'mousedown',e=>{if(e.button===2&&!root.contains(e.target))releaseAt=-Infinity});
+ on(window,'keyup',e=>{if(e.key==='ArrowDown'||e.code==='ArrowDown')holdDuck(false)});
+ on(root,'keydown',e=>{
+  if(e.key==='ArrowDown'||e.code==='ArrowDown'){
+   e.preventDefault();e.stopPropagation();
+   if(mode==='running'||mode==='paused')holdDuck(true)
+   return
+  }
+  if(e.code==='KeyP'){e.preventDefault();if(!e.repeat){if(mode==='running')pause();else if(mode==='paused')start()}return}
+  if(e.code==='Space'||e.code==='ArrowUp'){
+   if(e.target!==board&&e.code==='Space')return;
+   e.preventDefault();e.stopPropagation();if(!e.repeat){if(mode==='running')jump();else start()}
+  }
+ });
+ function leaveGame(){pause();releaseRight();holdDuck(false)}
+ on(window,'blur',leaveGame);on(document,'visibilitychange',()=>{if(document.hidden)leaveGame()});
+ on(root,'focusout',e=>{if(e.relatedTarget&&!root.contains(e.relatedTarget))leaveGame()});
+ stopSprint=()=>{mode='closed';cancelAnimationFrame(raf);clearTimeout(blinkTimer);observer.disconnect();zooming?.cancel();controller.abort();stopSprint=null};
+ zoomLabel();resize();state('ready');blinkTimer=setTimeout(blink,1200+Math.random()*1800)
+}
+
+function aboutContent(){
+ const sections=[
+  ['Offizielle Quellen','Grundlage für die Berechnungen sind die jeweils geltende Ausbildungs- und Prüfungsordnung (OVP) und die Regelungen zur Lehrereinstellung in NRW. Dazu habe ich die Hinweise des Landesprüfungsamts und das Schreiben der Bezirksregierung Düsseldorf herangezogen.'],
+  ['Kernseminar am ZfsL Krefeld','Ergänzend habe ich die Präsentationen von Herrn Matthias Polte aus den beiden Kernseminarsitzungen zur Staatsprüfung verwendet. Sie beziehen sich auf die OVP 2023.'],
+  ['Meine Mitschrift','Für die Abläufe in Krefeld habe ich zuletzt meine Mitschrift „Prüfung und Prüfungstag“ vom 20. Dezember 2026 herangezogen. Daraus stammt zum Beispiel die interne Abgabefrist für UPP-Themen und Reihentitel.']
+ ];
+ const list=sections.map(([title,text],i)=>'<li><span class="aboutNum" aria-hidden="true">0'+(i+1)+'</span><div><h3>'+title+'</h3><p>'+text+'</p></div></li>').join('');
+ return '<div class="aboutGrid">'+
+ '<div class="aboutLeft"><section class="card authorBox" aria-labelledby="authorName"><div class="row"><span class="authorMark" aria-hidden="true">SD</span><div><div class="over">Erstellt von</div><h2 id="authorName">Seyfullah Davulcu</h2></div></div>'+
+ '<p>Ich habe diesen Rechner während meines Referendariats am ZfsL Krefeld entwickelt. Damit kannst du verschiedene Notenkombinationen ausprobieren, deine Ordnungsgruppe berechnen und den Prüfungstag planen.</p>'+
+ '<div class="aboutDate"><span>Version '+VERSION+'</span><time datetime="'+RELEASE_DATE+'">Stand '+dateText(RELEASE_DATE)+'</time></div></section><div class="sprintSlot">'+sprintMarkup()+'</div></div>'+
+ '<section class="card aboutSources" aria-labelledby="aboutTitle"><h2 id="aboutTitle">Wie ich die Quellen gewichtet habe</h2><ol>'+list+'</ol>'+
+ '<div class="between wrap rule"><span class="sub">Bei Abweichungen haben die amtlichen Vorgaben Vorrang.</span>'+btn('aboutRefs','Zum Quellenverzeichnis','book','sm')+'</div></section></div>'
+}
 function helpView(){
  const n=modern();
  const articles=[
@@ -2735,13 +3703,16 @@ function helpView(){
 
 const pages={calc:calcView,group:groupView,plan:planView,learn:learnView,practice:practiceView,help:helpView};
 function render(keep=false){
+ pendingDecimal=null;
+ const before=tab==='calc'?visibleCriteria():[];
+ const oldForecast=$('#passForecast')?.textContent;
  finishRing();
  const layout=takeLayout();stopAllMotion();
  const scroll=window.scrollY,active=document.activeElement,focusId=active?.dataset?.todo||active?.dataset?.pin||active?.dataset?.sub,focusAttr=active?.hasAttribute('data-todo')?'todo':active?.hasAttribute('data-pin')?'pin':'sub';
  const detailState=keep?Object.fromEntries($$('#view details[id]').map(el=>[el.id,folding.get(el)?.opening??el.open])):{};
  $('#pageTitle').textContent=labelMap[tab];
  $('#profile').innerHTML='<button data-act="profile" class="wrap tl" title="Profil bearbeiten"><span>Gym/Ge</span><span class="dot">·</span><span class="word">'+esc(st.f1)+' &amp; '+esc(st.f2)+'</span><span class="dot">·</span><span>'+ovp()+'</span><span class="changeProfile row smgap">'+ic('edit')+' Profil</span></button>'+q('cohort');
- $$('nav .navbtn').forEach(b=>{if(b.dataset.go===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ $$('#side .navbtn[data-go]').forEach(b=>{if(b.dataset.go===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  const heads={
   calc:editorControls(),
   group:btn('clearGroup','Stunden und Modellnote zurücksetzen','reset','sm'),
@@ -2753,7 +3724,7 @@ function render(keep=false){
  $('#actions').innerHTML=heads[tab];$('#view').innerHTML=pages[tab]();
  for(let [id,on] of Object.entries(detailState)){let d=document.getElementById(id);if(d)d.open=on}
  if(tab==='plan')refreshPlan();if(tab==='practice')tick();if(tab==='group'){updateHourControls();$('#groupStats').innerHTML=groupOutput()}
- if(tab==='calc'){checkStudies();$('[data-key=target]').setAttribute('aria-invalid',!parseC(st.target))}
+ if(tab==='calc'){updateExamState(before);transitionForecast(oldForecast);checkStudies();$('[data-key=target]').setAttribute('aria-invalid',!parseC(st.target))}
  $('#view').dataset.page=tab;playLayout(layout);
  if(keep){
   if(focusId!=null)$('[data-'+focusAttr+'="'+focusId+'"]')?.focus({preventScroll:true});
@@ -2768,15 +3739,15 @@ function navigate(key){
  st.tab=tab=key;render();window.scrollTo(0,0)
 }
 function dataDialog(){
- modal('Daten verwalten','<div class="infoBody"><p>'+(saving?'Deine Eingaben werden automatisch im aktuellen Browser gespeichert. Beim Verschieben der HTML-Datei oder in einem anderen Browser können sie fehlen.':'Der lokale Browserspeicher ist nicht verfügbar. Sichere deine Eingaben vor dem Schließen als JSON-Datei.')+'</p><p>Die Sicherung enthält Noten, Szenarien, Termine, Checklisten und Notizen. Sie bleibt auf deinem Gerät. Die Seite sendet keine Eingaben ins Internet.</p></div><div class="actions mt">'+btn('export','JSON speichern','download','primary')+btn('import','JSON laden','upload')+'</div><div class="rule"><h3>Zurücksetzen</h3><div class="sub mb">Entfernt alle Eingaben in dieser Datei und stellt die Ausgangswerte wieder her.</div>'+btn('wipe','Alle Daten löschen','reset','sm')+'</div>')
+ modal('Daten verwalten','<div class="infoBody"><p>'+(saving?'Deine Eingaben werden automatisch im aktuellen Browser gespeichert. Nach einer Aktualisierung der HTML-Datei durch den Besitzer oder bei Verwendung eines anderen Browsers können sie fehlen.':'Der lokale Browserspeicher ist nicht verfügbar. Sichere deine Eingaben vor dem Schließen als JSON-Datei.')+'</p><p>Die Sicherung enthält Noten, Szenarien, Termine, Checklisten und Notizen. Sie bleibt auf deinem Gerät. Die Seite sendet keine Eingaben ins Internet.</p></div><div class="actions mt">'+btn('export','JSON speichern','download','primary')+btn('import','JSON laden','upload')+'</div><div class="rule"><h3>Zurücksetzen</h3><div class="sub mb">Entfernt alle Eingaben und stellt die Ausgangswerte wieder her.</div>'+btn('wipe','Alle Daten löschen','reset','sm')+'</div>')
 }
 function exportData(){
- const blob=new Blob([JSON.stringify({app:'Staatspruefung_NRW',version:26,data:st},null,2)],{type:'application/json'});
- let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Staatsprüfungsrechner_NRW_V26_'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ const blob=new Blob([JSON.stringify({app:'Staatspruefung_NRW',version:VERSION,data:st},null,2)],{type:'application/json'});
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Staatsprüfungsrechner_NRW_V'+VERSION+'_'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 $('#importer').addEventListener('change',async e=>{
  let file=e.target.files[0];e.target.value='';if(!file)return;
- try{if(file.size>2500000)throw Error();const raw=JSON.parse(await file.text());if(raw.app!=='Staatspruefung_NRW'||![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26].includes(raw.version))throw Error();if(!cohortDates.includes(raw.data?.start)){modal('Ausbildungsbeginn prüfen',note('Diese Sicherung verwendet keinen der vier unterstützten Termine im Mai oder November 2025 und 2026.','warn'));return}let x=safeState(raw.data);x.configured=true;
+ try{if(file.size>2500000)throw Error();const raw=JSON.parse(await file.text());if(raw.app!=='Staatspruefung_NRW'||!Number.isInteger(raw.version)||raw.version<1||raw.version>VERSION)throw Error();if(!cohortDates.includes(raw.data?.start)){modal('Ausbildungsbeginn prüfen',note('Diese Sicherung verwendet keinen der vier unterstützten Termine im Mai oder November 2025 und 2026.','warn'));return}let x=safeState(raw.data);x.configured=true;
  const legacy=[raw.data,...(Array.isArray(raw.data.saved)?raw.data.saved.map(s=>s?.degrees):[])].filter(s=>s?.study==='ba');
  const notice=legacy.length?'<p>Für frühere Notenpaare wird der Mittelwert als Note der 1. Staatsprüfung übernommen. Prüfe ihn anhand des Schreibens der Bezirksregierung. Bei unvollständigen Paaren bleibt das Feld leer.</p>':'';
  const durationNotice=['dur1','dur2'].some(k=>raw.data[k]!=null&&!['45','60'].includes(raw.data[k]))?'<p>Abweichende UPP-Dauern werden auf 45 Minuten gesetzt. Du kannst sie am Prüfungstag auf 60 Minuten ändern.</p>':'';
@@ -2836,15 +3807,15 @@ function resetSelection(lists,parts){
    const defaults=initial();
    for(const part of selected)for(const key of part[2])st[key]=defaults[key]
   }
-  $('#modal').close();render(true);
+  closeDialog();render(true);
   toast((every?heading:selected.length===1?selected[0][0]:selected.length+(lists?' Checklisten':' Bereiche'))+' zurückgesetzt.',true)
  }
 }
 
 function act(a,el){
  switch(a){
- case 'close':$('#modal').close();break;
- case 'ok':{let fn=confirmAction;confirmAction=null;$('#modal').close();fn?.();break}
+ case 'close':closeDialog();break;
+ case 'ok':{let fn=confirmAction;confirmAction=null;closeDialog(fn);break}
  case 'resetDay':resetDayDialog();break;
  case 'editSchedule':editSchedule();break;
  case 'clear':case 'clearAll':resetGrades(a==='clearAll');break;
@@ -2861,11 +3832,14 @@ function act(a,el){
  }
  case 'profile':profileForm();break;
  case 'data':dataDialog();break;
- case 'print':window.print();break;
+ case 'about':modal('Über den Staatsprüfungsrechner',aboutContent(),'aboutDialog');mountSprint();break;
+ case 'aboutRefs':closeDialog(()=>act('refs'));break;
+ case 'print':printPreview();break;
+ case 'printNow':closeDialog(()=>window.print());break;
  case 'import':$('#importer').click();break;
  case 'export':exportData();break;
  case 'wipe':ask('Alle Daten löschen?','Damit entfernst du auch gespeicherte Szenarien und deine Notizen aus diesem Browser. Sichere sie bei Bedarf zuerst als JSON.','Alles löschen',()=>{stopWatch(true);st=initial();undoState=null;simPage=0;simFilter='goal';navigate('calc');profileForm(true)},true);break;
- case 'undo':if(undoState){stopWatch(true);st=JSON.parse(undoState);undoState=null;$('#toast').hidden=true;navigate(st.tab)}break;
+ case 'undo':if(undoState){stopWatch(true);st=JSON.parse(undoState);undoState=null;hideToast();navigate(st.tab)}break;
  case 'snap':saveScenario();break;
  case 'toGrades':scrollTopSmooth();break;
  case 'focusStudy':{
@@ -2893,11 +3867,11 @@ function act(a,el){
  case 'timer':toggleTimer();break;
  case 'rewind':setTimer(watch.length);break;
  case 'caseNext':case 'casePrev':st.caseIdx=(st.caseIdx+cases.length+(a==='caseNext'?1:-1))%cases.length;render(true);break;
- case 'refs':toggle('refs',false);scrollCard('refs');break;
+ case 'refs':if(tab!=='help')navigate('help');toggle('refs',false);scrollCard('refs');break;
  }
 }
 // An undo refers to the previous action, never to newer inputs.
-function dismissToast(){if(!$('#toast').hidden){$('#toast').hidden=true;undoState=null;clearTimeout(toastTimer)}}
+function dismissToast(){if(!$('#toast').hidden){hideToast();undoState=null}}
 document.addEventListener('input',dismissToast,true);
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-grade],[data-go],[data-pin],[data-cell],[data-seg],[data-variant],[data-upp-time]'))dismissToast();
@@ -2906,7 +3880,7 @@ document.addEventListener('click',e=>{
  const summary=e.target.closest('details>summary');
  if(summary&&!el){e.preventDefault();animateDetail(summary.parentElement);return}
  if(!el&&e.target.closest('.matrixModes'))return;
- if(!el){let head=e.target.closest('section.card>.ch');if(head){toggle(head.parentElement.id.slice(5));return}if(e.target.id==='modal'&&e.target.dataset.setup!=='1'){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}return}
+ if(!el){let head=e.target.closest('section.card>.ch');if(head){toggle(head.parentElement.id.slice(5));return}if(e.target.id==='modal'&&e.target.dataset.setup!=='1'){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog()}return}
  let d=el.dataset;
  if(d.go){
   if(d.go==='group'&&el.closest('#quickGroup'))st.examMode='live';
@@ -2933,7 +3907,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',e=>{
  e.preventDefault();if(e.target.id==='profileForm')applyProfile(e);
  else if(e.target.id==='snapForm'){
- let title=$('#snapTitle').value.trim()||'Szenario '+(st.saved.length+1);st.saved.push(scenarioNow(title));$('#modal').close();st.closed.compare=false;render(true);toast('Szenario „'+title+'“ gespeichert.')
+ let title=$('#snapTitle').value.trim()||'Szenario '+(st.saved.length+1);st.saved.push(scenarioNow(title));closeDialog();st.closed.compare=false;render(true);toast('Szenario „'+title+'“ gespeichert.')
  }
 });
 document.addEventListener('change',e=>{
@@ -2951,12 +3925,16 @@ document.addEventListener('input',e=>{
  if(!k||t.closest('dialog'))return;
  if(tab==='plan'&&k==='day'){dayInput(t);return}
  if(tab==='plan'&&t.closest('#body-schedule')){scheduleInput(t);return}
+ if(k==='first'&&t.value.length>4)t.value=t.value.slice(0,4);
  st[k]=t.value;persist();
  if(tab==='plan'&&k!=='dayMemo'){
   sizeChange([$('#times')],()=>{$('#times').innerHTML=timetable()})
  }
  if(tab==='group')updateApplication();
- if(tab==='calc'&&k==='first')updateStudies();
+ if(tab==='calc'&&k==='first'){
+  pendingDecimal=/^[1-4][.,]$/.test(t.value)&&document.activeElement===t?t:null;
+  updateStudies()
+ }
  if(tab==='calc'&&k==='target')updateDistribution()
 });
 try{const saved=localStorage.getItem(STORE);if(saved)st=safeState(JSON.parse(saved))}catch{saving=false}
