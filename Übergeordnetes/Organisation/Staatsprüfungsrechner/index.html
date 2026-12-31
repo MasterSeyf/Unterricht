@@ -2,8 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="app-release" content="55@2026-12-31">
-<title>Staatsprüfungsrechner NRW V55</title>
+<meta name="app-release" content="56@2026-12-31">
+<title>Staatsprüfungsrechner NRW V56</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -1291,45 +1291,66 @@ html{scrollbar-gutter:stable}
 @media(max-width:490px){.sprintWide .sprintHead h3{display:none}.sprintWide .sprintTools{width:100%;justify-content:space-between}.sprintWide #sprintUB{font-size:11px;padding:3px}.sprintWide .sprintTools button{width:24px}}
 .sprintPad{display:none}
 #modal .sprint,#modal .sprint *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-#modal .sprint :is(.sprintBoard,.sprintPad button){touch-action:none}
+#modal .sprint :is(.sprintBoard,.sprintPad button,.sprintStage){touch-action:none}
 #modal .sprintTools button{touch-action:manipulation}
+.sprintStage{display:flex;flex:1;position:relative;min-height:138px}
 @media(any-pointer:coarse),(max-width:760px){
- #modal.aboutDialog .sprintSlot{aspect-ratio:auto;min-height:258px}
- #modal.aboutDialog .sprintHead{height:auto;display:flex;padding:5px 6px;gap:6px;container-type:normal;flex-wrap:wrap}
- #modal.aboutDialog .sprintHead h3{display:none}
- #modal .sprintPad{display:flex;gap:6px;flex:auto}
- #modal .sprintPad button{display:flex;align-items:center;justify-content:center;gap:4px;flex:1;min-width:46px;max-width:128px;height:46px;border:1px solid #9ed5c6;background:#e4f7f0;color:#095b51;border-radius:10px;font-size:12px;font-weight:700;box-shadow:inset 0 -3px #0e625820;transition:background .08s,transform .08s}
- #modal .sprintPad button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
- #modal .sprintPad button.held{background:#086a5a;color:white;transform:translateY(1px)}
- #modal.aboutDialog .sprintTools{display:contents}
- #modal.aboutDialog .sprintTools button{height:42px;width:40px;flex:none}
- #modal.aboutDialog .sprintTools button svg.i{height:19px;width:19px}
- #modal.aboutDialog .sprintScores{font-size:13px;gap:9px;margin:0}
- #modal.aboutDialog .sprintBoard{min-height:164px}
- #modal.aboutDialog.sprintWide{width:100vw;max-width:100vw;max-height:100dvh;height:min(100dvh,calc(80vw + 94px));overscroll-behavior:none}
- #modal.aboutDialog.sprintWide .sprintBoard{min-height:0}
+ #modal.aboutDialog .sprintSlot{aspect-ratio:auto;min-height:265px}
+ #modal.aboutDialog .sprintHead{height:44px;display:flex;padding:0 6px;gap:4px;container-type:normal;flex-wrap:nowrap}
  #modal .sprint{container-type:inline-size}
- @container(max-width:580px){
-  #modal.aboutDialog .sprintHead{display:grid;grid-template-columns:1fr repeat(4,auto);gap:3px;padding:5px}
-  #modal.aboutDialog .sprintScores{grid-area:2/1/3/-1;justify-content:center;padding:2px 0}
-  #modal.aboutDialog .sprintPad button{flex-direction:column;gap:0;font-size:10px}
-  #modal.aboutDialog .sprintTools button{width:37px}
+ #modal.aboutDialog .sprintHead h3{display:flex;gap:4px;font-size:13px;white-space:nowrap;margin-right:auto}
+ #modal.aboutDialog .sprintTools{display:flex;gap:0;align-items:center;width:auto;flex:1;justify-content:flex-end}
+ #modal.aboutDialog .sprintScores{font-size:12px;gap:7px;margin:0 auto 0 3px;white-space:nowrap}
+ #modal.aboutDialog .sprintTools button{height:42px;width:40px;flex:none}
+ #modal.aboutDialog .sprintTools button svg.i{height:18px;width:18px}
+ #modal.aboutDialog .sprintTools #runPause[hidden]{display:flex!important;visibility:hidden;pointer-events:none}
+ #modal.aboutDialog .sprintStage{--key:46px;--floorSpace:54px}
+ #modal .sprintPad{display:flex;align-items:center;justify-content:space-between;position:absolute;inset:auto 0 0;height:var(--floorSpace);padding:0 12px 4px;pointer-events:none}
+ #modal .sprintPad button{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:4px;width:clamp(94px,27cqw,136px);height:var(--key);border:2px solid #fff9;border-radius:16px;background:#11343bee;color:white;font-size:12px;font-weight:700;box-shadow:0 2px 0 #462b2466,inset 0 -3px #0002;transition:background .08s,transform .08s}
+ #modal #duckPad{order:-1}
+ #modal .sprintPad button svg{width:21px;height:21px;fill:none;stroke:#96f4d0;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+ #modal .sprintPad button.held{background:#087d62;transform:translateY(2px);box-shadow:inset 0 2px 4px #0003}
+ #modal.aboutDialog.sprintWide{width:100vw;max-width:100vw;max-height:100dvh;height:min(100dvh,calc(80vw + 94px));overscroll-behavior:none}
+ #modal.aboutDialog.sprintWide .sprintStage{--key:56px;--floorSpace:68px;min-height:0}
+ #modal.sprintWide .sprintPad{padding-inline:clamp(16px,5cqw,60px)}
+ #modal.sprintWide .sprintPad button{font-size:14px;width:clamp(106px,31cqw,158px)}
+ @container(max-width:445px){
+  #modal.aboutDialog .sprintHead h3 svg{display:none}
+  #modal.aboutDialog .sprintHead h3{font-size:12px}
+  #modal.aboutDialog .sprintScores{font-size:11px;gap:5px}
+  #modal.aboutDialog .sprintScores svg{width:12px}
+  #modal.aboutDialog #sprintUB{font-size:11px;padding:3px 4px}
+  #modal.aboutDialog .sprintTools button{width:36px}
  }
+ @container(max-width:355px){#modal.aboutDialog .sprintHead h3{display:none}}
+ @container(max-width:303px){#modal.aboutDialog .sprintTools button{width:32px}}
  @media(orientation:landscape){
-  #modal.aboutDialog.sprintWide{height:100dvh;border-radius:0;border:none;width:min(100vw,calc((100dvh - 56px)*2.46))}
+  #modal.aboutDialog.sprintWide{height:100dvh;border-radius:0;border:none;width:min(100vw,calc((100dvh - 52px)*2.46))}
+  #modal.aboutDialog.sprintWide .sprintStage{--key:48px;--floorSpace:54px}
  }
 }
+@media(max-width:690px){
+ #side .navbtn{min-height:42px;min-width:0;margin-inline:0}
+ #profile{display:flex;flex-wrap:nowrap;align-items:center;gap:5px}
+ #profile>button[data-act=profile]{min-width:0;flex-wrap:wrap}
+ #profile>.q{flex-shrink:0}
+ .unified .gradeRow .choices button,.gradeRow .pin{min-height:39px}
+ .todo span,.aboutGrid p,.note>div,.note>span,.event small,.profileLead,textarea{text-align:left;overflow-wrap:anywhere}
+ input:not([type=checkbox],[type=radio],[type=range]),select,textarea{font-size:16px!important;min-width:0}
+}
 @media(any-pointer:coarse),(max-width:760px){
- #modal.aboutDialog .sprintTools #runPause[hidden]{display:flex!important;visibility:hidden;pointer-events:none}
- @container(min-width:300px) and (max-width:580px){
-  #modal.aboutDialog .sprintHead h3{display:flex;grid-area:2/1/3/2;font-size:12px;white-space:nowrap;padding-left:4px}
-  #modal.aboutDialog .sprintHead h3 svg{display:none}
-  #modal.aboutDialog .sprintScores{justify-content:flex-end;font-size:12px;gap:6px;padding-right:4px}
+ @container(min-width:310px) and (max-width:355px){
+  #modal.aboutDialog:not(.sprintWide) .sprintHead h3{display:flex;font-size:11px}
+  #modal.aboutDialog:not(.sprintWide) .sprintScores{gap:3px;margin-left:0}
+  #modal.aboutDialog:not(.sprintWide) .sprintTools button{width:33px}
  }
- @container(min-width:720px){
-  #modal.aboutDialog .sprintPad{order:-1;flex:none;width:260px}
-  #modal.aboutDialog .sprintHead h3{display:flex;order:0;font-size:14px;margin-right:auto}
+ @container(max-width:381px){
+  #modal.aboutDialog.sprintWide .sprintHead h3{display:none}
  }
+}
+@media(max-width:690px){
+ #profile>button[data-act=profile]{justify-content:flex-start;column-gap:4px;row-gap:2px}
+ #profile>button[data-act=profile] .word{overflow-wrap:anywhere}
 }
 </style></head>
 <body>
@@ -3262,11 +3283,12 @@ function sprintMarkup(){
  const flag='<svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M1 1h2v14H1zM3 1h12v9H3z"/><path fill="white" d="M3 1h3v3H3zM9 1h3v3H9zM6 4h3v3H6zM12 4h3v3h-3zM3 7h3v3H3zM9 7h3v3H9z"/></svg>';
  const trophy='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3H18V9a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10"/></svg>';
  return '<section class="card sprint" aria-labelledby="sprintTitle"><div class="sprintHead"><h3 id="sprintTitle">'+flag+'UPP-Sprint</h3>'+
- '<div class="sprintPad"><button id="jumpPad" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 11l7-7 7 7M12 4v15"/></svg>Springen</button><button type="button" id="duckPad" aria-label="Ducken, gedrückt halten"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l7 6 7-6M5 13l7 6 7-6"/></svg>Ducken</button></div>'+
  '<div class="sprintTools"><div class="sprintScores"><span>'+ic('check')+'<b id="runScore" aria-label="Punkte">0</b></span><span>'+trophy+'<b id="runBest" aria-label="Rekord">'+st.sprintBest+'</b></span><b id="sprintUB" aria-live="polite">UBs: 0/10</b></div>'+
  '<button type="button" id="sprintSound"></button><button type="button" id="runPause" hidden></button><button type="button" id="zoomSprint" aria-pressed="false"></button>'+
  '<button type="button" id="closeSprint" data-act="close" aria-label="Schließen">'+ic('x')+'</button></div></div>'+
- '<button type="button" class="sprintBoard" aria-keyshortcuts="Space ArrowUp ArrowDown P" aria-description="Zum Springen tippen, klicken oder die Leertaste drücken. Bei gelben Pfeilen die Taste Ducken, die rechte Maustaste oder die Pfeiltaste nach unten zum Ducken halten." aria-label="UPP-Sprint starten"><canvas width="1020" height="420" aria-hidden="true"></canvas><span class="sprintBanner" role="status" aria-live="polite"></span></button></section>'
+ '<div class="sprintStage"><button type="button" class="sprintBoard" aria-keyshortcuts="Space ArrowUp ArrowDown P" aria-description="Zum Springen tippen, klicken oder die Leertaste drücken. Bei gelben Pfeilen die Taste Ducken, die rechte Maustaste oder die Pfeiltaste nach unten zum Ducken halten." aria-label="UPP-Sprint starten"><canvas width="1020" height="420" aria-hidden="true"></canvas><span class="sprintBanner" role="status" aria-live="polite"></span></button>'+
+ '<div class="sprintPad"><button id="jumpPad" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 11l7-7 7 7M12 4v15"/></svg>Springen</button><button type="button" id="duckPad" aria-label="Ducken, gedrückt halten"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l7 6 7-6M5 13l7 6 7-6"/></svg>Ducken</button></div>'+
+ '</div></section>'
 }
 function mountSprint(){
  const dialog=$('#modal'),root=dialog.querySelector('.sprint'),board=root.querySelector('.sprintBoard'),canvas=board.querySelector('canvas'),ctx=canvas.getContext('2d');
@@ -4056,7 +4078,18 @@ function mountSprint(){
    let t=i*22-distance%22;
    box(t,95,2,4,'#be9d73');box(t+9,100,2,4,'#be9d73');box(t+12,100,8,1,'#f5d399')
   }
-  box(0,99,W,1,'#be9d73')
+  box(0,99,W,1,'#be9d73');
+  // Der Weg reicht unter die Daumentasten. Die Laufbahn bleibt darüber sichtbar.
+  if(top+H>104){
+   box(0,104,W,top+H-104,'#c8a373');
+   for(let v=104;v<top+H;v+=8){
+    box(0,v,W,1,'#b99163');
+    for(let i=-1;i<13;i++){
+     const px=i*32+(v%16?14:0)-distance%32;
+     box(px,v,1,8,'#b99163');box(px+2,v+1,19,1,'#dfba89')
+    }
+   }
+  }
  }
  function runner(){
   const j=Math.round(floor-y),step=mode==='running'&&y===0?Math.floor(clock*10)%2:0;
@@ -4336,7 +4369,10 @@ function mountSprint(){
  function resize(){
   const w=board.clientWidth,h=board.clientHeight;
   if(!w||!h)return;
-  H=Math.max(138,Math.round(h*W/w));top=104-H;
+  const padHeight=root.querySelector('.sprintPad').offsetHeight;
+  const sceneHeight=Math.max(138,Math.round((h-padHeight)*W/w));
+  top=104-sceneHeight;
+  H=sceneHeight+Math.ceil(padHeight*sceneHeight/Math.max(1,h-padHeight));
   if(canvas.height!==H*3)canvas.height=H*3;
   ctx.setTransform(3,0,0,3,0,-top*3);ctx.imageSmoothingEnabled=false;draw()
  }
@@ -4363,10 +4399,22 @@ function mountSprint(){
  }
  const observer=new ResizeObserver(resize);observer.observe(board);
  on(zoom,'click',toggleZoom);
- on(action,'click',()=>mode==='running'?pause():start());
+ // Nur eine Berührung, die auf Pause beginnt, darf dort einen Klick auslösen.
+ let pausePress=null;
+ on(action,'pointerdown',e=>{pausePress=e.pointerId});
+ on(action,'pointercancel',()=>{pausePress=null});
+ on(action,'click',e=>{
+  const direct=pausePress!==null&&(!(e.pointerId>0)||pausePress===e.pointerId);
+  pausePress=null;
+  if(!direct&&e.detail!==0)return;
+  if(mode==='running')pause();else start()
+ });
  function activateBoard(){if(mode==='running')jump();else start()}
  const jumpPad=root.querySelector('#jumpPad'),duckPad=root.querySelector('#duckPad');
  const fingers=new Map();
+ let touchPlay=false;
+ const stage=root.querySelector('.sprintStage');
+ stage.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false,signal:controller.signal});
  function liftFinger(e){
   const button=fingers.get(e.pointerId);
   if(!button)return;
@@ -4382,6 +4430,8 @@ function mountSprint(){
   on(button,'pointerdown',e=>{
    if(e.button!==0||fingers.has(e.pointerId))return;
    e.preventDefault();
+   touchPlay=e.pointerType==='touch'||e.pointerType==='pen';
+   pausePress=null;
    fingers.set(e.pointerId,button);
    try{button.setPointerCapture(e.pointerId)}catch{}
    if(button!==board)button.classList.add('held');
@@ -4424,6 +4474,7 @@ function mountSprint(){
  on(window,'mousedown',e=>{if(e.button===2&&!root.contains(e.target))releaseAt=-Infinity});
  on(window,'keyup',e=>{if(e.key==='ArrowDown'||e.code==='ArrowDown')holdDuck(false)});
  on(root,'keydown',e=>{
+  touchPlay=false;
   if(e.target===duckPad&&(e.code==='Space'||e.code==='Enter')){e.preventDefault();holdDuck(true,'padKey');return}
   if(e.key==='ArrowDown'||e.code==='ArrowDown'){
    e.preventDefault();e.stopPropagation();
@@ -4438,8 +4489,8 @@ function mountSprint(){
  });
  on(window,'keyup',e=>{if(e.code==='Space'||e.code==='Enter')holdDuck(false,'padKey')});
  function leaveGame(){pause();releaseRight();holdDuck(false);holdDuck(false,'padKey')}
- on(window,'blur',leaveGame);on(document,'visibilitychange',()=>{if(document.hidden)leaveGame()});
- on(root,'focusout',e=>{if(e.relatedTarget&&!root.contains(e.relatedTarget)&&!fingers.size)leaveGame()});
+ on(window,'blur',()=>{if(!touchPlay||document.hidden)leaveGame();else clearPad()});on(window,'pagehide',leaveGame);on(document,'visibilitychange',()=>{if(document.hidden)leaveGame()});
+ on(root,'focusout',e=>{if(!touchPlay&&e.relatedTarget&&!root.contains(e.relatedTarget)&&!fingers.size)leaveGame()});
  stopSprint=()=>{mode='closed';cancelAnimationFrame(raf);clearTimeout(blinkTimer);observer.disconnect();zooming?.cancel();controller.abort();if(audio)audio.close().catch(()=>{});stopSprint=null};
  zoomLabel();resize();state('ready');blinkTimer=setTimeout(blink,1200+Math.random()*1800)
 }
