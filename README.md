@@ -16,4 +16,4 @@ Hierbei bleiben die HTML-Dateien in diesem Repository. Der Vorteil besteht darin
 - Mit einem beliebigen Browser öffnen
 
 ## Lizenz
-Keine. Aber wenn Sie eine der Dateien hier als Grundlage für eine Erweiterung oder Verbesserung nehmen, würde ich mich darüber freuen, wenn Sie mir die überarbeitete Fassung unter `s.davulcu@lvd.de` zukommen lassen würden.
+Keine Lizenz. Aber wenn Sie eine der Dateien hier als Grundlage für eine Erweiterung oder Verbesserung nehmen, würde ich mich darüber freuen, wenn Sie mir die überarbeitete Fassung unter `s.davulcu@lvd.de` zukommen lassen würden.
