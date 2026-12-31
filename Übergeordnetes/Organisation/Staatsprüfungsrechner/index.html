@@ -2,8 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="app-release" content="56@2026-12-31">
-<title>Staatsprüfungsrechner NRW V56</title>
+<meta name="app-release" content="60@2026-12-31">
+<title>Staatsprüfungsrechner NRW V60</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -1352,6 +1352,19 @@ html{scrollbar-gutter:stable}
  #profile>button[data-act=profile]{justify-content:flex-start;column-gap:4px;row-gap:2px}
  #profile>button[data-act=profile] .word{overflow-wrap:anywhere}
 }
+
+.calculator .choices button.noPassChoice:not(:disabled){
+ background:#fce8e7;border-color:#efb9b7;color:#963b40
+}
+.calculator .choices button.noPassChoice[aria-pressed=false]:is(:hover,:focus-visible):not(:disabled){
+ background:#ffdcd9;border-color:#d97c7c;color:#832831
+}
+.calculator .choices button.noPassChoice[aria-pressed=true]:not(:disabled){
+ background:var(--bad);border-color:var(--bad);color:#fff;box-shadow:0 2px 3px #b0314224
+}
+.calculator .choices button.noPassChoice[aria-pressed=true]:not(:disabled):focus-visible{
+ outline:2px solid #832831;outline-offset:2px
+}
 </style></head>
 <body>
 <aside id="side"></aside>
@@ -1827,7 +1840,7 @@ function sources(){
  cohort:['Welche Prüfungsordnung gilt?', 'Der Ausbildungsbeginn bestimmt die Regeln. Wer am 30. April 2026 bereits im Vorbereitungsdienst oder in der Prüfung war, bleibt in der bisherigen Ordnung. Für einen Beginn ab 1. Mai 2026 gilt die neue OVP. Der Rechner unterstützt den regulären Vorbereitungsdienst mit zwei Fächern am Gymnasium oder an der Gesamtschule für die vier Starttermine 2025 und 2026.',[['n','§ 54 Abs. 1–2',31],['a','§§ 26–39']]],
  grade:['Gewichtung und Endnote','Jede Note im Referendariat wird mit ihrem Faktor multipliziert. Die Summe dieser Produkte wird durch 20 geteilt. Nach der zweiten Nachkommastelle wird abgeschnitten. Bei einer Zwischensumme zählen nur die eingetragenen Noten und ihre Faktoren. '+(n?'Die Planungen werden nicht separat benotet.':'Die schriftlichen Arbeiten haben jeweils eine eigene Note.'),[s,...old(['p','Folien 17–19'])]],
  lzb:['Langzeitbeurteilungen (LZB)','Schule und ZfsL beurteilen beide Ausbildungsfächer und vergeben jeweils eine Endnote. Die Schulleitung legt die schulischen Fachnoten und die Endnote anhand eigener Beobachtungen und der Beurteilungsbeiträge der Ausbildungslehrkräfte fest. Beim ZfsL stammen die Fachnoten aus den letzten fachbezogenen Beurteilungsbeiträgen. Zulässig sind ganze Noten und die Zwischennoten 1,5, 2,5 und 3,5. Fachnoten sind ganzzahlig. Der Mittelwert der Fachnoten ist eine Rechenhilfe. Die zuständigen Beurteilenden legen die Endnote fest. Bei einer Fachnote 5 oder 6 muss die betreffende LZB auf 5 oder 6 lauten.',[l,...old(['l','S. 5–6 und 13 · Fachnoten und Endnote der Schulleitung',13],['p','Folie 17, Referentennotizen'])]],
- pass:['Vier Bedingungen für das Bestehen','Beide Durchschnitte (LZB und UPP) und die Gesamtnote dürfen jeweils höchstens 4,00 sein. Zusätzlich müssen mindestens drei der vier Kernnoten 4 oder besser sein. Kernnoten sind beide LZB und beide UPP. Bei einem zu hohen LZB-Schnitt entfällt der Prüfungstag, bei einem zu hohen UPP-Schnitt das Kolloquium. Für das Bestehen müssen alle vier Bedingungen erfüllt sein.',[s,l,u,...old(['h','S. 8 und 22',22],['p','Folie 20'])]],
+ pass:['Vier Bedingungen für das Bestehen','Beide Durchschnitte (LZB und UPP) und die Gesamtnote dürfen jeweils höchstens 4,00 sein. Zusätzlich müssen mindestens drei der vier Kernnoten 4 oder besser sein. Kernnoten sind beide LZB und beide UPP. Bei einem zu hohen LZB-Schnitt entfällt der Prüfungstag, bei einem zu hohen UPP-Schnitt das Kolloquium. Für das Bestehen müssen alle vier Bedingungen erfüllt sein.<br><br><b>Rötliche Notenknöpfe</b><br>Hellrot markiert eine mögliche Auswahl, mit der du selbst bei den besten noch erreichbaren Noten nicht bestehen könntest. Kräftig rot sind alle gewählten Noten, die gemeinsam das Bestehen ausschließen. Bei zwei Fünfen in den Langzeitbeurteilungen sind zum Beispiel beide Fünfen kräftig rot. Die Reihenfolge der Eingabe spielt keine Rolle. Sobald du wieder bestehen kannst, wird die Auswahl grün. Die Vorschau ersetzt nur die Note in dieser Zeile. Alle anderen eingetragenen Noten bleiben unverändert, auch wenn sie als „Offen“ markiert sind.',[s,l,u,...old(['h','S. 8 und 22',22],['p','Folie 20'])]],
  exam:['Prüfungsleistungen','UPP steht für Unterrichtspraktische Prüfung. Die beiden Gespräche fließen in die jeweilige UPP-Note ein. Alle Leistungen des Tages werden mit ganzen Noten von 1 bis 6 bewertet. '+(n?'Es gibt drei Noten am Prüfungstag.':'Es gibt fünf Noten am Prüfungstag. SA steht für Schriftliche Arbeit.'),[u,k,s,law('§ 28','§ 32'),...old(['r','Folien 5–6, 11 und 17'])]],
  sim:['Wie wird simuliert?','Eine gewählte Note wird zunächst festgelegt. Die Freigabe lässt deine Note im Rechner stehen. „Fest“ und „Offen“ steuern die Verteilung und die Liste der Kombinationen. Jede festgesetzte Note bleibt konstant. Für offene Leistungen werden alle zulässigen Noten einzeln durchlaufen. Kombinationen zählen gleich viel. Die Häufigkeiten sind keine empirischen Wahrscheinlichkeiten. Bei einem vorzeitigen Nichtbestehen werden auch theoretische Belegungen der entfallenden Leistungen mitgezählt. Eine Zielnote gilt nur bei bestandener Prüfung.',[s,l]],
  matrix:['So liest du die UPP-Matrix','Wähle die UPP-Note im ersten Fach über die Zeile und im zweiten Fach über die Spalte. Für die übrigen Leistungen gelten die eingegebenen Noten. Fehlt noch eine, zeigt die Matrix die Spanne der bestandenen Ergebnisse über alle zulässigen Ergänzungen. Ein Klick setzt beide UPP-Noten direkt ein. Bei vollständigen Angaben zeigen die Farben die Endnote. Ein Kreuz bedeutet, dass die Prüfung mit dieser Kombination nicht bestanden wäre. Bei blassen Feldern musst du zuerst bestätigen, dass du eine festgelegte UPP ändern möchtest.<p><b>Ordnungsgruppe (OG)</b> · Sobald du die Note der 1. Staatsprüfung eingetragen hast, kannst du die Endnote, die Ordnungsgruppe oder beides anzeigen. Für jede bestandene Kombination zählt die simulierte Endnote. Anerkannte Vertretungsstunden werden wie im Ordnungsgruppenrechner berücksichtigt.</p>',[s,u,['b','Nr. 4.5–4.6 und Anlage']]],
@@ -1909,7 +1922,48 @@ function visibleCriteria(){
   return mark.classList.contains('good')?true:mark.classList.contains('bad')?false:null
  })
 }
+// Alle vier Kriterien sind monoton. Scheitert die beste zulässige Ergänzung,
+// kann auch keine andere Belegung der noch leeren Felder bestehen.
+function bestCompletion(){
+ const best={...st.g};
+ for(const k of keys())if(best[k]==null)best[k]=Math.min(...allowed(k));
+ return best
+}
+function excludesPass(best,k,v){
+ return !assess({...best,[k]:v}).ok
+}
+// Die Markierungen sind eine reine Funktion der aktuellen Noten. Wie in der
+// Prognose zählen entfallene Prüfungsteile nicht als weitere Gründe.
+function blockingGrades(best){
+ const [lzb,upp,overall,coreOK]=assess(best).tests;
+ const marked=new Set();
+ if(!lzb)return new Set(['s','z']);
+ if(!upp){marked.add('u');marked.add('v')}
+ if(!coreOK)for(const k of core)if(best[k]>4)marked.add(k);
+ if(!upp||overall)return marked;
+
+ // Gesamtnote: Finde alle kleinsten (bezüglich Inklusion) Gruppen, die
+ // bereits für sich die Grenze überschreiten. So werden auch mehrere
+ // gleichzeitige Ursachen erfasst, ohne unbeteiligte Noten zu markieren.
+ // Leere Felder behalten ihre beste zulässige Note. Für die Zuordnung
+ // wird der Beitrag jeder belegten Zeile relativ zur Note 1 gemessen.
+ const rows=keys().filter(k=>st.g[k]!=null&&best[k]>1);
+ const baseline={...best};
+ for(const k of rows)baseline[k]=1;
+ const causes=[];
+ for(let mask=1;mask<(1<<rows.length);mask++){
+  if(causes.some(c=>(mask&c)===c))continue;
+  const trial={...baseline};
+  for(let i=0;i<rows.length;i++)if(mask&(1<<i))trial[rows[i]]=best[rows[i]];
+  if(assess(trial).tests[2])continue;
+  causes.push(mask);
+  for(let i=0;i<rows.length;i++)if(mask&(1<<i))marked.add(rows[i])
+ }
+ return marked
+}
 function updateExamState(before,r=assess(st.g)){
+ const best=bestCompletion();
+ const blocking=blockingGrades(best);
  const noStart=studyError('first'),noDay=r.tests[0]===false,noTalk=r.tests[1]===false;
  $('#body-lzb').classList.toggle('noStudyPass',noStart);
  const passBody=$('#body-pass');
@@ -1918,6 +1972,21 @@ function updateExamState(before,r=assess(st.g)){
  for(const el of $$('#body-lzb .gradeRow,#body-dayGrades .gradeRow')){
   const skipped=noStart||(!el.classList.contains('lzb')&&(noDay||(noTalk&&el.dataset.rowKey==='k')));
   el.classList.toggle('notHeld',skipped);
+  const k=el.dataset.rowKey;
+  for(const btn of el.querySelectorAll('button[data-grade]')){
+   const candidate=Number(btn.dataset.val);
+   const selected=candidate===st.g[k];
+   const warn=!skipped&&!btn.disabled&&(selected?blocking.has(k):excludesPass(best,k,candidate));
+   btn.classList.toggle('noPassChoice',warn);
+   const suffix=selected?' · Ausgewählt. Mit den aktuellen Noten ist Bestehen ausgeschlossen.':' · Mit dieser Auswahl ist kein Bestehen mehr möglich.';
+   if(warn){
+    if(!btn.title.endsWith(suffix))btn.title+=suffix;
+    btn.setAttribute('aria-description',suffix.slice(3))
+   }else{
+    if(btn.title.endsWith(suffix))btn.title=btn.title.slice(0,-suffix.length);
+    btn.removeAttribute('aria-description')
+   }
+  }
   if(skipped){
    const reason=noStart?(failedStudy()?'Die 1. Staatsprüfung ist nicht bestanden.':'Prüfe deine Studiennote.'):noDay?reasonText[0]:reasonText[1];
    el.title=reason+' Die Note bleibt für die Simulation änderbar.';
