@@ -2,8 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="app-release" content="60@2026-12-31">
-<title>Staatsprüfungsrechner NRW V60</title>
+<meta name="app-release" content="63@2026-12-31">
+<title>Staatsprüfungsrechner NRW V63</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -255,12 +255,6 @@ details>summary:before{transition:transform .25s ease}
 .quickForm .textBtn{font-size:12px}.quickForm .field input{min-height:33px;padding:6px 9px}
 #mathDetails.rule{margin-top:10px;padding-top:11px}
 #subDetails summary span{flex:none}
-.interactiveTrack{height:24px;overflow:visible;margin:5px 0 16px;gap:2px;border-radius:7px}
-.slice{background:var(--col);height:100%;position:relative;transition:transform .26s ease,filter .23s ease,box-shadow .3s ease;min-width:0;border-radius:2px}
-.slice:first-child{border-radius:7px 2px 2px 7px}.slice:last-child{border-radius:2px 7px 7px 2px}
-.slice.highlight{box-shadow:0 3px 10px color-mix(in srgb,var(--col) 45%,transparent);filter:brightness(1.12);transform:scaleY(1.28);z-index:2}
-.slice:focus-visible{outline:2px solid #172e3b;outline-offset:3px}
-.weightLegend{gap:6px 20px}
 .legendItem{position:relative;overflow:hidden;isolation:isolate;padding:7px 10px;gap:8px;font-size:13px;line-height:1.35;border:1px solid transparent;border-radius:9px;min-width:0;transition:background .3s,transform .28s cubic-bezier(.18,.93,.35,1.15),border-color .25s,box-shadow .28s;cursor:default}
 .legendItem b{white-space:nowrap}
 .legendItem i{background:var(--col);transition:transform .3s}
@@ -295,7 +289,7 @@ details>summary:before{transition:transform .25s ease}
  #subDetails summary{flex-wrap:wrap}#subDetails summary span{margin-left:19px}
  .profileBottom span.sub{display:none}.profileBottom .actions{margin-left:auto}
 }
-@media(prefers-reduced-motion:reduce){.fold,.card.closed>.fold,.caret svg,details>summary:before,.slice,.legendItem,.legendItem i,.legendItem:before,.legendItem.highlight:before{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.fold,.card.closed>.fold,.caret svg,details>summary:before,.legendItem,.legendItem i,.legendItem:before,.legendItem.highlight:before{animation:none!important;transition:none!important}}
 @media print{
  .fold,.fold>.clip{display:block;overflow:visible}
  .card.closed{display:none}
@@ -303,19 +297,17 @@ details>summary:before{transition:transform .25s ease}
  .quickGroup:not([open])>summary{display:flex!important}
  .quickGroup:not([open])>.quickForm,summary:before{display:none!important}
  .quickForm .seg,.quickForm>.grid{display:none}
- .slice,.legendItem{transform:none!important;box-shadow:none!important}
+ .legendItem{transform:none!important;box-shadow:none!important}
  .ch{padding-block:5px}.test{min-height:25px;padding:4px 0}
  .cb{padding-bottom:9px}.gradeRow,.gradeRow.lzb{padding:3px 0}
  .quickTitle{color:var(--ink)}
 }
 /* Keep the hovered weight identifiable when the legend falls below the window. */
-.interactiveTrack{position:relative}
-.trackHint{position:absolute;z-index:3;pointer-events:none;bottom:calc(100% + 10px);transform:translateX(-50%);border-radius:8px;color:#fff;background:var(--dark);padding:6px 10px;display:inline-block;font-size:12px;line-height:1.45;box-shadow:0 3px 10px #0e25381f;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 body:has(.profileDialog[open]){overflow:hidden}
 #quickInfo p+p{margin-top:5px}
 #modal .infoBody p{margin-top:9px}
 #modal .infoBody p:first-child{margin-top:0}
-@media print{.trackHint{display:none}.pairedList .todo{padding:7px 2px}}
+@media print{.pairedList .todo{padding:7px 2px}}
 
 /* Profil und Studiennoten */
 @media(min-width:1141px){
@@ -349,13 +341,6 @@ body:has(.profileDialog[open]){overflow:hidden}
 .arc:focus-visible{stroke-width:15.5;filter:drop-shadow(0 0 2px var(--ink))}
 .legend>.legendItem{padding:6px 7px;margin-inline:-7px;gap:6px}
 .legend>.legendItem .word{hyphens:auto}
-.weights .grid.weightLegend{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 24px}
-.weightLegend.singleStudy .legendItem:nth-child(2){grid-column:1}
-@media(max-width:600px){
- .weights .grid.weightLegend{gap:4px 8px}
- .weightLegend .legendItem{font-size:12px;gap:5px;padding:6px 3px;hyphens:auto}
- .weightLegend .swatch{width:7px;height:7px}
-}
 /* Unterbereich auf den Pfeil der Hauptkarte ausrichten */
 #subDetails>summary{position:relative;padding-right:25px;min-height:24px}
 #subDetails>summary::before{display:none;content:none}
@@ -764,7 +749,6 @@ html{scrollbar-gutter:stable}
 .rangeNotice{font-size:12.5px;margin:12px 0 0;color:#506674;line-height:1.55}
 #groupForecast{margin-top:13px;background:var(--mintSoft);padding:4px 13px;border-radius:10px}
 .forecastRow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(90px,1fr) minmax(72px,auto);align-items:center;gap:9px;font-size:12.5px;padding-block:9px;color:#365665}
-.forecastRow+.forecastRow{border-top:1px solid #d5eae5}
 .forecastRow span:nth-child(2){color:var(--muted);text-align:right}
 .forecastRow b{color:var(--deep);text-align:right}
 .groupTarget{margin-top:9px;padding-top:13px;font-size:13px}
@@ -1840,7 +1824,7 @@ function sources(){
  cohort:['Welche Prüfungsordnung gilt?', 'Der Ausbildungsbeginn bestimmt die Regeln. Wer am 30. April 2026 bereits im Vorbereitungsdienst oder in der Prüfung war, bleibt in der bisherigen Ordnung. Für einen Beginn ab 1. Mai 2026 gilt die neue OVP. Der Rechner unterstützt den regulären Vorbereitungsdienst mit zwei Fächern am Gymnasium oder an der Gesamtschule für die vier Starttermine 2025 und 2026.',[['n','§ 54 Abs. 1–2',31],['a','§§ 26–39']]],
  grade:['Gewichtung und Endnote','Jede Note im Referendariat wird mit ihrem Faktor multipliziert. Die Summe dieser Produkte wird durch 20 geteilt. Nach der zweiten Nachkommastelle wird abgeschnitten. Bei einer Zwischensumme zählen nur die eingetragenen Noten und ihre Faktoren. '+(n?'Die Planungen werden nicht separat benotet.':'Die schriftlichen Arbeiten haben jeweils eine eigene Note.'),[s,...old(['p','Folien 17–19'])]],
  lzb:['Langzeitbeurteilungen (LZB)','Schule und ZfsL beurteilen beide Ausbildungsfächer und vergeben jeweils eine Endnote. Die Schulleitung legt die schulischen Fachnoten und die Endnote anhand eigener Beobachtungen und der Beurteilungsbeiträge der Ausbildungslehrkräfte fest. Beim ZfsL stammen die Fachnoten aus den letzten fachbezogenen Beurteilungsbeiträgen. Zulässig sind ganze Noten und die Zwischennoten 1,5, 2,5 und 3,5. Fachnoten sind ganzzahlig. Der Mittelwert der Fachnoten ist eine Rechenhilfe. Die zuständigen Beurteilenden legen die Endnote fest. Bei einer Fachnote 5 oder 6 muss die betreffende LZB auf 5 oder 6 lauten.',[l,...old(['l','S. 5–6 und 13 · Fachnoten und Endnote der Schulleitung',13],['p','Folie 17, Referentennotizen'])]],
- pass:['Vier Bedingungen für das Bestehen','Beide Durchschnitte (LZB und UPP) und die Gesamtnote dürfen jeweils höchstens 4,00 sein. Zusätzlich müssen mindestens drei der vier Kernnoten 4 oder besser sein. Kernnoten sind beide LZB und beide UPP. Bei einem zu hohen LZB-Schnitt entfällt der Prüfungstag, bei einem zu hohen UPP-Schnitt das Kolloquium. Für das Bestehen müssen alle vier Bedingungen erfüllt sein.<br><br><b>Rötliche Notenknöpfe</b><br>Hellrot markiert eine mögliche Auswahl, mit der du selbst bei den besten noch erreichbaren Noten nicht bestehen könntest. Kräftig rot sind alle gewählten Noten, die gemeinsam das Bestehen ausschließen. Bei zwei Fünfen in den Langzeitbeurteilungen sind zum Beispiel beide Fünfen kräftig rot. Die Reihenfolge der Eingabe spielt keine Rolle. Sobald du wieder bestehen kannst, wird die Auswahl grün. Die Vorschau ersetzt nur die Note in dieser Zeile. Alle anderen eingetragenen Noten bleiben unverändert, auch wenn sie als „Offen“ markiert sind.',[s,l,u,...old(['h','S. 8 und 22',22],['p','Folie 20'])]],
+ pass:['Vier Bedingungen für das Bestehen','Beide Durchschnitte (LZB und UPP) und die Gesamtnote dürfen jeweils höchstens 4,00 sein. Zusätzlich müssen mindestens drei der vier Kernnoten 4 oder besser sein. Kernnoten sind beide LZB und beide UPP. Bei einem zu hohen LZB-Schnitt entfällt der Prüfungstag, bei einem zu hohen UPP-Schnitt das Kolloquium. Für das Bestehen müssen alle vier Bedingungen erfüllt sein.<br><br><b>Rötliche Notenknöpfe</b><br>Hellrot zeigt, dass du mit dieser Auswahl selbst bei den besten zulässigen Noten in allen leeren Feldern nicht mehr bestehen könntest. Die Vorschau ändert nur die Note in dieser Zeile. Alle anderen Eingaben bleiben gleich, auch bei „Offen“.<br><br>Kräftig rot markiert die gewählten Noten, wenn die aktuelle Kombination kein Bestehen mehr zulässt. Das kann auch eine gute Einzelnote betreffen. Sobald Bestehen wieder möglich ist, wird die Auswahl grün. Entfallene Leistungen bleiben grau schraffiert.',[s,l,u,...old(['h','S. 8 und 22',22],['p','Folie 20'])]],
  exam:['Prüfungsleistungen','UPP steht für Unterrichtspraktische Prüfung. Die beiden Gespräche fließen in die jeweilige UPP-Note ein. Alle Leistungen des Tages werden mit ganzen Noten von 1 bis 6 bewertet. '+(n?'Es gibt drei Noten am Prüfungstag.':'Es gibt fünf Noten am Prüfungstag. SA steht für Schriftliche Arbeit.'),[u,k,s,law('§ 28','§ 32'),...old(['r','Folien 5–6, 11 und 17'])]],
  sim:['Wie wird simuliert?','Eine gewählte Note wird zunächst festgelegt. Die Freigabe lässt deine Note im Rechner stehen. „Fest“ und „Offen“ steuern die Verteilung und die Liste der Kombinationen. Jede festgesetzte Note bleibt konstant. Für offene Leistungen werden alle zulässigen Noten einzeln durchlaufen. Kombinationen zählen gleich viel. Die Häufigkeiten sind keine empirischen Wahrscheinlichkeiten. Bei einem vorzeitigen Nichtbestehen werden auch theoretische Belegungen der entfallenden Leistungen mitgezählt. Eine Zielnote gilt nur bei bestandener Prüfung.',[s,l]],
  matrix:['So liest du die UPP-Matrix','Wähle die UPP-Note im ersten Fach über die Zeile und im zweiten Fach über die Spalte. Für die übrigen Leistungen gelten die eingegebenen Noten. Fehlt noch eine, zeigt die Matrix die Spanne der bestandenen Ergebnisse über alle zulässigen Ergänzungen. Ein Klick setzt beide UPP-Noten direkt ein. Bei vollständigen Angaben zeigen die Farben die Endnote. Ein Kreuz bedeutet, dass die Prüfung mit dieser Kombination nicht bestanden wäre. Bei blassen Feldern musst du zuerst bestätigen, dass du eine festgelegte UPP ändern möchtest.<p><b>Ordnungsgruppe (OG)</b> · Sobald du die Note der 1. Staatsprüfung eingetragen hast, kannst du die Endnote, die Ordnungsgruppe oder beides anzeigen. Für jede bestandene Kombination zählt die simulierte Endnote. Anerkannte Vertretungsstunden werden wie im Ordnungsgruppenrechner berücksichtigt.</p>',[s,u,['b','Nr. 4.5–4.6 und Anlage']]],
@@ -1932,38 +1916,8 @@ function bestCompletion(){
 function excludesPass(best,k,v){
  return !assess({...best,[k]:v}).ok
 }
-// Die Markierungen sind eine reine Funktion der aktuellen Noten. Wie in der
-// Prognose zählen entfallene Prüfungsteile nicht als weitere Gründe.
-function blockingGrades(best){
- const [lzb,upp,overall,coreOK]=assess(best).tests;
- const marked=new Set();
- if(!lzb)return new Set(['s','z']);
- if(!upp){marked.add('u');marked.add('v')}
- if(!coreOK)for(const k of core)if(best[k]>4)marked.add(k);
- if(!upp||overall)return marked;
-
- // Gesamtnote: Finde alle kleinsten (bezüglich Inklusion) Gruppen, die
- // bereits für sich die Grenze überschreiten. So werden auch mehrere
- // gleichzeitige Ursachen erfasst, ohne unbeteiligte Noten zu markieren.
- // Leere Felder behalten ihre beste zulässige Note. Für die Zuordnung
- // wird der Beitrag jeder belegten Zeile relativ zur Note 1 gemessen.
- const rows=keys().filter(k=>st.g[k]!=null&&best[k]>1);
- const baseline={...best};
- for(const k of rows)baseline[k]=1;
- const causes=[];
- for(let mask=1;mask<(1<<rows.length);mask++){
-  if(causes.some(c=>(mask&c)===c))continue;
-  const trial={...baseline};
-  for(let i=0;i<rows.length;i++)if(mask&(1<<i))trial[rows[i]]=best[rows[i]];
-  if(assess(trial).tests[2])continue;
-  causes.push(mask);
-  for(let i=0;i<rows.length;i++)if(mask&(1<<i))marked.add(rows[i])
- }
- return marked
-}
 function updateExamState(before,r=assess(st.g)){
  const best=bestCompletion();
- const blocking=blockingGrades(best);
  const noStart=studyError('first'),noDay=r.tests[0]===false,noTalk=r.tests[1]===false;
  $('#body-lzb').classList.toggle('noStudyPass',noStart);
  const passBody=$('#body-pass');
@@ -1976,7 +1930,9 @@ function updateExamState(before,r=assess(st.g)){
   for(const btn of el.querySelectorAll('button[data-grade]')){
    const candidate=Number(btn.dataset.val);
    const selected=candidate===st.g[k];
-   const warn=!skipped&&!btn.disabled&&(selected?blocking.has(k):excludesPass(best,k,candidate));
+   // Vorschau und Auswahl prüfen dieselbe Kombination. Nur die Farbstärke
+   // hängt vom Auswahlzustand ab, auch wenn mehrere Kriterien scheitern.
+   const warn=!skipped&&!btn.disabled&&excludesPass(best,k,candidate);
    btn.classList.toggle('noPassChoice',warn);
    const suffix=selected?' · Ausgewählt. Mit den aktuellen Noten ist Bestehen ausgeschlossen.':' · Mit dieser Auswahl ist kein Bestehen mehr möglich.';
    if(warn){
@@ -2502,7 +2458,9 @@ function forecastText(r){
  if(r.fail>=0){
   const lines=['Nicht bestanden.'];
   if(upp===false)lines.push(criterionMessages[1][0]);
-  if(upp!==false&&overall===false)lines.push(criterionMessages[2][0]);
+  if(overall===false)lines.push(upp===false
+   ?'Die simulierte Gesamtnote liegt mit der eingetragenen Kolloquiumsnote über 4,00.'
+   :criterionMessages[2][0]);
   if(coreOK===false)lines.push(criterionMessages[3][0]);
   if(upp===false)lines.push(criterionMessages[1][1]);
   return lines.join('\n')
@@ -2899,12 +2857,9 @@ function groupOutput(){
  else if(!cm.final)hint='<p class="sub rangeNotice">'+(cm.empty?'Ohne Noten sind bei Bestehen alle Ausgangsgruppen von 10 bis 40 möglich.':'Die Spanne zeigt, welche Gruppen du bei Bestehen noch erreichen kannst.')+' '+q('quick')+'</p>';
  else if(!d.live)hint='<p class="sub rangeNotice">Die Berechnung verwendet deine manuelle Prüfungsnote.</p>';
  const row=(t,v)=>'<div class="applicationRow"><span>'+t+'</span><b>'+v+'</b></div>';
- const preview=(title,level,delta)=>'<div class="forecastRow"><span>'+title+'</span><span>ab '+num(level)+' Std.</span><b>OG '+withBonus(delta)+'</b></div>';
- let forecast='';
- if(valid&&bonus!=null){
-  if(d.next!=null&&d.next<hourLimit)forecast+=preview('Nächste Stufe',d.next,bonus+2);
-  forecast+=preview(d.next==null?'Maximum erreicht':d.next===hourLimit?'Nächste Stufe · Maximum':'Maximaler Bonus',hourLimit,8)
- }
+ const forecast=valid&&bonus!=null&&d.next!=null
+  ?'<div class="forecastRow"><span>Nächste Stufe</span><span>ab '+num(d.next)+' Std.</span><b>OG '+withBonus(bonus+2)+'</b></div>'
+  :'';
  const detail=bonus==null?'Stunden prüfen':!valid?'Noch nicht zugeordnet':bonus?'Um '+bonus+' Gruppen verbessert':'Ohne Stundenbonus';
  let next=invalidStudy?'Prüfe die Studiennote unter „Noten & Simulation“.':!og?'Sobald alle Noten vorliegen, siehst du hier die nötige Prüfungsnote.':og===10?'Gruppe 10 ist bereits die beste Ausgangsgruppe.':possible?'Für Gruppe <b>'+ (og-1)+'</b> oder besser brauchst du eine Prüfungsnote von <b>'+grade(better)+'</b> oder besser.':'Mit diesem Studienabschluss reicht selbst eine 1,00 nicht für die Ausgangsgruppe '+(og-1)+'.';
  return '<div class="groupMetrics">'+metric('Ausgangsgruppe',withBonus(0),'Ohne Vertretungsstunden')+'<span class="moveArrow">'+ic('right')+'</span>'+metric('Ordnungsgruppe',withBonus(bonus),detail,'em')+'</div>'+
@@ -2914,36 +2869,12 @@ function groupOutput(){
  '<div class="rule infoBody groupTarget"><h3>Nächstbessere Ausgangsgruppe</h3><p>'+next+'</p>'+(possible?'<p>Ohne feste Teilnoten ist nach '+ovp()+' die Note <b>'+grade(possible)+'</b> erreichbar.</p><div class="mt8">'+btn('toTarget','Als Zielnote prüfen','target','sm')+'</div>':'')+'</div>'
 }
 
-function weightTrack(parts){
- return '<div class="weights" data-flow="appWeights"><div class="track interactiveTrack" role="group" aria-label="Gewicht der einzelnen Leistungen">'+parts.map(([t,v,c],i)=>'<button type="button" class="slice" data-weight="'+i+'" style="--col:'+c+';flex:'+v+'" aria-label="'+t+' · '+short(v)+' %" aria-describedby="legend-'+i+'"></button>').join('')+'</div><div class="grid weightLegend singleStudy">'+parts.map(([t,v,c],i)=>'<div id="legend-'+i+'" class="legendItem row" data-weight="'+i+'" style="--col:'+c+'"><i class="swatch"></i><span class="grow word">'+t+'</span><b>'+short(v)+' %</b></div>').join('')+'</div></div>'
-}
-function highlightWeight(el,on){
- const wrap=el.closest('.weights');if(!wrap)return;
- wrap.querySelectorAll('[data-weight]').forEach(x=>x.classList.toggle('highlight',on&&x.dataset.weight===el.dataset.weight));
- wrap.querySelector('.trackHint')?.remove();
- if(!on||!el.classList.contains('slice'))return;
- const label=wrap.querySelector('#legend-'+el.dataset.weight),rect=label.getBoundingClientRect();
- if(rect.bottom<=window.innerHeight&&rect.top>=0)return;
- const track=el.parentElement,hint=document.createElement('span');
- hint.className='trackHint';hint.textContent=el.getAttribute('aria-label');hint.setAttribute('aria-hidden','true');track.append(hint);
- const mid=el.offsetLeft+el.offsetWidth/2,edge=hint.offsetWidth/2;
- hint.style.left=Math.max(edge,Math.min(track.clientWidth-edge,mid))+'px' 
-}
-for(const ev of ['pointerover','pointerout','focusin','focusout']){
- document.addEventListener(ev,e=>{
-  const part=e.target.closest('[data-flow=appWeights] [data-weight]');if(!part||part.contains(e.relatedTarget))return;
-  highlightWeight(part,ev==='focusin'||ev==='pointerover')
- })
-}
-
 function groupView(){
- const w=weights(),parts=[['1. Staatsprüfung',50,'#254e64'],...keys().map(k=>[esc(names()[k]),w[k]*2.5,'var(--'+('sz'.includes(k)?'gb':'uv'.includes(k)?'ub':'ab'.includes(k)?'ab':'kb')+')'])];
  const edit='<button type="button" class="textBtn" data-act="editStudy">'+ic('edit')+' Studiennote bearbeiten</button>';
  const grades=card('stud','Abschlüsse','og',groupInputs(),edit,'cap');
  const hours=card('bonus','Vertretungsstunden','bonus',hourPanel(),'<span id="hourStatus" class="chip"></span>','timer');
  const result=card('og','Bewerbungsergebnis','og','<div id="groupStats" aria-live="polite">'+groupOutput()+'</div>','','layers');
  return '<div class="applicationView"><div class="split half"><div class="stack">'+grades+hours+'</div>'+result+'</div><div class="stack mt">'+
- card('ag','Gewichtung der Bewerbung','og',weightTrack(parts)+'<div class="rule infoBody">Bewerbungsnote = (1. Staatsprüfung + 2. Staatsprüfung) ÷ 2. Nach der ersten Nachkommastelle abschneiden und mit zehn multiplizieren. Kleinere Gruppennummern sind günstiger.</div>')+
  card('assignment','Durchschnitt und Ausgangsgruppe','og','<div class="grid three small" style="gap:5px">'+Array.from({length:31},(_,i)=>'<div>'+fmt((10+i)/10,1)+' → <b>'+(10+i)+'</b></div>').join('')+'</div>','','','',true)+'<div class="end actions">'+go('plan','Prüfungstag planen')+'</div></div></div>'
 }
 
