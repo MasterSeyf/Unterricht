@@ -2,8 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="app-release" content="63@2026-12-31">
-<title>Staatsprüfungsrechner NRW V63</title>
+<meta name="app-release" content="67@2027-01-01">
+<title>Staatsprüfungsrechner NRW V67</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
@@ -459,7 +459,7 @@ body:has(.profileDialog[open]){overflow:hidden}
 @media(max-width:690px){#body-fix .sline.studyHead{font-size:9px;letter-spacing:0}}
 @media print{.simStudies>.textBtn{display:none}.simStudies input[type=text]{min-height:22px}}
 
-/* V12 · Gemeinsame Noteneingabe und Simulation */
+/* Gemeinsame Noteneingabe und Simulation */
 html{scrollbar-gutter:stable}
 #view,header,#regInfo,dialog,.flow{overflow-anchor:none}
 .flow{display:flow-root}
@@ -608,7 +608,7 @@ html{scrollbar-gutter:stable}
  .profile button{gap:5px}
 }
 
-/* V13 · Notentabellen, Rücksetzen und Vertretungsstunden */
+/* Notentabellen, Rücksetzen und Vertretungsstunden */
 #actions:has(.gradeResets),.gradeResets{display:flex;align-items:center;gap:8px}
 #actions:has(.gradeResets){flex-wrap:wrap}
 .gradeResets{flex-wrap:wrap}
@@ -816,7 +816,7 @@ html{scrollbar-gutter:stable}
  .unified .calculator .gradeRow,.unified .calculator .gradeRow.lzb{min-height:46px;padding-block:5px}
  .unified .calculator>.stack{gap:13px}
 }
-/* V14 · Ein Notensatz, zwei Ansichten der Gewichtung */
+/* Ein Notensatz, zwei Ansichten der Gewichtung */
 .unified{--first:#254e64}
 #chartSummary{overflow:visible}
 .chartSwitch .seg{width:100%;display:flex;flex-wrap:nowrap;padding:3px;gap:3px;margin:0 0 11px;background:#edf3f3}
@@ -877,7 +877,7 @@ html{scrollbar-gutter:stable}
  .chartSwitch .seg{margin-bottom:5px;padding:0}
  .chartSwitch .seg button.on{color:var(--ink);background:white;min-height:18px;padding:0}
 }
-/* V15 · Gleiche Typografie in beiden Ansichten, auch bei vier Nachkommastellen */
+/* Gleiche Typografie in beiden Ansichten, auch bei vier Nachkommastellen */
 #chartSummary .donut{container-type:inline-size}
 #chartSummary .donutText{justify-content:center;align-items:center;text-align:center;gap:3px;white-space:nowrap;line-height:1.15}
 #chartSummary .donutText strong{font-size:28px;font-size:clamp(18px,21cqw,33px);font-weight:700;letter-spacing:-.05em;line-height:1.12}
@@ -965,7 +965,7 @@ html{scrollbar-gutter:stable}
 #scheduleIssue{font-size:12px;padding-top:7px}
 #splitPrep{font-size:11.5px;line-height:1.45;color:var(--deep);margin-top:5px}
 #splitPrep:not([hidden]){display:block}
-#card-timetable .right .btn{font-size:12px;padding:6px 9px;min-height:31px;gap:5px}
+#card-schedule .right .btn{font-size:12px;padding:6px 9px;min-height:31px;gap:5px}
 #modal:has(#scheduleEditor){width:min(790px,96vw);max-height:94dvh}
 #modal:has(#scheduleEditor) .cb{padding:14px 20px 18px}
 #scheduleEditor .editHead{margin-bottom:13px;gap:9px}
@@ -986,7 +986,7 @@ html{scrollbar-gutter:stable}
 #scheduleEditor button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:710px){.slotGrid{grid-template-columns:1fr;gap:9px}}
 @media(max-height:740px){.slotFrame{gap:7px}.slotGroup,.morningGrid{padding-block:8px}.slotGroup .slot+.slot{margin-top:4px}.slot input,.slot select{min-height:30px;height:30px}#slotStatus{margin:6px 0}}
-@media print{#card-timetable .btn{display:none!important}}
+@media print{#card-schedule .btn{display:none!important}}
 #times .event{grid-template-columns:112px minmax(0,1fr);column-gap:12px;padding-bottom:15px}
 #times .event:last-child{padding-bottom:0}
 #times .event time{white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.15px}
@@ -1349,6 +1349,37 @@ html{scrollbar-gutter:stable}
 .calculator .choices button.noPassChoice[aria-pressed=true]:not(:disabled):focus-visible{
  outline:2px solid #832831;outline-offset:2px
 }
+#card-schedule{container-type:inline-size}
+@container(max-width:455px){
+ #card-schedule>.ch{flex-wrap:wrap;gap:6px}
+ #card-schedule>.ch .right{gap:4px}
+ #card-schedule>.ch .right .btn{font-size:11.5px;padding:5px 7px;line-height:1.25}
+ #card-schedule>.ch .right .btn svg{display:none}
+}
+@container(max-width:380px){
+ #card-schedule>.ch{display:grid;grid-template-columns:1fr auto}
+ #card-schedule>.ch .right{display:contents}
+ #card-schedule>.ch .right .caret{grid-column:2;grid-row:1}
+ #card-schedule>.ch .right .btn{grid-column:1/3;justify-self:end}
+}
+#card-groups{container-type:inline-size}
+#card-groups .groupFields{display:grid;grid-template-columns:minmax(80px,.84fr) minmax(0,1.15fr) minmax(0,1fr);align-items:end;gap:10px}
+#card-groups .groupFields :is(input,select){height:40px}
+#stageNote:empty{margin-top:0}
+@container(max-width:630px){#card-groups .grid{grid-template-columns:minmax(0,1fr)}}
+@container(max-width:350px){
+ #card-groups .groupFields{gap:5px;grid-template-columns: minmax(74px,.95fr) minmax(0,1.3fr) minmax(0,1fr)}
+ #card-groups .groupFields :is(input,select){padding-inline:4px}
+ #card-groups .groupFields .field>span{font-size:11px;letter-spacing:-.15px}
+}
+#comboTable label{max-width:100%}
+#comboTable #comboFilter{min-width:0;max-width:100%}
+#zoomSprint{display:grid;place-items:center;padding:0}
+#zoomSprint .zoomGlyph{width:20px;height:20px;max-width:100%;display:block;pointer-events:none;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round;shape-rendering:geometricPrecision}
+.sprintWide #zoomSprint .zoomGlyph{width:22px;height:22px}
+@media(any-pointer:coarse){#zoomSprint .zoomGlyph{width:23px;height:23px}}
+/* Der Neustart bleibt auf schmalen Bildschirmen neben der Lebensleiste. */
+.sprint.bossStop .sprintBanner{left:67.5%;top:min(1.6cqw,20px);width:max-content;padding:.26em .68em;font-size:clamp(10px,3.2cqw,20px);max-width:59%;white-space:normal;line-height:1.35;text-align:center}
 </style></head>
 <body>
 <aside id="side"></aside>
@@ -1366,10 +1397,8 @@ html{scrollbar-gutter:stable}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Versionsstand beim Erstellen einer neuen Ausgabe festhalten, nicht beim Öffnen.
-const [buildNo,buildDate]=$('meta[name="app-release"]').content.split('@');
-const fileNo=Number(location.pathname.match(/_V(\d+)(?:[ (]|%20|\.html?$)/i)?.[1]||0);
-const VERSION=Math.max(Number(buildNo),fileNo);
-const RELEASE_DATE=VERSION===Number(buildNo)?buildDate:new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'}).format(new Date(document.lastModified));
+const [buildNo,RELEASE_DATE]=$('meta[name="app-release"]').content.split('@');
+const VERSION=Number(buildNo);
 document.title='Staatsprüfungsrechner NRW V'+VERSION;
 $('#pageTitle').dataset.printVersion='   ·   Staatsprüfungsrechner NRW · V'+VERSION;
 const icons={
@@ -1839,7 +1868,7 @@ function sources(){
  '<div class="currentDue" aria-current="true"><div class="dueHead">Spätestens 14 Tage vorher · ZfsL Krefeld</div><span class="dueText">Gib für beide Fächer das Thema der UPP und den zugehörigen Reihentitel beim ZfsL Krefeld ab. Für dich gilt dieser frühere Termin.</span></div>'+
  '<div class="legalDue" aria-current="false"><div class="dueHead">Spätestens 10 Tage vorher · Rechtliche Vorgabe</div><span class="dueText">Gib für beide Fächer das Thema der UPP und den zugehörigen Reihentitel beim ZfsL Krefeld spätestens 10 Tage vor dem Prüfungstermin ab. Für dich gilt dieser Termin nicht.</span></div>'+
  '<span class="dueNote">Der frühere Termin in Krefeld liegt 14 Tage vor der Prüfung. Die OVP verlangt die Mitteilung in Textform an das Prüfungsamt über das ZfsL.</span></div>',[law('§ 32 Abs. 4','§ 36 Abs. 4',28,22),['m'],...old(['p','Folie 8'],['h','S. 8',8])]],
- time:['Zeitplan am Prüfungstag','Wähle für jede UPP die an deiner Schule vorgesehene Dauer von 45 oder 60 Minuten. Änderst du den Beginn oder die Dauer einer UPP, verschieben sich alle folgenden Zeiten. Die Vorbereitung zählt vor jedem Gespräch. Bei fünf Minuten zusätzlicher Vorbereitung beginnt die zweite UPP fünf Minuten später und das Kolloquium zehn Minuten später. Pausen ergeben sich aus dem Abstand zwischen zwei Terminen. Unter „Individuell anpassen“ kannst du die Zeiten einzeln festlegen. Ohne eigene Endzeit reicht der morgendliche Vorlauf bis zur Anhörung oder zur ersten UPP, die Anhörung bis zur ersten UPP. Für Beratung und Ergebnis sind zunächst 30 Minuten als frei änderbarer Planungswert angesetzt. '+(n?'Die Planung muss vor Prüfungsbeginn vorliegen. Vorlauf und stille Vorbereitungszeit sind hier einstellbare Puffer. Das Gespräch dauert ca. 20 Minuten, das Kolloquium 45 Minuten.':'Die Arbeiten spätestens 60 Minuten vor der ersten UPP abgeben. Pro UPP etwa 15 Minuten Vorbereitung und ca. 10 Minuten Gespräch, davon ca. 5 Minuten eigene Reflexion. Das Kolloquium dauert 60 Minuten.'),[u,k,...old(['h','S. 12, 18–20',18],['p','Folie 12'],['r','Folien 3, 11 und 17'])]],
+ time:['Zeitplan am Prüfungstag','Wähle für jede UPP die an deiner Schule vorgesehene Dauer von 45 oder 60 Minuten. Änderst du den Beginn oder die Dauer einer UPP, verschieben sich alle folgenden Zeiten. Die Vorbereitung zählt vor jedem Gespräch. Bei fünf Minuten zusätzlicher Vorbereitung beginnt die zweite UPP fünf Minuten später und das Kolloquium zehn Minuten später. Pausen ergeben sich aus dem Abstand zwischen zwei Terminen. Unter „Zeiten anpassen“ → „Noch genauer anpassen“ kannst du die Zeiten einzeln festlegen. Ohne eigene Endzeit reicht der morgendliche Vorlauf bis zur Anhörung oder zur ersten UPP, die Anhörung bis zur ersten UPP. Für Beratung und Ergebnis sind zunächst 30 Minuten als frei änderbarer Planungswert angesetzt. '+(n?'Die Planung muss vor Prüfungsbeginn vorliegen. Vorlauf und stille Vorbereitungszeit sind hier einstellbare Puffer. Das Gespräch dauert ca. 20 Minuten, das Kolloquium 45 Minuten.':'Die Arbeiten spätestens 60 Minuten vor der ersten UPP abgeben. Pro UPP etwa 15 Minuten Vorbereitung und ca. 10 Minuten Gespräch, davon ca. 5 Minuten eigene Reflexion. Das Kolloquium dauert 60 Minuten.'),[u,k,...old(['h','S. 12, 18–20',18],['p','Folie 12'],['r','Folien 3, 11 und 17'])]],
  upp:['Unterrichtspraktische Prüfungen','In Gym/Ge wird regulär in zwei Schulstufen geprüft, einmal in Sek I und einmal in Sek II. Die Schule und das Seminar müssen die Auswahl bestätigen. Eigenständige Entscheidungen, fachliche Stimmigkeit und Lernertrag sind zentral. Die Listen dienen der Vorbereitung und bilden kein Punkteschema.',[u,...old(['h','S. 16–19',16],['r','Folien 5–9'])]],
  paper:['Schriftliche Unterlagen',n?'Eine Planung pro Fach in Textform vor Beginn der Prüfung. Die Sollgrenze liegt bei fünf Seiten. Das aktuelle Format des Prüfungsamts beachten. Es gibt keine eigene Note für die Planung.':'Die schriftliche Arbeit soll zehn Seiten nicht überschreiten, mit je etwa einer Hälfte für Reihe und Stunde. Pro Seite höchstens 2.500 Zeichen mit Leerzeichen, im Fließtext mindestens 12 pt. Ausnahmen schriftlich begründen. Je Fach vier Exemplare am Prüfungstag spätestens 60 Minuten vor der ersten UPP vorlegen. Keine Vorabzusendung.',[u,...old(['h','S. 11–15',12],['p','Folien 22–25'])]],
  ai:['Quellen und Eigenständigkeit',n?'Quellen, Übernahmen und Hilfsmittel dokumentieren. Die Hinweise von Mai 2025 beziehen sich auf die frühere OVP. Für KI und das genaue Format die aktuell ausgegebenen Vorgaben des Prüfungsamts heranziehen.':'Alle übernommenen Inhalte einschließlich früherer eigener Entwürfe kenntlich machen. Bei KI-Unterstützung an der jeweiligen Stelle Tool und Prompts in einer Fußnote dokumentieren. Ursprünglichen Prompt-Dialog ausdrucken und dem Anhang beifügen. Für die Versicherung den aktuellen amtlichen Wortlaut verwenden.',[law('§§ 32, 37','§§ 36, 41'),...old(['h','S. 14–15',14],['p','Folien 10 und 25'])]],
@@ -2531,7 +2560,7 @@ function enumerate(pins,values,subs=st.subs,grid=null){
 }
 function simulation(){
  let id=JSON.stringify([modern(),st.pins.map(k=>[k,st.g[k]]),allowed('s').length,allowed('z').length]);
- if(id!==lastSimulation){cache=enumerate(st.pins,st.g);lastSimulation=id;simPage=0;exactFilter=null;if(simFilter==='exact')simFilter='goal'}
+ if(id!==lastSimulation){cache=enumerate(st.pins,st.g);lastSimulation=id;simPage=0;exactFilter=null}
  return cache
 }
 function parseC(v){let raw=String(v).trim().replace(',','.');if(!/^[1-4](\.\d{1,2})?$/.test(raw))return null;let [a,b='']=raw.split('.');let n=Number(a)*100+Number(b.padEnd(2,'0'));return n<=400?n:null}
@@ -2650,16 +2679,33 @@ function goalStats(){
  '<div class="grid mt"><div>'+counts.map((v,i)=>'<div class="barRow"><span>'+bands[i]+'</span><div class="progress"><i style="width:'+100*v/s.total+'%;background:'+['#169981','#80cbb2','#7ba0e6','#eab455','#da7681'][i]+'"></i></div><b class="tr">'+num(v)+'</b></div>').join('')+'</div><div class="stack" style="gap:10px">'+note('Jede mögliche Kombination zählt einmal. Die Verteilung ist keine Prognose deiner persönlichen Chancen.')+'<div class="actions">'+btn('goalList','Zielvarianten ansehen','grid','sm')+btn('bestList','Beste Varianten','target','sm')+'</div></div></div>'+
  '<details class="rule" id="exact"><summary>Verteilung nach Einzelnoten</summary><div class="actions">'+Array.from(s.freq,(v,c)=>v?'<button class="btn sm" data-exact="'+c+'">'+grade(c)+' <span class="muted">× '+num(v)+'</span></button>':'').join('')+(s.passed?'':'Keine Variante besteht.')+'</div></details>'
 }
+// Die Vorzeichen kodieren das Bestehen. Sortiert wird nach dem Notenwert.
+// Der Index bleibt für „Einsetzen“ und die Auflösung in Einzelnoten erhalten.
+function comboOrder(s){
+ if(s.order)return s.order;
+ const offsets=new Uint32Array(601),order=new Uint32Array(s.total);
+ for(const value of s.scores)offsets[Math.abs(value)]++;
+ for(let i=0,pos=0;i<offsets.length;i++){
+  const n=offsets[i];offsets[i]=pos;pos+=n
+ }
+ for(let i=0;i<s.total;i++)order[offsets[Math.abs(s.scores[i])]++]=i;
+ return s.order=order
+}
 function comboTable(){
- const s=simulation(),target=parseC(st.target),start=simPage*10,ks=keys();let found=0,rows='';
- for(let i=0;i<s.total;i++){
-  const c=s.scores[i];
-  if(simFilter==='goal'&&!(target&&c>0&&c<=target)||simFilter==='pass'&&c<0||simFilter==='fail'&&c>0||simFilter==='best'&&c!==s.min||simFilter==='exact'&&c!==exactFilter)continue;
+ const s=simulation(),target=parseC(st.target),start=simPage*10,ks=keys();let found=0,rows='',edge=0,nextGrade=null;
+ const order=comboOrder(s),worst=simFilter==='worst',passed=worst||simFilter==='best';
+ for(let pos=0;pos<order.length;pos++){
+  const i=order[worst?order.length-1-pos:pos],c=s.scores[i];
+  if(exactFilter!==null&&c!==exactFilter)continue;
+  if(simFilter==='goal'&&!(target&&c>0&&c<=target)||simFilter==='fail'&&c>0||passed&&c<=0)continue;
+  if(passed&&found===start+9)edge=c;
+  if(edge&&c!==edge&&!nextGrade)nextGrade={value:c,page:Math.floor(found/10)};
   if(found>=start&&found<start+10){let g=s.at(i);rows+='<tr>'+ks.map(k=>'<td>'+short(g[k])+'</td>').join('')+'<td>'+chip(c>0?grade(c):'× '+grade(-c),c>0?'good':'bad')+'</td><td class="tr"><button class="textBtn" data-variant="'+i+'">Einsetzen '+ic('right')+'</button></td></tr>'}
   found++;
  }
- return '<div class="between wrap mb"><label class="row sub">Filter <select id="comboFilter" style="width:auto">'+opts([['goal','Ziel erreicht'],['best','Beste Note'],['pass','Bestanden'],['fail','Nicht bestanden'],['all','Alle Varianten'],...(exactFilter?[['exact','Genau '+grade(exactFilter)]]:[])],simFilter)+'</select></label><span class="sub">'+num(found)+' Kombinationen</span></div>'+
- (found?'<div class="tablebox"><table class="tight"><thead><tr>'+ks.map(k=>'<th>'+esc(names()[k])+'</th>').join('')+'<th>Wert</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="between wrap"><span class="small muted">× = nicht bestanden, nur rechnerischer Wert</span><div class="paging">'+iconbtn('firstpage','Erste Seite','back','sm',start?'':'disabled')+btn('prev','Zurück','','sm',start?'':'disabled')+'<span class="small">'+num(simPage+1)+' / '+num(Math.ceil(found/10))+'</span>'+btn('next','Weiter','','sm',start+10>=found?'disabled':'')+'</div></div>':note('Keine Kombination erfüllt diesen Filter. Prüfe Zielnote und Festlegungen.'))
+ return '<div class="between wrap mb"><label class="row sub">Filter <select id="comboFilter" style="width:auto">'+opts([['goal','Zielnote'],['best','Beste Noten'],['worst','Schlechteste Noten'],['fail','Nicht bestanden'],['all','Alle Varianten']],simFilter)+'</select></label><span class="sub">'+num(found)+(found===1?' Kombination':' Kombinationen')+'</span></div>'+
+ (exactFilter!==null?'<div class="mb">'+btn('bestList','Nur '+grade(exactFilter)+' · Einschränkung aufheben','x','sm')+'</div>':'')+
+ (found?'<div class="tablebox"><table class="tight"><thead><tr>'+ks.map(k=>'<th>'+esc(names()[k])+'</th>').join('')+'<th>Wert</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="between wrap"><span class="small muted row wrap">'+(passed&&!exactFilter?(worst?'Bestanden · schlechteste zuerst':'Bestanden · beste zuerst'):simFilter==='fail'||simFilter==='all'?'× = nicht bestanden, nur rechnerischer Wert':'')+(nextGrade&&nextGrade.page>simPage+1?'<button type="button" class="textBtn" data-gradepage="'+nextGrade.page+'">Zur Note '+grade(nextGrade.value)+' '+ic('right')+'</button>':'')+'</span><div class="paging">'+iconbtn('firstpage','Erste Seite','back','sm',start?'':'disabled')+btn('prev','Zurück','','sm',start?'':'disabled')+'<span class="small">'+num(simPage+1)+' / '+num(Math.ceil(found/10))+'</span>'+btn('next','Weiter','','sm',start+10>=found?'disabled':'')+'</div></div>':note(passed&&!s.passed?'Mit diesen Festlegungen ist kein Bestehen möglich.':'Keine Kombination erfüllt diesen Filter. Prüfe Zielnote und Festlegungen.'))
 }
 function comparison(){
  const ks=keys();
@@ -2716,8 +2762,8 @@ function updateStudies(){
  })
 }
 
-function showVariants(filter){
- simPage=0;simFilter=filter;updateCombos();toggle('combos',false);scrollCard('combos')
+function showVariants(filter,exact=null){
+ simPage=0;simFilter=filter;exactFilter=exact;updateCombos();toggle('combos',false);scrollCard('combos')
 }
 function shortStudy(v){return String(v??'').trim().slice(0,4)}
 function savedStudy(s){
@@ -3142,16 +3188,16 @@ function editSchedule(){
 
 function planView(){
  let n=modern();
- const group=i=>'<div><h3 class="word">'+esc(st['f'+i])+'</h3><div class="grid">'+select('stage'+i,'Stufe',['Sek I','Sek II'])+field('class'+i,'Klasse / Kurs','text','maxlength="30" placeholder="z. B. '+(i===1?'9a':'EF')+'"')+field('room'+i,'Raum','text','maxlength="40"')+'</div><div class="mt8">'+field('theme'+i,'Thema der UPP','text','maxlength="350"')+'</div><div class="mt8">'+field('series'+i,'Reihentitel','text','maxlength="350"')+'</div></div>';
+ const group=i=>'<div><h3 class="word">'+esc(st['f'+i])+'</h3><div class="groupFields">'+select('stage'+i,'Stufe',['Sek I','Sek II'])+field('class'+i,'Klasse / Kurs','text','maxlength="30" placeholder="z. B. '+(i===1?'9a':'EF')+'"')+field('room'+i,'Raum','text','maxlength="40"')+'</div><div class="mt8">'+field('theme'+i,'Thema der UPP','text','maxlength="350"')+'</div><div class="mt8">'+field('series'+i,'Reihentitel','text','maxlength="350"')+'</div></div>';
  return '<div class="stack">'+card('dayInfo','Prüfungstermin','date','<div class="grid three">'+field('day','Prüfungstag','date','min="'+examStart(st)+'" max="'+st.end+'" aria-describedby="examPeriod"')+'<div class="field"><span id="krefeldLabel">Abgabe · ZfsL Krefeld</span><output id="krefeldDate" aria-labelledby="krefeldLabel">'+krefeldLabel()+'</output></div>'+select('order','Reihenfolge der UPP',[['1',st.f1+' zuerst'],['2',st.f2+' zuerst']])+'</div><p id="examPeriod" aria-live="polite">Prüfungszeitraum · '+examSpan()+'</p><p class="sub mt8">Die rechtliche Vorgabe verlangt die Mitteilung an das ZfsL spätestens 10 Tage vor dem Termin. Das ZfsL Krefeld verlangt die Abgabe 14 Tage davor als internen Termin. '+q('internal')+'</p>','<span id="dayBadge"></span>','cal')+
- '<div class="split half"><div class="stack">'+card('schedule','Zeiten anpassen','time','<div class="grid">'+field('time1','Beginn UPP 1','time')+uppDuration(1)+field('time2','Beginn UPP 2','time')+uppDuration(2)+field('kol','Beginn Kolloquium','time')+'<label class="field"><span>Vorbereitung je Gespräch · Min.</span><input type="number" min="0" max="120" data-key="prep" value="'+(st.prepB?'':esc(st.prep))+'" placeholder="'+(st.prepB?esc(st.prep)+' / '+esc(st.prepB):'')+'"><small id="splitPrep" '+(st.prepB?'':'hidden')+'>Getrennte Zeiten · Eine Eingabe gilt für beide Gespräche.</small></label>'+(n?field('early','Vorlauf am Morgen · Min.','number','min="1" max="300"'):'')+'</div><div class="reveal" id="scheduleNotice"><div><p role="status" id="scheduleIssue"></p></div></div>')+
- card('timetable','Tagesablauf','time','<div id="times">'+timetable()+'</div>',btn('editSchedule','Individuell anpassen','edit','sm'))+'</div><div class="stack">'+card('deadlines','Termine & Fristen','date','<div id="dead">'+deadlines()+'</div>','','list')+
+ card('groups','Lerngruppen & Themen','upp','<div class="grid">'+group(1)+group(2)+'</div><div class="mt8 flow" id="stageNote"></div>')+
+ '<div class="split half"><div class="stack">'+card('schedule','Zeiten anpassen','time','<div class="grid">'+field('time1','Beginn UPP 1','time')+uppDuration(1)+field('time2','Beginn UPP 2','time')+uppDuration(2)+field('kol','Beginn Kolloquium','time')+'<label class="field"><span>Vorbereitung je Gespräch · Min.</span><input type="number" min="0" max="120" data-key="prep" value="'+(st.prepB?'':esc(st.prep))+'" placeholder="'+(st.prepB?esc(st.prep)+' / '+esc(st.prepB):'')+'"><small id="splitPrep" '+(st.prepB?'':'hidden')+'>Getrennte Zeiten · Eine Eingabe gilt für beide Gespräche.</small></label>'+(n?field('early','Vorlauf am Morgen · Min.','number','min="1" max="300"'):'')+'</div><div class="reveal" id="scheduleNotice"><div><p role="status" id="scheduleIssue"></p></div></div>',btn('editSchedule','Noch genauer anpassen','edit','sm'))+
+ card('timetable','Tagesablauf','time','<div id="times">'+timetable()+'</div>')+'</div><div class="stack">'+card('deadlines','Termine & Fristen','date','<div id="dead">'+deadlines()+'</div>','','list')+
  card('notes','Eigene Notizen','',area('dayMemo','Organisation, Kontakte und Absprachen','Keine personenbezogenen Schülerdaten eintragen.',4))+'</div></div>'+
- card('groups','Lerngruppen & Themen','upp','<div class="grid">'+group(1)+group(2)+'</div><div class="mt8 flow" id="stageNote"></div><p class="sub mt8">UPP-Themen und Reihentitel beider Fächer beim ZfsL Krefeld abgeben · <b id="groupDue">'+krefeldLabel()+'</b> '+q('internal')+'<br>Die Themenmeldung ist verbindlich. Änderungen mit dem ZfsL klären'+(n?'.':' und vor Prüfungsbeginn didaktisch begründen.')+'</p>')+
  '<div class="actions end">'+go('learn','Zu den Checklisten')+'</div></div>'
 }
 function updatePlan(){sizeChange([$('#times'),$('#dead'),$('#stageNote'),$('#card-dayInfo .ch')],refreshPlan)}
-function refreshPlan(){displayDay();$('#krefeldDate').textContent=krefeldLabel();$('#groupDue').textContent=krefeldLabel();$('#times').innerHTML=timetable();$('#dead').innerHTML=deadlines();$('#stageNote').innerHTML=st.stage1===st.stage2?note('Beide Lerngruppen sind derselben Schulstufe zugeordnet.','warn'):''}
+function refreshPlan(){displayDay();$('#krefeldDate').textContent=krefeldLabel();$('#times').innerHTML=timetable();$('#dead').innerHTML=deadlines();$('#stageNote').innerHTML=st.stage1===st.stage2?note('Beide Lerngruppen sind derselben Schulstufe zugeordnet.','warn'):''}
 
 function checkItems(){
  let n=modern();
@@ -3286,7 +3332,7 @@ function sprintMarkup(){
  '<div class="sprintTools"><div class="sprintScores"><span>'+ic('check')+'<b id="runScore" aria-label="Punkte">0</b></span><span>'+trophy+'<b id="runBest" aria-label="Rekord">'+st.sprintBest+'</b></span><b id="sprintUB" aria-live="polite">UBs: 0/10</b></div>'+
  '<button type="button" id="sprintSound"></button><button type="button" id="runPause" hidden></button><button type="button" id="zoomSprint" aria-pressed="false"></button>'+
  '<button type="button" id="closeSprint" data-act="close" aria-label="Schließen">'+ic('x')+'</button></div></div>'+
- '<div class="sprintStage"><button type="button" class="sprintBoard" aria-keyshortcuts="Space ArrowUp ArrowDown P" aria-description="Zum Springen tippen, klicken oder die Leertaste drücken. Bei gelben Pfeilen die Taste Ducken, die rechte Maustaste oder die Pfeiltaste nach unten zum Ducken halten." aria-label="UPP-Sprint starten"><canvas width="1020" height="420" aria-hidden="true"></canvas><span class="sprintBanner" role="status" aria-live="polite"></span></button>'+
+ '<div class="sprintStage"><button type="button" class="sprintBoard" aria-keyshortcuts="Space ArrowUp ArrowDown P" aria-description="Minibosse direkt anklicken oder antippen. Zuerst Mikrofone oder Lehrkräfte treffen. Zum Springen tippen, klicken oder die Leertaste drücken. Bei gelben Pfeilen die Taste Ducken, die rechte Maustaste oder die Pfeiltaste nach unten zum Ducken halten." aria-label="UPP-Sprint starten"><canvas width="1020" height="420" aria-hidden="true"></canvas><span class="sprintBanner" role="status" aria-live="polite"></span></button>'+
  '<div class="sprintPad"><button id="jumpPad" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 11l7-7 7 7M12 4v15"/></svg>Springen</button><button type="button" id="duckPad" aria-label="Ducken, gedrückt halten"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l7 6 7-6M5 13l7 6 7-6"/></svg>Ducken</button></div>'+
  '</div></section>'
 }
@@ -3315,7 +3361,18 @@ function mountSprint(){
   {label:'Differenzierung',w:128,h:22,from:50,c:'#44224c',fill:'#793e87'}
  ];
  const controller=new AbortController(),on=(el,event,handler)=>el.addEventListener(event,handler,{signal:controller.signal});
- let mode='ready',raf=0,previous=0,clock=0,distance=0,points=0,speed=170,y=0,vy=0,objects=[],next=0,last=0,particles=[],buffer=0;
+ const firstObstacle=()=>({id:0,x:248,passed:false});
+ const runUp=.92,baseSpeed=170,bossTempo=.75;
+ let mode='ready',raf=0,previous=0,clock=0,distance=0,points=0,speed=0,y=0,vy=0,objects=[firstObstacle()],next=0,last=0,particles=[],buffer=0;
+ let idleTime=0,idleFrame=0;
+ function idle(now){
+  if(mode!=='ready'||!root.isConnected||reduce.matches)return;
+  if(now-idleFrame>=50){
+   if(idleFrame)idleTime+=Math.min(.1,(now-idleFrame)/1000);
+   idleFrame=now;draw()
+  }
+  raf=requestAnimationFrame(idle)
+ }
  let record=st.sprintBest,lostAt=0;
  const box=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)};
  function type(t,x,y,size,c){
@@ -3332,21 +3389,185 @@ function mountSprint(){
   box(x-n,y-9*n,2*n,4*n,park.light);box(x-2*n,y-7*n,n,3*n,park.light);
   box(x+n,y-5*n,2*n,3*n,park.shade);box(x,y-2*n,2*n,n,park.shade)
  }
+ // Kleine Parkkatzen. Bezugspunkt ist die Mitte zwischen den Vorderpfoten.
+ function cat(u,v,pose,coat=0,size=1,face=1,bite=0){
+  const [fur,shade,bib]=[
+   ['#f69a41','#ac4c25','#fff2c6'],['#444059','#221f36','#fff6da'],
+   ['#fff0cf','#cb793e','#fff9ec'],['#8895ab','#46455d','#f7eee2']
+  ][coat];
+  const ink='#282235',t=idleTime+clock,nap=pose==='sleep',hidden=pose==='peek';
+  if(nap)size*=.76;
+  const matrix=ctx.getTransform();
+  (nap?sleepers:catPositions).push((matrix.e+matrix.a*u)/3);
+  ctx.save();ctx.translate(Math.round(u),Math.round(v));ctx.scale(face*size,size);
+  if(!hidden){
+   box(-14,-1,22,2,'#19223842');
+   const h=nap?8:11;
+   box(-13,-h+2,15,h-2,ink);box(-11,-h,11,3,ink);
+   box(-12,-h+3,13,h-4,fur);box(-10,-h+1,9,3,fur);
+   for(const i of [-10,-6])box(i,-h+1,2,3,shade);
+   box(-6,-4,7,3,bib);
+   if(nap){
+    box(-14,-5,3,4,ink);box(-13,-3,10,3,ink);box(-13,-4,2,2,shade);box(-12,-3,8,2,shade);box(-6,-3,3,2,bib)
+   }else{
+    for(let i=0;i<9;i++){
+     const px=-14-Math.sin(i*.32)*3+Math.sin(t*3)*i*.25;
+     box(px-1,-3-i,4,3,ink);box(px,-3-i,2,2,i===8?bib:i>5?shade:fur)
+    }
+   }
+  }
+  ctx.save();ctx.translate(Math.round(bite*7),Math.round((nap?-6:hidden?-6:-10)+bite*6+(nap?.45:.6)*Math.sin(t*2.7)));
+  for(const s of [-1,1]){
+   ctx.save();ctx.scale(s,1);
+   for(let j=0;j<5;j++)box(5-j,-8+j,j+2,2,ink);
+   box(4,-5,2,3,'#ec9382');ctx.restore()
+  }
+  box(-7,-3,14,7,ink);box(-5,-5,10,10,ink);
+  box(-6,-3,12,6,fur);box(-5,-4,10,2,fur);box(-4,2,8,2,bib);box(-2,1,4,2,bib);
+  box(-1,-4,2,2,shade);
+  const closed=nap||bite>.45||Math.cos(t*2.3+coat)>.991;
+  for(const s of [-1,1]){
+   ctx.save();ctx.scale(s,1);
+   if(closed){box(2,0,3,1,ink);box(4,-1,1,1,ink)}
+   else{box(2,-2,3,3,coat===1?'#ffe777':'#fffbdd');box(2,-2,2,3,ink);box(2,-2,1,1,'#fff')}
+   box(5,2,4,1,shade);box(6,0,3,1,bib);ctx.restore()
+  }
+  box(-1,1,2,1,'#a94b4a');box(0,2,1,1,ink);
+  ctx.restore();
+  if(hidden){
+   box(-12,-2,24,7,park.shade);box(-10,-3,20,5,park.leaf);
+   box(-13,-5,6,6,park.tip);box(7,-4,6,6,park.light)
+  }
+  for(const x of [-5,1]){box(x,-3,5,3,ink);box(x+1,-3,3,2,bib)}
+  if(nap){
+   // Nur die Katze spiegeln. Die Schrift bleibt immer lesbar.
+   ctx.scale(face/size,1/size);
+   for(let i=0;i<3;i++){
+    const dx=face*(6+i*5),dy=-9-i*4.9+Math.sin(t*2-i*.95);
+    ctx.globalAlpha=.84+.16*Math.cos(t*2-i*.95);
+    type('Z',dx,dy+.9,5.4+i*.86,'#fff8dd');
+    type('Z',dx,dy,5.4+i*.86,ink)
+   }
+  }
+  ctx.restore()
+ }
+ // Einmal je Besuch auslosen. Die Positionen beziehen sich auf die Mitte der Kulisse.
+ const sleepAt=(dx,py,size,face,base='')=>({dx,py,size,face,base,pose:'sleep'});
+ const hideAt=(dx,py,base='bush',size=.88)=>({dx,py,size,face:1,base,pose:'peek'});
+ const catPlaces=new Map([
+  [campusScene,[
+   [sleepAt(-36,54,.85,1),sleepAt(37,54,.86,-1),sleepAt(-74,70,.83,1,'bench')],
+   [hideAt(-95,76),hideAt(61,56,'tree'),hideAt(-62,56,'tree')]
+  ]],
+  [lake,[
+   [sleepAt(-55,69,.81,1,'pier'),sleepAt(91,62,.81,-1,'bench'),sleepAt(-105,61,.8,1,'rock')],
+   [hideAt(-90,66,'leaves'),hideAt(68,72,'leaves'),hideAt(111,19,'tree')]
+  ]],
+  [schoolScene,[
+   [sleepAt(-26,-1,.86,1),sleepAt(79,6,.83,-1),sleepAt(-101,12,.85,1)],
+   [hideAt(-115,60,'tree',.78),hideAt(67,76),hideAt(-42,75)]
+  ]],
+  [botanical,[
+   [sleepAt(-38,32,.78,1),sleepAt(38,32,.78,-1),sleepAt(-92,63,.81,1,'planter')],
+   [hideAt(74,67,'leaves'),hideAt(-54,69,'leaves'),hideAt(108,43,'tree')]
+  ]],
+  [castle,[
+   [sleepAt(23,16,.8,-1),sleepAt(-7,70,.77,1),sleepAt(99,68,.83,-1,'barrel')],
+   [hideAt(-88,51,'tree'),hideAt(87,58,'tree',.78),hideAt(-107,75)]
+  ]],
+  [shopping,[
+   [sleepAt(-58,64,.72,1),sleepAt(56,64,.72,-1),sleepAt(-93,7,.83,1)],
+   [hideAt(-119,76,'bush',.81),hideAt(120,76,'bush',.81),hideAt(141,57,'tree')]
+  ]],
+  [tram,[
+   [sleepAt(-47,26,.8,1),sleepAt(46,28,.8,-1),sleepAt(34,49,.79,-1,'tramRoof')],
+   [hideAt(-110,75),hideAt(109,76),hideAt(-135,65,'tree',.78)]
+  ]],
+  [windmill,[
+   [sleepAt(-53,69,.85,1,'barrel'),sleepAt(63,70,.87,-1,'bench'),sleepAt(-96,69,.81,1,'sacks')],
+   [hideAt(-47,76),hideAt(85,75),hideAt(141,57,'tree')]
+  ]]
+ ]);
+ function chooseCat(scene){
+  if(scene===kebab)return null; // Die Katze an der Theke wird vom Koch gefüttert.
+  const groups=catPlaces.get(scene);
+  const options=groups[Math.random()<.5?0:1];
+  return {...options[Math.floor(Math.random()*options.length)],coat:Math.floor(Math.random()*4)}
+ }
+ function localCat(place,a){
+  if(!place)return;
+  const {dx,py,size,face,base,pose,coat}=place;
+  const u=Math.round(a)+dx+(base==='tramRoof'?tramOffset():0);
+  const wood='#754b40',warm='#d99753';
+  ctx.save();ctx.translate(u,py);
+  // Ein fester Untergrund für jeden Schlafplatz, auch am Ufer und auf der Wiese.
+  if(base==='bench'||base==='pier'){
+   for(const side of [-1,1]){
+    box(side*10-2,0,4,12,wood);box(side*10-1,2,1,9,warm)
+   }
+   box(-15,0,30,4,wood);box(-15,0,30,2,warm);
+   if(base==='pier'){
+    for(let i=-10;i<=10;i+=5)box(i,0,1,2,wood);
+    box(-18,10,9,1,'#c7f5eb');box(6,12,12,1,'#c7f5eb')
+   }
+  }else if(base==='rock'){
+   box(-13,4,26,8,'#465767');box(-10,0,19,10,'#829597');
+   box(-8,0,15,2,'#ced4b4');box(-12,5,6,3,'#b1bca9')
+  }else if(base==='planter'){
+   box(-11,1,22,13,'#a3503e');box(-9,2,18,11,'#dd7e49');
+   box(-13,0,26,4,'#773c33');box(-13,0,26,2,'#ffb876')
+  }else if(base==='barrel'){
+   box(-10,0,20,14,wood);box(-8,1,16,12,warm);
+   for(const p of [-4,3])box(p,1,1,12,wood);
+   for(const p of [2,10])box(-10,p,20,2,'#45495a')
+  }else if(base==='sacks'){
+   for(const [h,k] of [[-17,7],[1,7],[-8,0]]){
+    box(h,k+1,17,7,wood);box(h+1,k,15,6,'#ebc488');box(h+3,k+1,10,2,'#fff2c7')
+   }
+  }else if(base==='bush'){
+   box(-15,0,30,8,park.shade);box(-12,-2,24,7,park.hedge);
+   box(-16,1,6,4,park.light);box(11,-1,6,5,park.leaf)
+  }else if(base==='tree'){
+   box(-10,-2,21,6,park.deep);box(-10,3,19,2,wood);box(-5,3,13,1,warm)
+  }
+  cat(0,0,pose,coat,size,face);
+  ctx.restore()
+ }
  function campusScene(a){
   // Kleine Parkansicht mit dem gelben Haus und Walmdach.
   box(a-50,60,100,23,'#f6dc95');box(a-51,57,102,5,'#577386');box(a-48,54,96,3,'#698599');
   box(a-19,42,38,41,'#ffe5a0');box(a-19,44,3,39,'#eec576');box(a+16,44,3,39,'#eec576');
   for(let i=0;i<5;i++)box(a-22+i*3,42-i*2,44-i*6,2,i===0?'#394f61':'#526e7f');
-  box(a-8,32,16,2,'#344e5f');box(a,21,1,11,'#3b5f74');box(a+1,21,8,5,'#138b71');box(a+8,23,3,3,'#138b71');
+  box(a-8,32,16,2,'#344e5f');box(a,21,1,11,'#3b5f74');// Die Fahne bleibt am Mast fest und bewegt sich zum Saum hin stärker.
+  const wind=(idleTime+clock)*5.4;
+  for(let i=0;i<14;i++){
+   const h=i/13,phase=wind-.48*i;
+   const py=21+h*(1.9*Math.sin(phase)+.65*Math.sin(phase*.6));
+   box(a+1+i,py,1,6,Math.cos(phase)>.15?'#0c9473':'#086958');
+   box(a+1+i,py,1,1,'#52d9a1');
+   box(a+1+i,py+5,1,1,'#075853')
+  }
+  box(a-1,19,3,2,'#e4ad43');
   for(let j of [-44,-35,-26,23,32,41])for(let i of [65,75])box(a+j,i,4,6,'#679297');
   for(let j of [-13,-5,3,11])for(let i of [49,61,73]){box(a+j,i,4,7,'#fff6d8');box(a+j+1,i+1,3,5,'#4e7a86')}
   box(a-4,71,9,12,'#386070');box(a-6,81,13,2,'#a69b83');
   for(let t of [-121,-94,-62,61,99,124])tree(a+t,84,Math.abs(t)!==94)
  }
- let shoe=null,lastStep=-1;
- function footfall(){
-  if(y!==0||vy!==0||muted||!master||audio.state!=='running'||audio.currentTime-lastStep<.135)return;
-  const t=lastStep=audio.currentTime,soft=crouched();
+ let shoe=null,lastStep=-1,stepPhase=0;
+ function strideTick(dt){
+  const rate=pace(),raw=speed*rate/34;
+  // Echtzeit-Takt mit weicher Obergrenze, auch im schnellen Endloslauf.
+  const hz=raw<=6?raw:6+5*(raw-6)/(raw-1);
+  const old=Math.floor(stepPhase);
+  stepPhase+=hz*dt/rate;
+  if(Math.floor(stepPhase)!==old)footfall(hz,stepPhase%1);
+  if(stepPhase>=2)stepPhase-=2
+ }
+ function footfall(hz,phase){
+  if(y!==0||vy!==0||muted||!master||audio.state!=='running'){lastStep=-1;return}
+  const now=audio.currentTime,period=1/hz,ideal=now+.025-phase*period;
+  const expected=lastStep+period;
+  const t=lastStep=Math.max(now,Math.abs(expected-ideal)<.028?expected:ideal),soft=crouched();
   if(!shoe){
    shoe=audio.createBuffer(1,Math.ceil(audio.sampleRate*.11),audio.sampleRate);
    const data=shoe.getChannelData(0);
@@ -3354,7 +3575,7 @@ function mountSprint(){
    for(let j=0;j<data.length;j++){seed=seed*16807%2147483647;data[j]=seed/1073741824-1}
   }
   const noise=audio.createBufferSource(),filter=audio.createBiquadFilter(),v=audio.createGain();
-  noise.buffer=shoe;noise.playbackRate.value=.93+.1*Math.sin(clock*33);
+  noise.buffer=shoe;noise.playbackRate.value=.92+Math.min(.2,hz*.017)+(stepPhase<1?-.036:.036);
   filter.type='lowpass';filter.frequency.value=soft?900:1150;
   const peak=(soft?.060:.065)*(1+.09*Math.sin(clock*15));
   v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(peak,t+.005);
@@ -3642,7 +3863,21 @@ function mountSprint(){
   for(let j=0;j<3;j++){
    box(-35,28+j*5,7+j%2*3,1,cream);box(-23,28+j*5,3,1,'#ffb951')
   }
-  for(let j=0;j<3;j++){box(-37+j*7,49,6,9,['#de4f38','#fff7db','#f5a444'][j]);box(-35+j*7,46,2,3,cream)}
+  // Der Koch reicht mit der freien Hand ein Stück vom Spieß zur Schale.
+  const phase=(t+.8)%2.8;
+  const smooth=z=>{z=Math.max(0,Math.min(1,z));return z*z*(3-2*z)};
+  const offer=smooth(phase/.65)-smooth((phase-.91)/.55);
+  const drop=smooth((phase-.8)/.26);
+  const bite=(smooth((phase-1)/.32)-smooth((phase-1.95)/.35))*(.92+.08*Math.sin(phase*27));
+  const hx=-49+20*offer,hy=50-6*Math.sin(offer*2.6);
+  for(let i=0;i<=12;i++)box(-45+(hx+45)*i/12,44+(hy-44)*i/12,4,5,i<7?'#fff9e6':skin);
+  box(-35,54,13,3,'#168f8d');box(-36,53,15,2,'#87efe0');
+  if(phase<1.88){
+   const mx=phase<.8?hx:-29,my=phase<.8?hy-1:46+drop*7;
+   const w=Math.max(1,7-Math.floor(Math.max(0,phase-1.26)*11));
+   box(mx-2,my-2,w,4,'#8e351c');box(mx-2,my-2,w,2,'#ffb156')
+  }
+  cat(-19,57,'sit',2,.94,-1,bite);
   box(-122,57,119,5,ink);box(-122,57,119,2,cream);box(-115,62,105,14,red);
   for(let i=0;i<12;i++){const u=-122+i*10;box(u,10,10,8,i%2?red:cream);box(u+1,18,8,3,i%2?'#942b33':'#ffe19f')}
   box(-110,-8,95,20,ink);box(-108,-6,91,16,red);
@@ -3727,10 +3962,80 @@ function mountSprint(){
   src.connect(bp);bp.connect(amp);amp.connect(bus);
   src.start(at,randSound()*2,duration)
  }
+ // Gemeinsame Positionen für Bild und Ton, auch bei verschachtelten Skalierungen.
+ const catPositions=[],sleepers=[];
+ let purrBus=null,purrLevel=0;
+ function purring(live,now){
+  // Sanft modulierte Kehlkopfimpulse mit Atemrauschen. Je näher die Katze, desto deutlicher das Schnurren.
+  let proximity=0;
+  if(live)for(const px of sleepers){
+   const d=Math.abs(px-(x+17))/148;
+   if(d<1)proximity=Math.max(proximity,(1-d*d)**3)
+  }
+  if(!purrBus&&!proximity)return;
+  if(!purrBus){
+   const sr=audio.sampleRate,len=sr*4,b=audio.createBuffer(1,len,sr);
+   const wave=b.getChannelData(0),tau=Math.PI*2;
+   let seed=127,low=0;
+   for(let j=0;j<len;j++){
+    const t=j/sr,breath=tau*t*.5;
+    const phase=tau*25*t+1.9*Math.sin(breath)+.33*Math.sin(breath*3)+.04*Math.sin(breath*11);
+    const pulse=(.5+.5*Math.cos(phase))**2;
+    const tone=.53*Math.sin(phase*4)+.24*Math.sin(phase*5+.35)+.14*Math.sin(phase*7)+.09*Math.sin(phase*10);
+    seed=seed*16807%2147483647;
+    low+=(seed/1073741824-1-low)*(1-Math.exp(-5100/sr));
+    const breathe=.58+.34*Math.abs(Math.sin(breath))+.08*Math.sin(breath);
+    wave[j]=breathe*((.32+.68*pulse)*tone+(.12+.62*pulse)*low)
+   }
+   const source=audio.createBufferSource();
+   source.buffer=b;source.loop=true;
+   purrBus=audio.createGain();purrBus.gain.value=0;
+   source.connect(purrBus);purrBus.connect(master);source.start()
+  }
+  if(proximity!==purrLevel){
+   purrLevel=proximity;purrBus.gain.setTargetAtTime(.108*proximity,now,live?.062:.012)
+  }
+ }
+
+ let catBus=null,catX=null,nextCat=0,catEnd=0;
+ function catSound(live,now){
+  if(!live){
+   if(catBus)catBus.gain.setTargetAtTime(0,now,.012);
+   catX=null;return
+  }
+  const ear=x+17;
+  if(catX===null&&now>=nextCat){
+   const approach=catPositions.find(px=>px>ear-8&&px<=ear+56+Math.min(49,speed*pace()*.088));
+   if(approach===undefined)return;
+   nextCat=now+4.4+randSound()*4.6;
+   if(randSound()<.2)return;
+   if(!catBus){catBus=audio.createGain();catBus.gain.value=0;catBus.connect(master)}
+   catX=approach;
+   const len=.51+randSound()*.19,f=476+randSound()*94;
+   catEnd=now+len;
+   // Kurzes nasales M, offener Vokal und weich abfallender Ausklang.
+   for(const [multiple,level] of [[1,.06],[2,.024],[3,.012],[4,.005]]){
+    const osc=audio.createOscillator(),env=audio.createGain();
+    for(const [t,h] of [[0,.78],[.14,.91],[.32,1.24],[.46,1.25],[.64,1.08],[.79,.93],[1,.73]])
+     osc.frequency.linearRampToValueAtTime(f*multiple*h,now+t*len);
+    const g=env.gain;
+    for(const [t,v] of [[0,0],[.09,.2],[.24,1],[.48,.89],[.72,multiple===1?.7:.26],[.94,.09],[1,0]])
+     g.linearRampToValueAtTime(v*level,now+t*len);
+    osc.connect(env);env.connect(catBus);osc.start(now);osc.stop(catEnd+.01)
+   }
+  }
+  if(catX===null)return;
+  const closest=catPositions.reduce((a,b)=>Math.abs(a-catX)<Math.abs(b-catX)?a:b,Infinity);
+  if(now>=catEnd||Math.abs(closest-catX)>48){catBus.gain.setTargetAtTime(0,now,.04);catX=null;return}
+  catX=closest;
+  const d=(catX-ear)/83;
+  catBus.gain.setTargetAtTime(.697/(1+d*d),now,.036)
+ }
  function ambience(){
   const live=mode==='running'&&!muted&&audio?.state==='running';
   if(!spaces){if(!live)return;makeSpaces()}
   const now=audio.currentTime,travel=reduce.matches?0:distance*.249;
+  catSound(live,now);purring(live,now);
   const nearest=Math.round(travel/W),bossX=bossPosition();
   const near=(offset,range)=>Math.max(0,1-Math.abs(offset)/range)**2;
   for(const [scene,data] of spaces){
@@ -3801,9 +4106,12 @@ function mountSprint(){
  }
  // Bild und Geräusche greifen auf dieselbe Folge zu. Haus Schönwasser bleibt etwas häufiger.
  const places=[campusScene,campusScene,lake,botanical,castle,kebab,shopping,tram,windmill,schoolScene];
- const route=[],remaining=[];
+ const route=[],remaining=[],parkCats=[];
+ function addScene(scene){
+  route.push(scene);parkCats.push(chooseCat(scene))
+ }
  function resetRoute(){
-  route.length=0;route.push(campusScene);
+  route.length=parkCats.length=0;addScene(campusScene);
   remaining.splice(0,remaining.length,...places.slice(1))
  }
  function sceneAt(index){
@@ -3815,14 +4123,14 @@ function mountSprint(){
    const forceHouse=remaining.length===4&&remaining.filter(f=>f===campusScene).length===2;
    const options=remaining.filter(f=>!recent.includes(f)&&(!forceHouse||f===campusScene));
    const choice=options[Math.floor(Math.random()*options.length)];
-   route.push(choice);remaining.splice(remaining.indexOf(choice),1)
+   addScene(choice);remaining.splice(remaining.indexOf(choice),1)
   }
   return route[index]
  }
  resetRoute();
  const pool={ground:[],high:[],low:[]};
  catalog.forEach((a,i)=>pool[a.low?'low':a.air?'high':'ground'].push(i));
- let wave=0,bossAt=-Infinity,bags={},duckHeld=false;
+ let wave=0,bags={},duckHeld=false;
  const crouched=()=>duckHeld&&y===0;
  const duckSources=new Set();
  function holdDuck(pressed,source='key'){
@@ -3850,6 +4158,7 @@ function mountSprint(){
   box(-20,70,42,3,'#c39870');box(-21,74,45,2,'#81634d');box(-11,67,2,13,'#79614d');box(13,67,2,13,'#79614d');
   tree(-88,78,true);tree(87,79,false);ctx.restore()
  }
+ function tramOffset(){return Math.round(Math.sin(clock*.55)*31)}
  function tram(a){
   ctx.save();ctx.translate(Math.round(a),0);
   for(let i=0;i<6;i++){
@@ -3859,7 +4168,7 @@ function mountSprint(){
   }
   box(-96,41,192,1,'#52677a');box(-82,37,2,44,'#52677a');box(82,37,2,44,'#52677a');
   box(-103,78,206,2,'#586570');
-  const tx=Math.round(Math.sin(clock*.55)*31);ctx.translate(tx,0);
+  ctx.translate(tramOffset(),0);
   for(let i=0;i<6;i++){box(-16-i,41+i,2,2,'#455467');box(-21+i,46+i,2,2,'#455467')}
   for(let i=0;i<2;i++){
    const u=-59+i*59;box(u+5,73,11,6,'#374d5a');box(u+39,73,11,6,'#374d5a');
@@ -3879,7 +4188,7 @@ function mountSprint(){
   box(-3,-3,6,6,'#5c4d48');ctx.restore()
  }
  const soundButton=$('#sprintSound'),ubDisplay=$('#sprintUB');
- let audio=null,master=null,muted=!!st.sprintMuted,ubCount=0,awardTime=-10,examBoss=false;
+ let audio=null,master=null,muted=!!st.sprintMuted,ubCount=0,awardTime=-10,bossKind=0;
  function soundLabel(){
   soundButton.innerHTML='<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z '+(muted?'M16 9l6 6m0-6-6 6':'M16 8q4 4 0 8m3-11q7 7 0 14')+'"/></svg>';
   soundButton.setAttribute('aria-label',muted?'Ton einschalten':'Ton ausschalten');
@@ -3957,6 +4266,10 @@ function mountSprint(){
    o.connect(v);v.connect(master);o.start(t);o.stop(t+len+.01)
   }
   switch(event){
+   case 'strike':sweep(620,140,.09,.22,'triangle');sweep(146,56,.14,.27);break;
+   case 'break':sweep(430,73,.21,.25,'triangle');sweep(1080,180,.14,.125,'square',.045);break;
+   case 'guard':sweep(850,760,.17,.1);sweep(1350,1200,.12,.08);break;
+   case 'defeat':sweep(249,42,.61,.36,'triangle');sweep(130,34,.5,.3,'sine',.065);sweep(645,59,.29,.12,'sawtooth',.085);break;
    case 'jump':sweep(315,1070,.21,.23,'triangle');break;
    case 'duck':sweep(260,62,.13,.2,'triangle');break;
    case 'point':sweep(990,1440,.095,.105);break;
@@ -3973,11 +4286,203 @@ function mountSprint(){
   if(!muted){unlock();fx('point')}
   if(mode==='running')board.focus({preventScroll:true})
  });
+ // Ein Kampf pro 15er-Marke. Kampfuhr in Echtzeit, Hindernisse weiter in Spielzeit.
+ const bossNames=['Entwurf','Kolloquium','Gutachten'];
+ let fight=null,blast=null,combatMarks=[],runClock=0;
+ const spentTargets=[];
+ const clamp01=v=>Math.max(0,Math.min(1,v));
+ function encounter(rate=pace()){
+  spentTargets.length=0;
+  const waveNo=points/15,cycle=Math.floor((waveNo-1)/3);
+  bossKind=(waveNo-1)%3;
+  // Eine gemeinsame Lebenskurve. Die zweite Stufe ist durch 3, die dritte durch 8 teilbar.
+  const startHP=12+8*cycle;
+  const max=[startHP,3*Math.ceil((startHP+1)/3),startHP+4][bossKind];
+  const count=[0,2,6][bossKind],armMax=count?max/(count===2?3:8):0;
+  fight={max,hp:max,armMax,arms:Array(count).fill(armMax),age:0,anim:0,
+   speed,rate:rate*bossTempo,normalRate:rate,hit:0,target:-1,block:0,delay:0,flash:0};
+  if(bossKind===2)nextReports();
+  lastShade=0;board.setAttribute('aria-label',bossNames[bossKind]+' direkt anklicken oder antippen. Sonst springen.')
+ }
+ const guarded=()=>fight?.arms.some(v=>v>0);
+ const vulnerable=()=>fight&&fight.age>=1;
+ function tickFight(sec){
+  for(const z of spentTargets)z.left-=sec;
+  while(spentTargets.length&&spentTargets[0].left<=0)spentTargets.shift();
+  if(blast){blast.age+=sec;if(blast.age>=.65)blast=null}
+  for(const p of combatMarks){p.age+=sec}
+  combatMarks=combatMarks.filter(p=>p.age<p.life);
+  if(!fight)return;
+  fight.age+=sec;
+  for(const k of ['hit','block','delay','flash'])fight[k]=Math.max(0,fight[k]-sec);
+  if(!fight.delay)fight.anim+=sec;
+ }
+ function layout(){
+  const k=bossKind;
+  // Reserve für die Laufbahn. Besonders im Querformat sind alle sechs Hände im Bild.
+  const scale=Math.min([1.13,1.14,.86][k],(52-top)/[102,105,117][k]);
+  const startY=top+6+scale*[11,12,27][k];
+  const cy=startY+Math.max(0,-top-75)*.47;
+  const left=[244,238,224][k];
+  const amount=fight?clamp01(fight.age):1;
+  const enter=reduce.matches?0:(1-amount)**2;
+  const cx=left+(W+[90,84,140][k]*scale-left)*enter;
+  const t=(fight||blast)?.anim||0;
+  const bob=Math.round(k===2?1.7*Math.sin(t*3):3*Math.sin(t*(k?4:6)));
+  return {cx,cy,scale,t,bob}
+ }
+ function bossPosition(){return fight||blast?layout().cx:Infinity}
+ function shadeAt(){return fight?clamp01(fight.age*2.5):blast?1-clamp01(blast.age/.62):0}
+ function handAt(i,t){
+  const j=i%3,s=i<3?-1:1,phase=i*2.35+t*3.4;
+  const u=s*([63,106,68][j]+Math.round(3*Math.sin(phase))),v=[10,34,64][j]+Math.round(2*Math.cos(phase));
+  return {u,v,phase,s}
+ }
+ function targetAt(px,py,touch=false,ghost=null){
+  if(!fight&&!ghost)return null;
+  const arms=ghost?ghost.arms:fight.arms;
+  const {cx,cy,scale,t,bob}=ghost?.pose||layout(),u=(px-cx)/scale,v=(py-cy)/scale-bob;
+  const slack=touch?7:2;
+  if(bossKind===1){
+   const i=u<0?0:1,d=Math.abs(u);
+   if(arms[i]&&((d>=52-slack&&d<=73+slack&&v>=10-slack&&v<=60+slack)||
+    (d>=48&&d<=65&&v>=52&&v<=61)))return i
+  }
+  if(bossKind===2){
+   let closest=null,dist=Infinity;
+   for(let i=0;i<6;i++)if(arms[i]){
+    const {u:h,v:k}=handAt(i,t),dx=Math.abs(u-h),dy=v-k;
+    if(dx<=20+slack&&dy>=-33-slack&&dy<=19+slack&&dx*dx+dy*dy<dist){
+     closest=i;dist=dx*dx+dy*dy
+    }
+   }
+   if(closest!==null)return closest;
+   // Auch die sichtbaren Ärmel sind Teil des jeweiligen Arms.
+   if(Math.abs(u)>40)for(let i=0;i<6;i++)if(arms[i]){
+    const {u:h,v:k,phase,s}=handAt(i,t),j=i%3;
+    const ex=s*[49,72,48][j],ey=[35,46,76][j]+Math.round(2*Math.sin(phase));
+    const onLine=(a,b,c,d)=>{
+     const dx=c-a,dy=d-b,l=clamp01(((u-a)*dx+(v-b)*dy)/(dx*dx+dy*dy||1));
+     return Math.hypot(u-a-l*dx,v-b-l*dy)<8+slack
+    };
+    if(onLine(s*31,45+j*5,ex,ey)||onLine(ex,ey,h,k+8))return i
+   }
+  }
+  const inBody=[Math.abs(u)<=54+slack&&v>=-5-slack&&v<=85+slack,
+   (Math.abs(u)<=50+slack&&v>=-4-slack&&v<=72+slack)||(v>=71&&v<89&&u>=-32&&u<=-9),
+   Math.abs(u)<=40+slack&&v>=-5-slack&&v<=81+slack][bossKind];
+  return inBody?-1:null
+ }
+ function giveUB(){
+  if(ubCount===10)return;
+  ubCount+=2;awardTime=clock;
+  ubDisplay.textContent='UBs: '+ubCount+'/10';ubDisplay.classList.toggle('allUB',ubCount===10);
+  if(!reduce.matches)ubDisplay.animate([{transform:'scale(1.13)',background:'#ffe083'},{transform:'scale(1)'}],{duration:680});
+  fx('ub')
+ }
+ function strike(i,px,py){
+  if(mode!=='running'||!vulnerable())return;
+  if(i<0&&guarded()){
+   fight.block=.32;fx('guard');return
+  }
+  if(i>=0&&!fight.arms[i])return;
+  fight.hit=.155;fight.delay=.046;fight.target=i;
+  const broke=i>=0&&--fight.arms[i]===0;
+  // Alte Trefferflächen kurz an der Stelle der Zerstörung halten, auch für schnelle Doppeltipps.
+  if(broke||fight.hp===1)spentTargets.push({i,pose:layout(),arms:fight.arms.map((_,k)=>k===i),left:.34,px,py});
+  if(broke&&!guarded())fight.flash=.55;
+  fight.hp--;
+  fx(broke?'break':'strike');
+  if(!reduce.matches)combatMarks.push({px,py,age:0,life:broke?.34:.2,broke});
+  if(fight.hp===0){
+   const {cx,cy,scale}=layout();
+   blast={anim:fight.anim,arms:fight.arms,rate:fight.rate,age:0};fight=null;
+   board.style.cursor='';board.setAttribute('aria-label','Springen');
+   burst(cx,cy+35*scale,34);
+   fx('defeat');giveUB()
+  }
+ }
+ function hitPointer(e){
+  const rect=canvas.getBoundingClientRect();
+  const px=(e.clientX-rect.left)*W/rect.width,py=top+(e.clientY-rect.top)*H/rect.height;
+  const touch=e.pointerType!=='mouse'&&e.type!=='mousedown';
+  const i=targetAt(px,py,touch);
+  for(const z of spentTargets){
+   if(Math.hypot(px-z.px,py-z.py)<(touch?6:3))return true;
+   if((i===null||i===-1)&&targetAt(px,py,touch,z)===z.i)return true
+  }
+  if(i===null)return false;
+  strike(i,px,py);return true
+ }
+ function partBar(x,y,i,w){
+  if(!vulnerable())return;
+  const hp=fight.arms[i],lit=fight.target===i&&fight.hit>0;
+  box(x-w/2-1,y-1,w+2,5,'#251935');box(x-w/2,y,w,3,'#75445c');
+  box(x-w/2,y,w*hp/fight.armMax,3,lit?'#fff':'#ffce54')
+ }
+ function drawBoss(){
+  const {cx,cy,scale,t,bob}=layout();
+  const b=fight||blast;
+  const fall=blast?clamp01(blast.age/.5):0;
+  const shake=reduce.matches?0:(fight?.hit||0)/.155;
+  ctx.save();
+  if(blast){
+   ctx.globalAlpha=1-fall;
+   if(!reduce.matches){ctx.translate(cx,cy+37*scale);ctx.rotate(fall*.3);ctx.scale(1-fall*.55,1-fall*.55);ctx.translate(-cx,-cy-37*scale)}
+  }
+  ctx.translate(cx+2.25*shake*Math.sin(shake*13),cy-1.6*shake);ctx.scale(scale,scale);
+  [evilPlan,colloquium,gutachten][bossKind](0);
+  ctx.translate(0,bob);
+  if(vulnerable()){
+   if(bossKind===1)for(let i=0;i<2;i++)if(b.arms[i])partBar(i?62:-62,42,i,21);
+   if(bossKind===2)for(let i=0;i<6;i++)if(b.arms[i]){
+    const p=handAt(i,t);partBar(p.u,p.v+14,i,26)
+   }
+   if(guarded()){
+    const color=b.block?'#ff8b79':'#ffe19b',dy=bossKind===1?36:39;
+    ctx.save();ctx.translate(0,dy);if(b.block&&!reduce.matches)ctx.scale(1.18,1.18);
+    box(-6,-9,12,9,'#292039');box(-4,-7,8,7,color);box(-2,-5,4,5,'#292039');
+    box(-8,-2,16,12,'#292039');box(-6,0,12,8,color);box(-1,2,2,4,'#292039');ctx.restore()
+   }
+   if(b.flash>0||b.target===-1&&b.hit>0){
+    const w=[49,49,39][bossKind],h=[82,69,80][bossKind];
+    ctx.globalAlpha=b.flash>0?b.flash*.88:b.hit*1.95;
+    box(-w,1,2*w,h,'#fff6b8')
+   }
+  }
+  ctx.restore();
+ }
+ function drawFightUI(){
+  for(const p of combatMarks){
+   const u=p.age/p.life;
+   for(let j=0;j<8;j++){
+    const a=j*Math.PI/4,d=4+u*(p.broke?28:12);
+    box(p.px+Math.cos(a)*d-1,p.py+Math.sin(a)*d-1,3,3,j%2?'#ffb62f':'#fffad1')
+   }
+  }
+  if(!fight||(!vulnerable()&&mode!=='over'))return;
+  const b=fight,n=b.arms.filter(Boolean).length;
+  const hint=mode==='over'?(b.hp===1?'1 Treffer fehlte':b.hp+' Treffer fehlten'):n?(bossKind===1?'Mikros':'Hände')+' treffen · '+n:(touchPlay?'Körper antippen':'Körper anklicken');
+  ctx.save();ctx.translate(5,top+4);
+  const w=112;
+  box(2,0,w-4,31,'#211832');box(0,2,w,27,'#211832');box(2,31,w-4,1,'#ffffff70');
+  box(5,5,8,3,'#ff7789');box(6,4,2,1,'#ff7789');box(10,4,2,1,'#ff7789');
+  box(6,8,6,1,'#ff7789');box(7,9,4,1,'#ff7789');box(8,10,2,1,'#ff7789');
+  type(bossNames[bossKind],45,7,9.7,'#fff');
+  type(b.hp+'/'+b.max,92,7,b.max>=100?7.4:9,'#ffe9cc');
+  box(5,13,102,5,'#63415a');
+  const hpWidth=102*b.hp/b.max;
+  box(5,13,hpWidth,5,b.hit?'#ffad82':'#f65371');box(5,13,hpWidth,1,'#ffb398');
+  type(hint,56,24.5,9.5,mode==='over'?'#ffdeaa':b.block?'#ff9585':n?'#ffdc7f':'#a2ffe3');
+  ctx.restore()
+ }
  function colloquium(a){
+  const {anim:t,arms}=fight||blast;
   const dark='#271d4b',violet='#67389d',light='#b378eb',mint='#85ffec';
-  ctx.save();ctx.translate(Math.round(a),Math.round(3*Math.sin(clock*4)));
+  ctx.save();ctx.translate(Math.round(a),Math.round(3*Math.sin(t*4)));
   // Riesige Sprechblase mit Mikrofonen und einem schnappenden Mund.
   for(const s of [-1,1]){
+   if(!arms[s===1?1:0])continue;
    ctx.save();ctx.scale(s,1);
    box(43,54,23,6,dark);box(59,29,6,30,dark);
    box(54,16,16,21,dark);box(57,13,10,26,dark);box(57,17,10,15,'#99a5c9');
@@ -3993,22 +4498,20 @@ function mountSprint(){
    for(let i=0;i<7;i++)box(6+i*4,25-i,5,5,dark);ctx.restore()
   }
   box(-30,43,60,19,dark);
-  for(let i=0;i<11;i++){const h=3+Math.round((11)*(1+Math.sin(i*1.6+clock*11))/2);box(-26+i*5,53-h/2,3,h,mint)}
-  type('!?',-67,4+Math.sin(clock*5)*4,16,'#fff5b4');type('?!',67,4-Math.sin(clock*5)*4,16,'#fff5b4');
+  for(let i=0;i<11;i++){const h=3+Math.round((11)*(1+Math.sin(i*1.6+t*11))/2);box(-26+i*5,53-h/2,3,h,mint)}
+  if(arms[0])type('!?',-67,4+Math.sin(t*5)*4,16,'#fff5b4');if(arms[1])type('?!',67,4-Math.sin(t*5)*4,16,'#fff5b4');
   ctx.restore()
  }
  function visitors(){
   if(mode==='ready')return;
-  const age=clock-awardTime,done=age<.85;
-  if(!done&&(points>=75||points%15!==14||!objects.length))return;
-  const target=objects.find(o=>!o.passed);
-  if(!done&&!target)return;
-  const t=done?1:Math.max(0,Math.min(1,1-(target.x+catalog[target.id].w-x-4)/(W+16+catalog[target.id].w-x-4)));
-  const base=done?ubCount-1:ubCount+1;
+  const age=clock-awardTime;
+  if(age<0||age>=1.55)return;
+  const t=reduce.matches?1:1-(1-clamp01(age/.62))**3;
+  const base=ubCount-1;
   ctx.save();
-  if(done)ctx.globalAlpha=Math.max(0,1-Math.max(0,age-.45)/.4);
+  ctx.globalAlpha=clamp01((1.55-age)/.48);
   for(let i=0;i<2;i++){
-   const px=Math.round(390-337*t+(i-.5)*53),py=Math.round(top+16+Math.sin(clock*6+i)*1.5-(done?age*16:0));
+   const px=Math.round(390-325*t+(i-.5)*53),py=Math.round(top+16+Math.sin(clock*6+i)*1.5-(reduce.matches?0:Math.max(0,age-1)*21));
    ctx.save();ctx.translate(px,py);
    for(let s of [-1,1]){
     ctx.save();ctx.scale(s,1);const f=Math.round(Math.sin(clock*13)*2);
@@ -4021,8 +4524,9 @@ function mountSprint(){
   ctx.restore()
  }
  function evilPlan(a){
-  ctx.save();ctx.translate(Math.round(a),Math.round(3*Math.sin(clock*6)));
-  const ink='#392443',ha=Math.sin(clock*10);
+  const t=(fight||blast).anim;
+  ctx.save();ctx.translate(Math.round(a),Math.round(3*Math.sin(t*6)));
+  const ink='#392443',ha=Math.sin(t*10);
   box(-49,3,92,82,ink);box(-42,-3,92,85,ink);box(-38,1,84,81,'#fcdfa4');
   box(29,1,17,17,'#e58360');for(let i=0;i<9;i++)box(29+i*2,1,2,i*2,'#73445e');
   type('ENTWURF',-4,14,11,ink);
@@ -4037,6 +4541,81 @@ function mountSprint(){
   box(-23,50,48,h,ink);box(-29,46,7,9,ink);box(25,46,7,9,ink);
   for(let i=0;i<6;i++)box(-21+i*8,50,6,i===0||i===5?7:4,'#fff');
   box(-12,48+h,25,4,'#de4e61');
+  ctx.restore()
+ }
+ // Sechs Lehrkräfte, zwei beim Auftritt gezogene Noten pro Hand.
+ let reports=[];
+ function nextReports(){
+  reports=Array.from({length:6},()=>[2+Math.floor(Math.random()*4),2+Math.floor(Math.random()*4)])
+ }
+ function gutachten(a){
+  const ink='#241736',green='#136762',mint='#55ceb0',paper='#ffe6b4',rim='#c26952',{anim:t,arms}=fight||blast;
+  ctx.save();ctx.translate(Math.round(a),Math.round(1.7*Math.sin(t*3)));
+  const hands=[];
+  for(let i=0;i<6;i++){
+   if(!arms[i])continue;
+   const j=i%3,{u,v,phase,s}=handAt(i,t);
+   hands[i]={u,v,phase,s};
+   // Ärmel, Manschetten und Knöpfe
+   const elbow=s*[49,72,48][j],ey=[35,46,76][j]+Math.round(2*Math.sin(phase));
+   for(const [w,c] of [[15,ink],[10,green],[3,mint]]){
+    ctx.beginPath();ctx.moveTo(s*31,45+j*5);ctx.lineTo(elbow,ey);ctx.lineTo(u,v+8);
+    ctx.lineJoin='round';ctx.lineWidth=w;ctx.strokeStyle=c;ctx.stroke()
+   }
+  }
+  for(let i=0;i<hands.length;i++){
+   if(!hands[i])continue;
+   const {u,v,phase,s}=hands[i];
+   const skin=['#ffc589','#bd715c','#e6946d','#f9b687','#d18764','#fccea2'][i];
+   ctx.save();ctx.translate(u,v);
+   box(-8,10,16,8,ink);box(-6,11,12,5,'#fff3cd');box(-2,12,4,3,rim);
+   // Der Handballen trägt das Gesicht, der Daumen zeigt nach außen.
+   for(let f=0;f<4;f++){
+    const dx=f*6-12,h=[7,10,9,6][f]+Math.round(1.2*Math.sin(phase+f));
+    box(dx,-7-h,7,h+6,ink);box(dx+2,-5-h,3,h+4,skin)
+   }
+   for(let j=0;j<5;j++)box(s*(11+j)-3,4-j*2,8,7,ink);
+   for(let j=0;j<5;j++)box(s*(11+j)-1,4-j*2,4,5,skin);
+   box(-13,-8,26,17,ink);box(-10,-5,20,17,ink);
+   box(-11,-7,22,14,skin);box(-8,6,16,4,skin);
+   for(const side of [-1,1]){
+    ctx.save();ctx.scale(side,1);
+    if(i%3===0)box(0,-4,10,8,ink);
+    box(1,-3,8,5,'#fffbd9');box(2,-2,3,4,'#a1203d');
+    for(let n=0;n<4;n++)box(1+n*2,-3-n,3,3,ink);
+    box(2,5,4,2,ink);box(5,6,2,2,ink);
+    if(i%3===2)box(3,4,6,2,'#633340');
+    ctx.restore()
+   }
+   box(-3,4,6,2,ink);
+   // Jede Lehrkraft bewegt ihr Notenpaar gemeinsam. 18 Einheiten Mitte zu Mitte, 4 frei.
+   const dy=-24+Math.round(1.6*Math.sin(phase*1.35));
+   for(let n=0;n<2;n++){
+    const dx=n?9:-9;
+    const grade=reports[i][n];
+    box(dx-7,dy-7,14,14,ink);box(dx-5,dy-5,10,10,grade>=4?'#ff8b83':'#ffe691');
+    type(grade,dx,dy+.5,10,ink)
+   }
+   ctx.restore()
+  }
+  // Riesiges Klemmbrett mit grimmigem Blick und gezacktem Papierrand.
+  box(-40,0,80,81,ink);box(-37,3,74,75,green);box(-35,4,70,3,mint);
+  box(-33,8,66,66,ink);box(-31,10,62,62,paper);
+  box(-16,-5,32,17,ink);box(-12,-2,24,10,'#97b3b6');box(-4,0,8,4,ink);
+  type('GUTACHTEN',0,20,9.3,'#692443');
+  for(const s of [-1,1]){
+   ctx.save();ctx.scale(s,1);
+   box(4,32,23,12,ink);box(7,34,17,7,'#e63443');box(10,34,5,7,'#fff4ab');
+   for(let j=0;j<7;j++)box(3+j*3,33-j,6,4,ink);
+   ctx.restore()
+  }
+  const h=12+Math.round(2*Math.sin(t*9));
+  box(-24,48,48,h+4,ink);
+  for(let j=0;j<8;j++){
+   box(-22+j*5.6,48,4,3+j%2*3,'#fffceb');
+   box(-22+j*5.6,48+h,4,4,'#fffceb')
+  }
+  box(-22,67,44,2,rim);
   ctx.restore()
  }
  function backdrop(){
@@ -4065,10 +4644,14 @@ function mountSprint(){
   for(let k=base-1;k<=base+1;k++){
    const a=170+k*340-travel;
    if(a< -149||a>W+149)continue;
-   sceneAt(k)?.(a);
-   tree(a-135,85,false);tree(a+141,85,true)
+   const scene=sceneAt(k);scene?.(a);
+   tree(a-135,85,false);tree(a+141,85,true);
+   localCat(parkCats[k],a)
   }
-  if(danger){ctx.globalAlpha=danger*.35;box(0,top,W,H,'#492353');ctx.globalAlpha=1;(examBoss?colloquium:evilPlan)(villain)}
+  if(danger){
+   ctx.globalAlpha=danger*.35;box(0,top,W,H,'#492353');ctx.globalAlpha=1;
+   drawBoss()
+  }
   for(let i=0;i<13;i++){
    const r=i*32-(drift*.38)%32;
    box(r,83,29,6,park.hedge);box(r+5,79,15,5,park.tip);box(r+17,81,8,5,park.tip)
@@ -4092,7 +4675,7 @@ function mountSprint(){
   }
  }
  function runner(){
-  const j=Math.round(floor-y),step=mode==='running'&&y===0?Math.floor(clock*10)%2:0;
+  const j=Math.round(floor-y),step=y===0?Math.floor(stepPhase):0;
   box(x+3,floor-1,27,2,'#1c534660');
   if(crouched()){
    // Beine anwinkeln, Kopf einziehen und den Schal flach nach hinten wehen lassen.
@@ -4115,7 +4698,7 @@ function mountSprint(){
   const c='#103b45';
   box(-6,j-20,11,4,'#ed7556');box(-10,j-22-step*2,6,4,'#ff9068');
   for(let f of [0,1]){
-   const k=f?20:5,off=(f===step?1:0)*(y>0?5:3);
+   const k=f?20:5,off=f!==step?0:y>0?5:Math.min(3,Math.floor(distance/2));
    box(k,j-8-off,6,6,c);box(k,j-4-off,11,4,c);box(k+2,j-4-off,7,2,'#ffce5c')
   }
   box(0,j-35,34,29,c);box(2,j-33,30,25,'#067765');box(2,j-33,30,2,'#33c7a6');
@@ -4248,22 +4831,27 @@ function mountSprint(){
   ctx.restore()
  }
  function draw(){
-  backdrop();
-  if(mode==='ready')obstacle({id:0,x:248});else objects.forEach(obstacle);
+  sleepers.length=catPositions.length=0;backdrop();
+  for(const o of objects){
+   if(fight&&catalog[o.id].air)ctx.globalAlpha=1-.29*clamp01((o.x-92)/48);
+   obstacle(o);ctx.globalAlpha=1
+  }
   for(const p of particles)box(p.x,p.y,3,3,p.c);
-  runner();visitors()
+  runner();visitors();drawFightUI()
  }
  function burst(px,py,n){
   if(reduce.matches)return;
   for(let i=0;i<n;i++)particles.push({x:px,y:py,vx:Math.random()*110-75,vy:-Math.random()*95-19,t:.25+Math.random()*.32,c:['#ffe480','#fff','#118171','#ff8666'][i%4]})
  }
  function state(m){
-  if(m!=='running'){fadeSignals();clearPad()}
-  mode=m;root.dataset.mode=m;ambience();
+  if(m!=='running'){lastStep=-1;fadeSignals();clearPad();board.style.cursor=''}
+  mode=m;root.dataset.mode=m;
+  root.classList.toggle('bossStop',!!fight&&(m==='over'||m==='paused'));
+  ambience();
   action.hidden=!['running','paused'].includes(m);
   action.setAttribute('aria-label',m==='running'?'Pause (P)':'Weiter (P)');
   action.innerHTML=ic(m==='running'?'pause':'play');
-  board.setAttribute('aria-label',m==='running'?'Springen':m==='paused'?'Weiterspielen':m==='over'?'Noch einmal spielen':'UPP-Sprint starten');
+  board.setAttribute('aria-label',m==='running'?(fight?bossNames[bossKind]+' direkt anklicken oder antippen. Sonst springen.':'Springen'):m==='paused'?'Weiterspielen':m==='over'?(fight?bossNames[bossKind]+', '+fight.hp+' von '+fight.max+' Lebenspunkten übrig. ':'')+'Noch einmal spielen':'UPP-Sprint starten');
   banner.innerHTML=m==='over'?ic('reset')+(points>record?'Rekord! ':'')+points+(points===1?' Punkt':' Punkte')+' · Nochmal':m==='paused'?ic('play')+'Weiter':m==='ready'?ic('play')+'Start':'';
   if(m!=='running')cancelAnimationFrame(raf);
   draw()
@@ -4271,10 +4859,12 @@ function mountSprint(){
  function start(){
   if(mode==='over'&&performance.now()-lostAt<280)return;
   unlock();
+  cancelAnimationFrame(raf);
   if(mode!=='paused'){
-   resetRoute();ubCount=0;awardTime=-10;examBoss=false;ubDisplay.textContent='UBs: 0/10';ubDisplay.classList.remove('allUB');fx('start');
-   y=vy=clock=distance=points=buffer=0;speed=170;score.textContent='0';record=st.sprintBest;particles=[];
-   objects=[{id:0,x:W+16,passed:false}];last=0;wave=0;bossAt=-Infinity;lastShade=0;bags={};duckSources.clear();duckHeld=false;next=1.86
+   if(mode!=='ready'){objects=[firstObstacle()];resetRoute()}
+   ubCount=0;awardTime=-10;bossKind=0;ubDisplay.textContent='UBs: 0/10';ubDisplay.classList.remove('allUB');fx('start');
+   lastStep=-1;stepPhase=0;y=vy=clock=distance=points=buffer=0;speed=0;score.textContent='0';record=st.sprintBest;particles=[];
+   last=0;wave=0;fight=blast=null;combatMarks=[];spentTargets.length=0;runClock=0;catX=null;sleepers.length=catPositions.length=0;nextCat=0;lastShade=0;board.style.cursor='';bags={};duckSources.clear();duckHeld=false;next=1.86-(W+16-objects[0].x)/baseSpeed+runUp/2
   }
   state('running');board.focus({preventScroll:true});previous=performance.now();raf=requestAnimationFrame(frame)
  }
@@ -4283,7 +4873,19 @@ function mountSprint(){
   if(y===0){vy=244;fx('jump');burst(x+6,floor-2,5)}else if(vy<0&&y<15)buffer=.085
  }
  // Zeitfaktor für die gesamte Physik, damit Sprünge auch bei hohem Tempo zu den Abständen passen.
- function pace(){return (1+.66*Math.log1p(Math.max(0,points-20)/40))*(1+.09*(1-Math.exp(-Math.max(0,points-74)/10)))}
+ function normalPace(){
+  return (1+.61*Math.log1p(Math.max(0,points-20)/40))*(1+.08*(1-Math.exp(-Math.max(0,points-74)/10)))
+ }
+ function pace(){
+  // Dieselbe Zeitlupe für Lauf, Sprünge und Hindernisse. Die Sprungweite bleibt erhalten.
+  if(fight)return fight.rate;
+  const normal=normalPace();
+  if(!blast)return normal;
+  const f=clamp01(blast.age/.65);
+  return blast.rate+(normal-blast.rate)*f*f*(3-2*f)
+ }
+ // In der Spielwelt bleiben die Abstände auch während der Zeitlupe gleich.
+ function spacingPace(){return fight?fight.normalRate:normalPace()}
  function followChance(score){
   return score>=75?.60:score>=31?.40:score>=11?.20:0
  }
@@ -4291,17 +4893,22 @@ function mountSprint(){
   // Ab der Hinterkante zählen. Die Trefferboxen beanspruchen zusammen 20 Pixel.
   // Der höchste Bodenblock braucht beim Aufstieg knapp 0,14 s Spielzeit.
   const clearance=score<50?.455:score<100?.43:.413;
-  const airTime=Math.max(clearance,.15+.15*pace());
+  const airTime=Math.max(clearance,.15+.15*spacingPace());
   return (width+20)/speed+airTime+Math.random()*.022
  }
  function step(dt){
-  const stride=Math.floor(clock*5);clock+=dt;speed=Math.min(275,170+points*5+clock*.33);distance+=speed*dt;
+  clock+=dt;
+  tickFight(dt/pace());
+  if(!fight)runClock+=dt;
+  const ramp=Math.min(1,clock/runUp);
+  speed=fight?fight.speed:Math.min(270,baseSpeed+points*4.6+runClock*.30)*ramp*ramp*(3-2*ramp);
+  distance+=speed*dt;
   buffer=Math.max(0,buffer-dt);
   if(y>0||vy>0){
    y+=vy*dt-267*dt*dt;vy-=534*dt;
    if(y<=0){y=vy=0;burst(x+10,floor-1,4);if(buffer>0){buffer=0;jump()}}
   }
-  if(Math.floor(clock*5)!==stride)footfall();
+  strideTick(dt);
   for(const p of particles){p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=280*dt}
   particles=particles.filter(p=>p.t>0);
   next-=dt;
@@ -4319,11 +4926,12 @@ function mountSprint(){
    const id=wave===1?1:wave===4?11:choices[Math.floor(Math.random()*choices.length)]??bag[0];
    last=id;bag.splice(bag.indexOf(id),1);
    // Punkte unmittelbar vor diesem Hindernis, einschließlich aller noch davor liegenden.
-   const before=points+objects.filter(o=>!o.passed).length;
+   const before=fight?points:points+objects.filter(o=>!o.passed).length;
    const tight=!!catalog[id].low&&Math.random()<followChance(before);
    objects.push({id,x:W+16,passed:false,tight});
    // Nach einem Flugobjekt folgt immer genau ein Bodenobjekt. Danach gilt wieder der normale Abstand.
-   next=tight?afterDuck(catalog[id].w,before):1.12+.24/(pace()*pace())+(.16+.28/pace())*Math.random()+Math.max(0,.35-points*.035)+Math.max(0,catalog[id].w-68)/speed
+   const spacing=spacingPace();
+   next=tight?afterDuck(catalog[id].w,before):1.12+.24/(spacing*spacing)+(.16+.28/spacing)*Math.random()+Math.max(0,.35-points*.035)+Math.max(0,catalog[id].w-68)/speed
   }
   for(const o of objects){
    o.x-=speed*dt;
@@ -4333,13 +4941,11 @@ function mountSprint(){
     lostAt=performance.now();fx('over');state('over');return
    }
    if(!o.passed&&o.x+a.w<x+4){
-    o.passed=true;score.textContent=String(++points);
-    if(points%15===0&&points<=75){
-     ubCount+=2;awardTime=clock;ubDisplay.textContent='UBs: '+ubCount+'/10';ubDisplay.classList.toggle('allUB',ubCount===10);
-     if(!reduce.matches)ubDisplay.animate([{transform:'scale(1.13)',background:'#ffe083'},{transform:'scale(1)'}],{duration:680});
-     fx('ub')
-    }else if(points%10!==0)fx('point');
-    if(points%10===0){bossAt=distance;examBoss=points%20===0;lastShade=0}
+    o.passed=true;
+    if(fight)continue;
+    const rate=pace();
+    score.textContent=String(++points);
+    if(points%15===0)encounter(rate);else fx('point');
     if(points>st.sprintBest){st.sprintBest=points;best.textContent=points;persist()}
     if(!reduce.matches){score.classList.remove('scoreUp');void score.offsetWidth;score.classList.add('scoreUp')}
     burst(x+18,floor-y-height+4,points%5?7:22)
@@ -4347,8 +4953,6 @@ function mountSprint(){
   }
   objects=objects.filter(o=>o.x+catalog[o.id].w>0)
  }
- const bossPosition=()=>W+105-(distance-bossAt)*.33;
- const shadeAt=x=>Math.max(0,Math.min(1,(W+105-x)/114,(x+109)/100));
  let lastShade=0;
  function trackLight(){
   // Nur im Spielfortschritt auslösen. Neuzeichnen und Größenwechsel bleiben stumm.
@@ -4360,8 +4964,10 @@ function mountSprint(){
  function frame(now){
   if(mode!=='running'||!root.isConnected)return;
   let dt=Math.min(.07,Math.max(0,(now-previous)/1000));previous=now;
-  dt*=pace();
-  while(dt>0&&mode==='running'){let t=Math.min(dt,1/120);step(t);dt-=t}
+  while(dt>0&&mode==='running'){
+   const rate=pace(),sec=Math.min(dt,1/(120*rate));
+   step(sec*rate);dt-=sec
+  }
   if(mode==='running')trackLight();
   ambience();draw();if(mode==='running')raf=requestAnimationFrame(frame)
  }
@@ -4379,8 +4985,14 @@ function mountSprint(){
  function zoomLabel(){
   const name=wide?'Spiel verkleinern':'Spiel vergrößern';
   zoom.setAttribute('aria-label',name);zoom.setAttribute('aria-pressed',String(wide));
-  zoom.innerHTML='<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+(wide?'M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6':'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5')+'"/></svg>'
+  // Vier Ecken im festen SVG, mit konstanter Strichstärke während der Bewegung.
+  const small='M9.5 4.5H4.5V9.5 M14.5 4.5H19.5V9.5 M19.5 14.5V19.5H14.5 M9.5 19.5H4.5V14.5';
+  const big='M8.5 2.5H2.5V8.5 M15.5 2.5H21.5V8.5 M21.5 15.5V21.5H15.5 M8.5 21.5H2.5V15.5';
+  const inside='M3 9H9V3 M21 9H15V3 M15 21V15H21 M3 15H9V21';
+  const pulse=wide||reduce.matches?'':'<animate attributeName="d" values="'+small+';'+big+';'+small+'" keyTimes="0;0.5;1" keySplines=".37 0 .63 1;.37 0 .63 1" calcMode="spline" dur="2.6s" repeatCount="indefinite"/>';
+  zoom.innerHTML='<svg class="zoomGlyph" aria-hidden="true" viewBox="0 0 24 24"><path d="'+(wide?inside:small)+'">'+pulse+'</path></svg>'
  }
+ on(reduce,'change',zoomLabel);
  function toggleZoom(){
   const from=root.getBoundingClientRect();
   if(zooming){zooming.cancel();zooming=null}
@@ -4438,7 +5050,7 @@ function mountSprint(){
    if(button===duckPad){
     if(mode!=='running')start();
     if(mode==='running')holdDuck(true,'pad'+e.pointerId)
-   }else activateBoard()
+   }else if(button!==board||mode!=='running'||!hitPointer(e))activateBoard()
   });
   on(button,'lostpointercapture',liftFinger);
   on(button,'click',e=>{
@@ -4447,6 +5059,12 @@ function mountSprint(){
   })
  }
  on(window,'pointerup',liftFinger);on(window,'pointercancel',liftFinger);
+ on(board,'pointermove',e=>{
+  if(e.pointerType!=='mouse')return;
+  const r=canvas.getBoundingClientRect();
+  const over=mode==='running'&&vulnerable()&&targetAt((e.clientX-r.left)*W/r.width,top+(e.clientY-r.top)*H/r.height)!==null;
+  board.style.cursor=over?'crosshair':''
+ });
  on(root,'selectstart',e=>e.preventDefault());
  on(root,'dragstart',e=>e.preventDefault());
  on(window,'keydown',e=>{
@@ -4455,6 +5073,10 @@ function mountSprint(){
  // Getrennte Tastenereignisse erfassen auch gleichzeitig gedrückte Maustasten.
  let rightHeld=false,releaseAt=-Infinity;
  on(root,'mousedown',e=>{
+  // Bei gedrückter rechter Taste sendet die Maus für die linke nur mousedown.
+  if(e.button===0&&rightHeld&&(e.buttons&2)&&board.contains(e.target)&&mode==='running'){
+   e.preventDefault();hitPointer(e);return
+  }
   if(e.button!==2)return;
   e.preventDefault();
   rightHeld=true;
@@ -4492,7 +5114,7 @@ function mountSprint(){
  on(window,'blur',()=>{if(!touchPlay||document.hidden)leaveGame();else clearPad()});on(window,'pagehide',leaveGame);on(document,'visibilitychange',()=>{if(document.hidden)leaveGame()});
  on(root,'focusout',e=>{if(!touchPlay&&e.relatedTarget&&!root.contains(e.relatedTarget)&&!fingers.size)leaveGame()});
  stopSprint=()=>{mode='closed';cancelAnimationFrame(raf);clearTimeout(blinkTimer);observer.disconnect();zooming?.cancel();controller.abort();if(audio)audio.close().catch(()=>{});stopSprint=null};
- zoomLabel();resize();state('ready');blinkTimer=setTimeout(blink,1200+Math.random()*1800)
+ zoomLabel();resize();state('ready');if(!reduce.matches)raf=requestAnimationFrame(idle);blinkTimer=setTimeout(blink,1200+Math.random()*1800)
 }
 
 function aboutContent(){
@@ -4505,7 +5127,7 @@ function aboutContent(){
  return '<div class="aboutGrid">'+
  '<div class="aboutLeft"><section class="card authorBox" aria-labelledby="authorName"><div class="row"><span class="authorMark" aria-hidden="true">SD</span><div><div class="over">Erstellt von</div><h2 id="authorName">Seyfullah Davulcu</h2></div></div>'+
  '<p>Ich habe diesen Rechner während meines Referendariats am ZfsL Krefeld entwickelt. Damit kannst du verschiedene Notenkombinationen ausprobieren, deine Ordnungsgruppe berechnen und den Prüfungstag planen.</p>'+
- '<div class="aboutDate"><span>Version '+VERSION+'</span><time datetime="'+RELEASE_DATE+'">Stand '+dateText(RELEASE_DATE)+'</time></div></section><div class="sprintSlot">'+sprintMarkup()+'</div></div>'+
+ '<div class="aboutDate"><span>V'+VERSION+'</span><time datetime="'+RELEASE_DATE+'">Stand '+dateText(RELEASE_DATE)+'</time></div></section><div class="sprintSlot">'+sprintMarkup()+'</div></div>'+
  '<section class="card aboutSources" aria-labelledby="aboutTitle"><h2 id="aboutTitle">Wie ich die Quellen gewichtet habe</h2><ol>'+list+'</ol>'+
  '<div class="between wrap rule"><span class="sub">Bei Abweichungen haben die amtlichen Vorgaben Vorrang.</span>'+btn('aboutRefs','Zum Quellenverzeichnis','book','sm')+'</div></section></div>'
 }
@@ -4577,7 +5199,7 @@ $('#importer').addEventListener('change',async e=>{
  const notice=legacy.length?'<p>Für frühere Notenpaare wird der Mittelwert als Note der 1. Staatsprüfung übernommen. Prüfe ihn anhand des Schreibens der Bezirksregierung. Bei unvollständigen Paaren bleibt das Feld leer.</p>':'';
  const durationNotice=['dur1','dur2'].some(k=>raw.data[k]!=null&&!['45','60'].includes(raw.data[k]))?'<p>Abweichende UPP-Dauern werden auf 45 Minuten gesetzt. Du kannst sie am Prüfungstag auf 60 Minuten ändern.</p>':'';
  const dateNotice=raw.data.day&&!x.day?'<p>Der Prüfungstag liegt außerhalb des gültigen Zeitraums ('+examSpan(x)+') oder ist ungültig. Das Datumsfeld bleibt leer.</p>':'';
- ask('Sicherung übernehmen?',notice+durationNotice+dateNotice+esc(file.name)+'<br>'+esc(x.f1)+' &amp; '+esc(x.f2)+' · Beginn '+dateText(x.start)+'<br><br>Das Laden ersetzt die aktuellen Daten.','Daten laden',()=>{backup();stopWatch(true);st=x;simPage=0;simFilter='goal';navigate(st.tab);toast('Sicherung geladen.',true)})}
+ ask('Sicherung übernehmen?',notice+durationNotice+dateNotice+esc(file.name)+'<br>'+esc(x.f1)+' &amp; '+esc(x.f2)+' · Beginn '+dateText(x.start)+'<br><br>Das Laden ersetzt die aktuellen Daten.','Daten laden',()=>{backup();stopWatch(true);st=x;simPage=0;simFilter='goal';exactFilter=null;navigate(st.tab);toast('Sicherung geladen.',true)})}
  catch{modal('Datei nicht lesbar',note('Bitte eine gültige JSON-Sicherung dieser Anwendung auswählen.','bad')+'<div class="mt">'+btn('data','Zurück','back')+'</div>')}
 });
 let printHeights=[];
@@ -4663,7 +5285,7 @@ function act(a,el){
  case 'printNow':closeDialog(()=>window.print());break;
  case 'import':$('#importer').click();break;
  case 'export':exportData();break;
- case 'wipe':ask('Alle Daten löschen?','Damit entfernst du auch gespeicherte Szenarien und deine Notizen aus diesem Browser. Sichere sie bei Bedarf zuerst als JSON.','Alles löschen',()=>{stopWatch(true);st=initial();undoState=null;simPage=0;simFilter='goal';navigate('calc');profileForm(true)},true);break;
+ case 'wipe':ask('Alle Daten löschen?','Damit entfernst du auch gespeicherte Szenarien und deine Notizen aus diesem Browser. Sichere sie bei Bedarf zuerst als JSON.','Alles löschen',()=>{stopWatch(true);st=initial();undoState=null;simPage=0;simFilter='goal';exactFilter=null;navigate('calc');profileForm(true)},true);break;
  case 'undo':if(undoState){stopWatch(true);st=JSON.parse(undoState);undoState=null;hideToast();navigate(st.tab)}break;
  case 'snap':saveScenario();break;
  case 'toGrades':scrollTopSmooth();break;
@@ -4725,7 +5347,8 @@ document.addEventListener('click',e=>{
  else if(d.cell)applyUPP(d.cell);
  else if(d.uppTime)changeUppDuration(el);
  else if(d.duration)setTimer(+d.duration);
- else if(d.exact){exactFilter=+d.exact;showVariants('exact')}
+ else if(d.gradepage){simPage=Number(d.gradepage);updateCombos()}
+ else if(d.exact)showVariants('best',+d.exact)
  else if(d.variant!=null)applyVariant(+d.variant);
  else if(d.act)act(d.act,el);
 });
@@ -4740,7 +5363,7 @@ document.addEventListener('change',e=>{
  if(t.closest('#profileForm')){profileInfo();return}
  if(d.sub!=null)processSub(+d.sub,+t.value||null);
  else if(d.todo){st.done[d.todo]=t.checked;render(true)}
- else if(t.id==='comboFilter'){simFilter=t.value;simPage=0;updateCombos()}
+ else if(t.id==='comboFilter'){simFilter=t.value;exactFilter=null;simPage=0;updateCombos()}
  else if(d.key&&!t.closest('dialog')&&t.tagName==='SELECT'){st[d.key]=t.value;persist();if(tab==='plan')updatePlan()}
 });
 document.addEventListener('input',e=>{
